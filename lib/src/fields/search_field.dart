@@ -331,9 +331,8 @@ class _MacosSearchFieldState<T> extends State<MacosSearchField<T>> {
               return TextFieldTapRegion(
                 child: MacosOverlayFilter(
                   borderRadius: _kBorderRadius,
-                  color: MacosSearchFieldTheme.of(
-                    context,
-                  ).resultsBackgroundColor,
+                  color: MacosSearchFieldTheme.of(context)
+                      .resultsBackgroundColor,
                   child: SizedBox(
                     height: height,
                     child: ListView.builder(

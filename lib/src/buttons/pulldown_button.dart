@@ -196,9 +196,8 @@ class _MacosPulldownMenuState extends State<_MacosPulldownMenu> {
         explicitChildNodes: true,
         child: IntrinsicWidth(
           child: MacosOverlayFilter(
-            color: MacosPulldownButtonTheme.of(
-              context,
-            ).pulldownColor?.withValues(alpha: 0.25),
+            color: MacosPulldownButtonTheme.of(context).pulldownColor
+                ?.withValues(alpha: 0.25),
             borderRadius: _kBorderRadius,
             child: Padding(
               padding: const EdgeInsets.all(6.0),
@@ -1094,9 +1093,8 @@ class _DownCaretPainter extends CustomPainter {
 
     // Draw background
     canvas.drawRRect(
-      const BorderRadius.all(
-        Radius.circular(radius),
-      ).toRRect(Offset.zero & size),
+      const BorderRadius.all(Radius.circular(radius))
+          .toRRect(Offset.zero & size),
       Paint()..color = backgroundColor,
     );
 

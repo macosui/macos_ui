@@ -56,9 +56,8 @@ class MacosListTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DefaultTextStyle(
-                    style: MacosTheme.of(
-                      context,
-                    ).typography.headline.copyWith(fontWeight: FontWeight.bold),
+                    style: MacosTheme.of(context).typography.headline
+                        .copyWith(fontWeight: FontWeight.bold),
                     child: title,
                   ),
                   if (subtitle != null)

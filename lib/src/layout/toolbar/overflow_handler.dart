@@ -7,8 +7,9 @@ import 'package:macos_ui/src/library.dart';
 
 /// Signature of a function that is called to notify that the children
 /// that have been hidden due to overflow has changed.
-typedef OverflowHandlerChangedCallback =
-    void Function(List<int> hiddenChildren);
+typedef OverflowHandlerChangedCallback = void Function(
+  List<int> hiddenChildren,
+);
 
 /// {@template overflowHandler}
 /// Lays out children widgets in a single run, and if there is not
@@ -153,21 +154,15 @@ class RenderOverflowHandler extends RenderBox
         RenderBoxContainerDefaultsMixin<RenderBox, OverflowHandlerParentData> {
   /// {@macro renderOverflowHandler}
   RenderOverflowHandler({
-    required MainAxisAlignment alignment,
-    required CrossAxisAlignment crossAxisAlignment,
-    required TextDirection? textDirection,
-    required Clip clipBehavior,
-    required double overflowBreakpoint,
-    required MainAxisAlignment overflowWidgetAlignment,
-    required bool alwaysDisplayOverflowWidget,
+    required this._alignment,
+    required this._crossAxisAlignment,
+    required this._textDirection,
+    required this._clipBehavior,
+    required this._overflowBreakpoint,
+    required this._overflowWidgetAlignment,
+    required this._alwaysDisplayOverflowWidget,
     required this.overflowChangedCallback,
-  }) : _alignment = alignment,
-       _crossAxisAlignment = crossAxisAlignment,
-       _textDirection = textDirection,
-       _clipBehavior = clipBehavior,
-       _overflowBreakpoint = overflowBreakpoint,
-       _overflowWidgetAlignment = overflowWidgetAlignment,
-       _alwaysDisplayOverflowWidget = alwaysDisplayOverflowWidget;
+  });
 
   double _overflowBreakpoint;
 

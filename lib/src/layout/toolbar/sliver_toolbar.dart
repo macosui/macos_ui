@@ -305,9 +305,8 @@ class _SliverToolBarDelegate extends SliverPersistentHeaderDelegate {
             color: decoration?.color?.withValues(alpha: opacity),
           ) ??
           BoxDecoration(
-            color: MacosTheme.of(
-              context,
-            ).canvasColor.withValues(alpha: opacity),
+            color: MacosTheme.of(context).canvasColor
+                .withValues(alpha: opacity),
           );
     }
 

@@ -53,9 +53,8 @@ class MacosIconTheme extends InheritedTheme {
   /// MacosIconThemeData theme = MacosIconTheme.of(context);
   /// ```
   static MacosIconThemeData of(BuildContext context) {
-    final MacosIconThemeData iconThemeData = _getInheritedIconThemeData(
-      context,
-    ).resolve(context);
+    final MacosIconThemeData iconThemeData = _getInheritedIconThemeData(context)
+        .resolve(context);
     return iconThemeData.isConcrete
         ? iconThemeData
         : iconThemeData.copyWith(
@@ -104,8 +103,7 @@ class MacosIconThemeData with Diagnosticable {
   ///
   /// The opacity applies to both explicit and default icon colors. The value
   /// is clamped between 0.0 and 1.0.
-  const MacosIconThemeData({this.color, double? opacity, this.size})
-    : _opacity = opacity;
+  const MacosIconThemeData({this.color, this._opacity, this.size});
 
   /// Creates an icon theme with some reasonable default values.
   ///

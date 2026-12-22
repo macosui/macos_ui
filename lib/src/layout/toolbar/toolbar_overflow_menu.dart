@@ -22,9 +22,8 @@ class ToolbarOverflowMenu extends StatelessWidget {
       explicitChildNodes: true,
       child: IntrinsicWidth(
         child: MacosOverlayFilter(
-          color: MacosPulldownButtonTheme.of(
-            context,
-          ).pulldownColor?.withValues(alpha: 0.25),
+          color: MacosPulldownButtonTheme.of(context).pulldownColor
+              ?.withValues(alpha: 0.25),
           borderRadius: _kBorderRadius,
           child: Padding(
             padding: const EdgeInsets.all(6.0),

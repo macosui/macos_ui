@@ -1449,9 +1449,8 @@ class _MacosTextFieldState extends State<MacosTextField>
           color: focusedDecoration.color ?? const Color(0x00000000),
         );
 
-        final Color selectionColor = MacosTheme.of(
-          context,
-        ).primaryColor.withValues(alpha: 0.2);
+        final Color selectionColor = MacosTheme.of(context).primaryColor
+            .withValues(alpha: 0.2);
 
         final Widget paddedEditable = Padding(
           padding: widget.padding,

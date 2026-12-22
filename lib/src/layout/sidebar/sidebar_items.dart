@@ -395,7 +395,7 @@ class _SidebarItem extends StatelessWidget {
 
     final double spacing = 10.0 + theme.visualDensity.horizontal;
     final itemSize = _SidebarItemsConfiguration.of(context).itemSize;
-    
+
     TextStyle? labelStyle;
     switch (itemSize) {
       case SidebarItemSize.small:

@@ -86,9 +86,9 @@ class GraphicalTimePickerPainter extends CustomPainter {
     final path = Path()
       ..fillType = PathFillType.evenOdd
       ..addRect(
-        const EdgeInsets.all(
-          blurRadius,
-        ).copyWith(bottom: -rect2.height / 2).inflateRect(rect2),
+        const EdgeInsets.all(blurRadius)
+            .copyWith(bottom: -rect2.height / 2)
+            .inflateRect(rect2),
       )
       ..addArc(
         const EdgeInsets.symmetric(horizontal: blurRadius).inflateRect(rect2),

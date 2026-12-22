@@ -64,9 +64,8 @@ class _ToolbarOverflowMenuItemState extends State<ToolbarOverflowMenuItem> {
 
   Color get _textColor => _isHighlighted
       ? MacosColors.white
-      : MacosTheme.brightnessOf(
-          context,
-        ).resolve(MacosColors.black, MacosColors.white);
+      : MacosTheme.brightnessOf(context)
+            .resolve(MacosColors.black, MacosColors.white);
 
   @override
   Widget build(BuildContext context) {
