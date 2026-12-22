@@ -282,7 +282,11 @@ class MacosApp extends StatefulWidget {
   /// {@macro flutter.widgets.widgetsApp.restorationScopeId}
   final String? restorationScopeId;
 
-  /// {@macro flutter.material.materialApp.scrollBehavior}
+  /// The default [ScrollBehavior] for the application.
+  ///
+  /// A [ScrollBehavior] describes how [Scrollable] widgets behave. It can set
+  /// the [ScrollPhysics] used throughout the application, and manage scrolling
+  /// decorations such as scrollbars and overscroll indicators.
   ///
   /// See also:
   ///
@@ -346,8 +350,8 @@ class _MacosAppState extends State<MacosApp> {
               child: DefaultTextStyle(
                 style: TextStyle(color: theme.typography.body.color),
                 child: widget.builder != null
-                    // See the MaterialApp source code for the explanation for
-                    // wrapping a builder in a builder
+                    // The builder is wrapped in a Builder so that it receives a
+                    // context below the widgets built above, such as MacosTheme.
                     ? Builder(
                         builder: (context) {
                           // An Overlay is used here because MacosTooltip needs an

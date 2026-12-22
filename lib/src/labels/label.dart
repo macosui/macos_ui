@@ -22,8 +22,8 @@ class Label extends StatelessWidget {
   /// Usually an [Icon].
   final Widget? icon;
 
-  /// The text of the label. Usually a [Text]. To make it selectable, use
-  /// [SelectableText] instead
+  /// The text of the label. Usually a [Text]. To make it selectable, wrap it in
+  /// a [SelectableRegion].
   final Widget text;
 
   /// The widget at the right of [text].

@@ -464,7 +464,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
         isMainWindow: isMainWindow,
       );
 
-  /// The default color theme. Same as [ThemeData.light].
+  /// The default color theme. Same as [MacosThemeData.light].
   ///
   /// This is used by [MacosTheme.of] when no theme has been specified.
   factory MacosThemeData.fallback() => MacosThemeData.light().copyWith(

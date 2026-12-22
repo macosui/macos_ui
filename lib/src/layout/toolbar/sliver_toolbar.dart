@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
@@ -313,27 +311,20 @@ class _SliverToolBarDelegate extends SliverPersistentHeaderDelegate {
           );
     }
 
-    return FlexibleSpaceBar.createSettings(
-      minExtent: minExtent,
-      maxExtent: maxExtent,
-      currentExtent: math.max(minExtent, maxExtent - shrinkOffset),
-      toolbarOpacity: opacity,
-      isScrolledUnder: isScrolledUnder,
-      child: ToolBar(
-        automaticallyImplyLeading: automaticallyImplyLeading,
-        leading: leading,
-        title: title,
-        titleWidth: titleWidth,
-        decoration: effectiveDecoration,
-        padding: padding,
-        actions: actions,
-        centerTitle: centerTitle,
-        dividerColor: dividerColor,
-        alignment: alignment,
-        height: height,
-        enableBlur: true,
-        allowWallpaperTintingOverrides: allowWallpaperTintingOverrides,
-      ),
+    return ToolBar(
+      automaticallyImplyLeading: automaticallyImplyLeading,
+      leading: leading,
+      title: title,
+      titleWidth: titleWidth,
+      decoration: effectiveDecoration,
+      padding: padding,
+      actions: actions,
+      centerTitle: centerTitle,
+      dividerColor: dividerColor,
+      alignment: alignment,
+      height: height,
+      enableBlur: true,
+      allowWallpaperTintingOverrides: allowWallpaperTintingOverrides,
     );
   }
 

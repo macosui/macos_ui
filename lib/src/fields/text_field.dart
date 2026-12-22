@@ -194,10 +194,8 @@ class _TextFieldSelectionGestureDetectorBuilder
 /// See also:
 ///
 ///  * <https://developer.apple.com/design/human-interface-guidelines/macos/fields-and-labels/text-fields/>
-///  * [MacosTextField], an alternative text field widget that follows the
-///    Material Design UI conventions.
 ///  * [EditableText], which is the raw text editing control at the heart of a
-///    [TextField].
+///    [MacosTextField].
 ///  * Learn how to use a [TextEditingController] in one of our
 ///    [cookbook recipes](https://flutter.dev/docs/cookbook/forms/text-field-changes#2-use-a-texteditingcontroller).
 class MacosTextField extends StatefulWidget {
@@ -565,7 +563,11 @@ class MacosTextField extends StatefulWidget {
   ///  * [CupertinoAdaptiveTextSelectionToolbar], which is built by default.
   final EditableTextContextMenuBuilder? contextMenuBuilder;
 
-  /// {@macro flutter.material.InputDecorator.textAlignVertical}
+  /// How the text is aligned vertically within the text field.
+  ///
+  /// For example, [TextAlignVertical.top] places the text, along with any
+  /// [prefix] and [suffix], as close to the top of the field as possible
+  /// without overflowing.
   final TextAlignVertical? textAlignVertical;
 
   /// {@macro flutter.widgets.editableText.readOnly}
@@ -713,14 +715,28 @@ class MacosTextField extends StatefulWidget {
   /// {@macro flutter.widgets.editableText.selectionEnabled}
   bool get selectionEnabled => enableInteractiveSelection;
 
-  /// {@macro flutter.material.textfield.onTap}
+  /// {@template macos_ui.textField.onTap}
+  /// Called for the first tap in a series of taps.
+  ///
+  /// The text field has its own [GestureDetector] to request focus, move the
+  /// caret, and adjust the selection, so wrapping it in a competing
+  /// [GestureDetector] is problematic. Use this callback to handle taps without
+  /// interfering with the text field.
+  ///
+  /// Taps are not recognized when the text field is disabled.
+  /// {@endtemplate}
   final GestureTapCallback? onTap;
 
   /// {@macro flutter.widgets.editableText.autofillHints}
   /// {@macro flutter.services.AutofillConfiguration.autofillHints}
   final Iterable<String>? autofillHints;
 
-  /// {@macro flutter.material.textfield.restorationId}
+  /// The restoration ID used to save and restore the state of the text field.
+  ///
+  /// If non-null, the text field restores its scroll offset and, if no
+  /// [controller] was provided, its content. A provided [controller] must be
+  /// persisted and restored by its owner, for example by using a
+  /// [RestorableTextEditingController].
   final String? restorationId;
 
   @override

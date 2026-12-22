@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/library.dart';
 
 enum PulldownButtonState { enabled, hovered, pressed }
 
@@ -14,6 +14,9 @@ const double _kMenuDividerHeight = 10.0;
 const EdgeInsets _kMenuItemPadding = EdgeInsets.symmetric(horizontal: 6.0);
 const BorderRadius _kBorderRadius = BorderRadius.all(Radius.circular(5.0));
 const double _kMenuLeftOffset = 8.0;
+
+// The narrowest the pull-down menu can be.
+const double _kMenuMinWidth = 48.0;
 
 enum PulldownMenuAlignment { left, right }
 
@@ -99,7 +102,7 @@ class _MacosPulldownMenuItemButtonState
                 decoration: BoxDecoration(
                   color: _isHovered
                       ? MacosPulldownButtonTheme.of(context).highlightColor
-                      : Colors.transparent,
+                      : MacosColors.transparent,
                   borderRadius: _kBorderRadius,
                 ),
                 child: DefaultTextStyle(
@@ -228,7 +231,7 @@ class _MacosPulldownMenuRouteLayout extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     return BoxConstraints(
-      minWidth: kMinInteractiveDimension,
+      minWidth: _kMenuMinWidth,
       maxWidth: constraints.maxWidth,
       maxHeight: constraints.maxHeight,
     );

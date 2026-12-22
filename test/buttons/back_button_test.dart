@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -9,7 +9,7 @@ class MockNavigationObserver extends Mock implements NavigatorObserver {}
 void main() {
   setUpAll(() {
     registerFallbackValue(
-      MaterialPageRoute<dynamic>(builder: (context) => Container()),
+      PageRouteBuilder<dynamic>(pageBuilder: (_, _, _) => Container()),
     );
   });
 

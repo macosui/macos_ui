@@ -14,13 +14,13 @@ class CustomToolbarItem extends ToolbarItem {
   ///   inToolbarBuilder: (context) => Padding(
   ///     padding: const EdgeInsets.all(8.0),
   ///     child: Container(
-  ///       color: Colors.grey,
+  ///       color: MacosColors.systemGrayColor,
   ///       width: 1,
   ///       height: 30,
   ///     ),
   ///   ),
   ///   inOverflowedBuilder: (context) => Container(
-  ///     color: Colors.grey,
+  ///     color: MacosColors.systemGrayColor,
   ///     width: 30,
   ///     height: 1,
   ///   ),

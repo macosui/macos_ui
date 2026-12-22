@@ -56,7 +56,7 @@ class ToolBarIconButton extends ToolbarItem {
     final brightness = MacosTheme.of(context).brightness;
     if (displayMode == ToolbarItemDisplayMode.inToolbar) {
       Widget iconButton = MacosIconButton(
-        disabledColor: Colors.transparent,
+        disabledColor: MacosColors.transparent,
         icon: MacosIconTheme(
           data: MacosTheme.of(context).iconTheme.copyWith(
             color: brightness.resolve(

@@ -1,3 +1,12 @@
+## [2.2.4]
+### 🛠️ Fixed 🛠️
+* Fix `MacosDatePicker` leaving out the first day of months that start on a Sunday when `startWeekOnMonday` is `true`.
+
+### 🔄 Updated 🔄
+* Replace most internal uses of Flutter's Material library with `macos_ui`'s own code.
+    * `MacosAlertDialog` no longer provides a `Material` ancestor to its content.
+    * A Material `DividerTheme` or `DialogTheme` no longer affects `macos_ui` widgets.
+
 ## [2.2.3+1]
 ### 🛠️ Fixed 🛠️
 * Fix dartdoc templates that didn't render for `MacosDatePicker` and `MacosTimePicker`.

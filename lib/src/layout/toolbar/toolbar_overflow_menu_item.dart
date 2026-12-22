@@ -102,7 +102,7 @@ class _ToolbarOverflowMenuItemState extends State<ToolbarOverflowMenuItem> {
               decoration: BoxDecoration(
                 color: _isHighlighted
                     ? theme.pulldownButtonTheme.highlightColor
-                    : Colors.transparent,
+                    : MacosColors.transparent,
                 borderRadius: const BorderRadius.all(Radius.circular(5.0)),
               ),
               child: DefaultTextStyle(

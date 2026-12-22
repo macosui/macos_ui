@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -15,6 +14,9 @@ const EdgeInsets _kMenuItemPadding = EdgeInsets.symmetric(horizontal: 4.0);
 const Radius _kSideRadius = Radius.circular(5.0);
 const BorderRadius _kBorderRadius = BorderRadius.all(_kSideRadius);
 const double _kPopupButtonHeight = 20.0;
+
+// The default that diagnostics compare [MacosPopupButton.itemHeight] against.
+const double _kItemHeightDiagnosticsDefault = 48.0;
 
 /// A builder to customize popup buttons.
 ///
@@ -129,7 +131,7 @@ class _MacosPopupMenuItemButtonState<T>
               decoration: BoxDecoration(
                 color: _isHighlighted
                     ? MacosPopupButtonTheme.of(context).highlightColor
-                    : Colors.transparent,
+                    : MacosColors.transparent,
                 borderRadius: _kBorderRadius,
               ),
               child: Row(
@@ -1016,7 +1018,7 @@ class MacosPopupButton<T> extends StatefulWidget {
       DoubleProperty(
         'itemHeight',
         itemHeight,
-        defaultValue: kMinInteractiveDimension,
+        defaultValue: _kItemHeightDiagnosticsDefault,
       ),
     );
     properties.add(

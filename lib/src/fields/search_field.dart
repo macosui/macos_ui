@@ -209,7 +209,7 @@ class MacosSearchField<T> extends StatefulWidget {
   /// respond to touch events, including on the clear button.
   final bool? enabled;
 
-  /// {@macro flutter.material.textfield.onTap}
+  /// {@macro macos_ui.textField.onTap}
   final GestureTapCallback? onTap;
 
   @override
@@ -521,7 +521,7 @@ class _SearchResultItemButtonState extends State<_SearchResultItemButton> {
           decoration: BoxDecoration(
             color: _isHovered
                 ? MacosSearchFieldTheme.of(context).highlightColor
-                : Colors.transparent,
+                : MacosColors.transparent,
             borderRadius: _kBorderRadius,
           ),
           child: DefaultTextStyle(

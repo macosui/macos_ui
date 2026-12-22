@@ -44,7 +44,9 @@ class OverflowHandler extends MultiChildRenderObjectWidget {
   /// {@macro flutter.widgets.wrap.textDirection}
   final TextDirection? textDirection;
 
-  /// {@macro flutter.material.Material.clipBehavior}
+  /// How the content is clipped, if at all.
+  ///
+  /// See [Clip] for the available options.
   ///
   /// Defaults to [Clip.none].
   final Clip clipBehavior;
@@ -213,7 +215,9 @@ class RenderOverflowHandler extends RenderBox
 
   Clip _clipBehavior;
 
-  /// {@macro flutter.material.Material.clipBehavior}
+  /// How the content is clipped, if at all.
+  ///
+  /// See [Clip] for the available options.
   Clip get clipBehavior => _clipBehavior;
   set clipBehavior(Clip value) {
     if (_clipBehavior != value) {

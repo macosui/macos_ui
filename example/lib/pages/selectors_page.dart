@@ -1,8 +1,8 @@
+import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
 import 'package:example/widgets/widget_text_title2.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:macos_ui/macos_ui.dart';
 
 class SelectorsPage extends StatefulWidget {
@@ -54,7 +54,7 @@ class _SelectorsPageState extends State<SelectorsPage> {
                     'Date & Time Pickers',
                     style: MacosTypography.of(context).title1,
                   ),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -82,7 +82,7 @@ class _SelectorsPageState extends State<SelectorsPage> {
                   const SizedBox(height: 20),
                   if (!kIsWeb) ...[
                     const WidgetTextTitle1(widgetName: 'MacosColorWell'),
-                    Divider(color: MacosTheme.of(context).dividerColor),
+                    const PageDivider(),
                     MacosColorWell(
                       onColorSelected: (color) => debugPrint('$color'),
                     ),

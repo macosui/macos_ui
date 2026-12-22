@@ -10,22 +10,11 @@ export 'package:flutter/cupertino.dart'
         CupertinoAdaptiveTextSelectionToolbar;
 export 'package:flutter/material.dart'
     show
-        Brightness,
-        ThemeMode,
-        Feedback,
         DefaultMaterialLocalizations,
-        PageTransitionsBuilder,
-        FlutterLogo,
-        CircleAvatar,
-        Divider,
-        SelectableText,
-        VisualDensity,
-        Colors,
         MaterialLocalizations,
-        kElevationToShadow,
+        ThemeMode,
         TimeOfDay,
-        FlexibleSpaceBar,
-        WidgetState;
+        VisualDensity;
 export 'package:flutter/widgets.dart';
 
 export 'utils/utils.dart';

@@ -37,8 +37,8 @@ class MacosIconButton extends StatefulWidget {
 
   /// The background color of this [MacosIconButton].
   ///
-  /// Defaults to [CupertinoColors.activeBlue]. Set to [Colors.transparent] for
-  /// a transparent background color.
+  /// Defaults to [CupertinoColors.activeBlue]. Set to
+  /// [MacosColors.transparent] for a transparent background color.
   final Color? backgroundColor;
 
   /// The color of the button's background when the button is disabled.
@@ -46,7 +46,7 @@ class MacosIconButton extends StatefulWidget {
 
   /// The color of the button's background when the mouse hovers over it.
   ///
-  /// Set to Colors.transparent to disable the hover effect.
+  /// Set to [MacosColors.transparent] to disable the hover effect.
   final Color? hoverColor;
 
   /// The callback that is called when the button is tapped or otherwise
