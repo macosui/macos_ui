@@ -1,4 +1,5 @@
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 import 'package:macos_ui/src/library.dart';
 
 /// {@template macosSegmentedControl}
@@ -96,14 +97,15 @@ class _MacosSegmentedControlState extends State<MacosSegmentedControl> {
 
                     if (!last) {
                       row.children.add(
-                        VerticalDivider(
+                        LineDivider(
+                          axis: Axis.vertical,
                           color: showDividerColor
                               ? brightness.resolve(
                                   const Color(0xFFC9C9C9),
                                   const Color(0xFF26222C),
                                 )
                               : MacosColors.transparent,
-                          width: 2.0,
+                          extent: 2.0,
                           indent: 5.0,
                           endIndent: 5.0,
                         ),

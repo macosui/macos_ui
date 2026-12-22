@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 import 'package:macos_ui/src/layout/wallpaper_tinting_settings/global_wallpaper_tinting_settings.dart';
 import 'package:macos_ui/src/library.dart';
 import 'package:macos_window_utils/widgets/transparent_macos_sidebar.dart';
@@ -291,11 +292,7 @@ class _MacosWindowState extends State<MacosWindow> {
                                 const SizedBox.shrink(),
                               if (_sidebarScrollController.hasClients &&
                                   _sidebarScrollController.offset > 0.0)
-                                Divider(
-                                  thickness: 1,
-                                  height: 1,
-                                  color: dividerColor,
-                                ),
+                                LineDivider(extent: 1, color: dividerColor),
                               if (sidebar.top != null &&
                                   constraints.maxHeight > 81)
                                 Padding(
@@ -349,11 +346,7 @@ class _MacosWindowState extends State<MacosWindow> {
                                   const SizedBox.shrink(),
                                 if (_sidebarScrollController.hasClients &&
                                     _sidebarScrollController.offset > 0.0)
-                                  Divider(
-                                    thickness: 1,
-                                    height: 1,
-                                    color: dividerColor,
-                                  ),
+                                  LineDivider(extent: 1, color: dividerColor),
                                 if (sidebar.top != null &&
                                     constraints.maxHeight > 81)
                                   Padding(
@@ -466,9 +459,9 @@ class _MacosWindowState extends State<MacosWindow> {
                     cursor: _sidebarCursor,
                     child: Align(
                       alignment: Alignment.center,
-                      child: VerticalDivider(
-                        thickness: 1,
-                        width: 1,
+                      child: LineDivider(
+                        axis: Axis.vertical,
+                        extent: 1,
                         color: dividerColor,
                       ),
                     ),
@@ -504,7 +497,7 @@ class _MacosWindowState extends State<MacosWindow> {
                           SizedBox(height: endSidebar.topOffset),
                         if (_endSidebarScrollController.hasClients &&
                             _endSidebarScrollController.offset > 0.0)
-                          Divider(thickness: 1, height: 1, color: dividerColor),
+                          LineDivider(extent: 1, color: dividerColor),
                         if (endSidebar.top != null)
                           Padding(
                             padding: const EdgeInsets.symmetric(
@@ -587,9 +580,9 @@ class _MacosWindowState extends State<MacosWindow> {
                     cursor: _endSidebarCursor,
                     child: Align(
                       alignment: Alignment.center,
-                      child: VerticalDivider(
-                        thickness: 1,
-                        width: 1,
+                      child: LineDivider(
+                        axis: Axis.vertical,
+                        extent: 1,
                         color: dividerColor,
                       ),
                     ),

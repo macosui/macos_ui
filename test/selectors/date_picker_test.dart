@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 
 void main() {
   group('MacosDatePicker tests', () {
@@ -511,6 +512,63 @@ void main() {
 
       // The result will be 'Tu' if the fix is no longer needed and can be removed
       expect(firstWeekdayText, 'Mo');
+    },
+  );
+
+  testWidgets(
+    'Graphical MacosDatePicker falls back to the theme dividerColor when "monthViewHeaderDividerColor" is null',
+    (tester) async {
+      const dividerColor = Color(0xFF123456);
+      const color = Color(0xFF654321);
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData(dividerColor: dividerColor),
+          home: MacosWindow(
+            disableWallpaperTinting: true,
+            child: MacosScaffold(
+              children: [
+                ContentArea(
+                  builder: (context, _) {
+                    return Center(
+                      child: MacosDatePickerTheme(
+                        data: MacosDatePickerThemeData(
+                          backgroundColor: color,
+                          selectedElementColor: color,
+                          selectedElementTextColor: color,
+                          caretColor: color,
+                          caretControlsBackgroundColor: color,
+                          caretControlsSeparatorColor: color,
+                          monthViewControlsColor: color,
+                          monthViewHeaderColor: color,
+                          monthViewSelectedDateColor: color,
+                          monthViewSelectedDateTextColor: color,
+                          monthViewCurrentDateColor: color,
+                          monthViewWeekdayHeaderColor: color,
+                          monthViewDateColor: color,
+                          shadowColor: color,
+                        ),
+                        child: MacosDatePicker(
+                          onDateChanged: (date) {},
+                          style: DatePickerStyle.graphical,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      final divider = tester.widget<LineDivider>(
+        find.descendant(
+          of: find.byType(MacosDatePicker),
+          matching: find.byType(LineDivider),
+        ),
+      );
+      expect(divider.color, dividerColor);
     },
   );
 }

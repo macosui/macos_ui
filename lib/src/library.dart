@@ -17,7 +17,6 @@ export 'package:flutter/material.dart'
         PageTransitionsBuilder,
         FlutterLogo,
         CircleAvatar,
-        VerticalDivider,
         Divider,
         SelectableText,
         VisualDensity,
