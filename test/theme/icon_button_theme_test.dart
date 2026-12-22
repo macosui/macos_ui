@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
+import 'plain_color.dart';
+
 void main() {
   testWidgets('copyWith, ==, hashcode basics', (tester) async {
     expect(
@@ -85,11 +87,11 @@ void main() {
 }
 
 final _iconButtonTheme = MacosIconButtonThemeData(
-  backgroundColor: MacosColors.transparent,
-  disabledColor: MacosColors.systemGrayColor.color,
+  backgroundColor: plainColor(MacosColors.transparent),
+  disabledColor: plainColor(MacosColors.systemGrayColor.color),
 );
 
 final _iconButtonThemeDark = MacosIconButtonThemeData(
-  backgroundColor: MacosColors.systemBlueColor.color,
-  disabledColor: MacosColors.systemGrayColor.darkColor,
+  backgroundColor: plainColor(MacosColors.systemBlueColor.color),
+  disabledColor: plainColor(MacosColors.systemGrayColor.darkColor),
 );

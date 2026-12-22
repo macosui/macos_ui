@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
+import 'plain_color.dart';
+
 void main() {
   test('copyWith, ==, hashcode basics', () {
     expect(const MacosIconThemeData(), const MacosIconThemeData().copyWith());
@@ -70,6 +72,6 @@ void main() {
   });
 }
 
-const _iconTheme = MacosIconThemeData(color: MacosColors.black);
+final _iconTheme = MacosIconThemeData(color: plainColor(MacosColors.black));
 
-const _iconThemeDark = MacosIconThemeData(color: MacosColors.white);
+final _iconThemeDark = MacosIconThemeData(color: plainColor(MacosColors.white));
