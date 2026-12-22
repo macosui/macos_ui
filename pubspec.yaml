@@ -5,12 +5,13 @@ homepage: "https://macosui.dev"
 repository: "https://github.com/GroovinChip/macos_ui"
 
 environment:
-  sdk: ">=3.9.2 <4.0.0"
-  flutter: ">=3.35.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_ui: ^1.1.8
   macos_window_utils: ^1.9.0
   gradient_borders: ^1.0.2
   appkit_ui_element_colors: ^1.0.1

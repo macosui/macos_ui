@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 import 'package:macos_ui/macos_ui.dart';
 
@@ -219,9 +219,8 @@ class DemoSheet extends StatelessWidget {
               const SizedBox(height: 24),
               Text(
                 'Welcome to macos_ui',
-                style: MacosTheme.of(
-                  context,
-                ).typography.largeTitle.copyWith(fontWeight: FontWeight.bold),
+                style: MacosTheme.of(context).typography.largeTitle
+                    .copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 24),
               const MacosListTile(

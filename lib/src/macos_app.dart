@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart' as c;
+import 'package:cupertino_ui/cupertino_ui.dart' as c;
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
@@ -294,13 +294,21 @@ class MacosApp extends StatefulWidget {
   ///    in a subtree.
   final ScrollBehavior scrollBehavior;
 
-  /// The current theme mode.
-  final ThemeMode? themeMode;
+  /// Which of [theme] and [darkTheme] the app uses.
+  ///
+  /// Defaults to [MacosThemeMode.system].
+  final MacosThemeMode? themeMode;
 
-  /// The style used if [themeMode] is [ThemeMode.dark]
+  /// The style used if [themeMode] is [MacosThemeMode.dark], or if it is
+  /// [MacosThemeMode.system] and the system's appearance is dark.
+  ///
+  /// If null, [MacosThemeData.dark] is used.
   final MacosThemeData? darkTheme;
 
-  /// The style used if [themeMode] is [ThemeMode.light]
+  /// The style used if [themeMode] is [MacosThemeMode.light], or if it is
+  /// [MacosThemeMode.system] and the system's appearance is light.
+  ///
+  /// If null, [MacosThemeData.light] is used.
   final MacosThemeData? theme;
 
   @override
@@ -318,11 +326,11 @@ class _MacosAppState extends State<MacosApp> {
         return StreamBuilder(
           stream: AccentColorListener.instance.onChanged,
           builder: (context, _) {
-            final mode = widget.themeMode ?? ThemeMode.system;
+            final mode = widget.themeMode ?? MacosThemeMode.system;
             final platformBrightness = MediaQuery.platformBrightnessOf(context);
             final useDarkTheme =
-                mode == ThemeMode.dark ||
-                (mode == ThemeMode.system &&
+                mode == MacosThemeMode.dark ||
+                (mode == MacosThemeMode.system &&
                     platformBrightness == Brightness.dark);
 
             final accentColor = AccentColorListener.instance.currentAccentColor;

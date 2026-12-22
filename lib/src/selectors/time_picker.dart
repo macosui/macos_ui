@@ -23,7 +23,7 @@ enum TimePickerStyle {
 /// {@template onTimeChanged}
 /// The action to perform when a new time is selected.
 /// {@endtemplate}
-typedef OnTimeChanged = void Function(TimeOfDay time);
+typedef OnTimeChanged = void Function(MacosTimeOfDay time);
 
 /// {@template macosTimePicker}
 /// A [MacosTimePicker] lets the user choose a time.
@@ -48,10 +48,10 @@ class MacosTimePicker extends StatefulWidget {
     this.style = TimePickerStyle.combined,
   });
 
-  /// Set an initial date for the picker.
+  /// Set an initial time for the picker.
   ///
-  /// Defaults to `TimeOfDay.now()`.
-  final TimeOfDay? initialTime;
+  /// Defaults to [MacosTimeOfDay.now].
+  final MacosTimeOfDay? initialTime;
 
   /// The [TimePickerStyle] to use.
   ///
@@ -66,7 +66,7 @@ class MacosTimePicker extends StatefulWidget {
 }
 
 class _MacosTimePickerState extends State<MacosTimePicker> {
-  late final _initialTime = widget.initialTime ?? TimeOfDay.now();
+  late final _initialTime = widget.initialTime ?? MacosTimeOfDay.now();
   late int _selectedHour;
   late int _selectedMinute;
   late _DayPeriod _selectedPeriod;
@@ -107,8 +107,8 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
     _selectedPeriod = _initialTime.hour < 12 ? _DayPeriod.am : _DayPeriod.pm;
   }
 
-  TimeOfDay _formatAsTimeOfDay() {
-    return TimeOfDay(hour: _selectedHour, minute: _selectedMinute);
+  MacosTimeOfDay _formatAsTimeOfDay() {
+    return MacosTimeOfDay(hour: _selectedHour, minute: _selectedMinute);
   }
 
   void _incrementElement() {

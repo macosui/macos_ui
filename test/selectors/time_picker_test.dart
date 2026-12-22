@@ -1,13 +1,15 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart' show TimeOfDay;
 
 void main() {
   group('Textual MacosTimePicker', () {
-    late TimeOfDay selectedTime;
+    late MacosTimeOfDay selectedTime;
 
-    Future<void> pumpTimePicker(WidgetTester tester, TimeOfDay initialTime) {
+    Future<void> pumpTimePicker(
+      WidgetTester tester,
+      MacosTimeOfDay initialTime,
+    ) {
       return tester.pumpWidget(
         MacosApp(
           home: Center(
@@ -45,38 +47,38 @@ void main() {
     }
 
     testWidgets('shows midnight as 12 AM', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 0, minute: 0));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 0, minute: 0));
       expectShown('12', '00', 'AM');
     });
 
     testWidgets('shows noon as 12 PM', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 12, minute: 0));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 12, minute: 0));
       expectShown('12', '00', 'PM');
     });
 
     testWidgets('shows an afternoon time on a 12-hour clock', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 13, minute: 5));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 13, minute: 5));
       expectShown('1', '05', 'PM');
     });
 
     testWidgets('incrementing the period turns AM into PM', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 9, minute: 30));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 9, minute: 30));
       await selectFieldAndIncrement(tester, 2);
-      expect(selectedTime, const TimeOfDay(hour: 21, minute: 30));
+      expect(selectedTime, const MacosTimeOfDay(hour: 21, minute: 30));
       expectShown('9', '30', 'PM');
     });
 
     testWidgets('incrementing the hour from 11 goes to 12 PM', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 11, minute: 0));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 11, minute: 0));
       await selectFieldAndIncrement(tester, 0);
-      expect(selectedTime, const TimeOfDay(hour: 12, minute: 0));
+      expect(selectedTime, const MacosTimeOfDay(hour: 12, minute: 0));
       expectShown('12', '00', 'PM');
     });
 
     testWidgets('incrementing the hour from 23 wraps to 0 AM', (tester) async {
-      await pumpTimePicker(tester, const TimeOfDay(hour: 23, minute: 0));
+      await pumpTimePicker(tester, const MacosTimeOfDay(hour: 23, minute: 0));
       await selectFieldAndIncrement(tester, 0);
-      expect(selectedTime, const TimeOfDay(hour: 0, minute: 0));
+      expect(selectedTime, const MacosTimeOfDay(hour: 0, minute: 0));
       expectShown('12', '00', 'AM');
     });
   });

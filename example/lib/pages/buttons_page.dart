@@ -1,8 +1,7 @@
 import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
 import 'package:example/widgets/widget_text_title2.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show ThemeMode;
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -562,9 +561,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('System Theme'),
                       const SizedBox(width: 8),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.system,
+                        value: MacosThemeMode.system,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },
@@ -576,9 +575,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('Light Theme'),
                       const SizedBox(width: 24),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.light,
+                        value: MacosThemeMode.light,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },
@@ -590,9 +589,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('Dark Theme'),
                       const SizedBox(width: 26),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.dark,
+                        value: MacosThemeMode.dark,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },

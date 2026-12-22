@@ -1,4 +1,4 @@
-export 'package:flutter/cupertino.dart'
+export 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoColors,
         CupertinoDynamicColor,
@@ -12,7 +12,6 @@ export 'package:flutter/material.dart'
     show
         DefaultMaterialLocalizations,
         MaterialLocalizations,
-        ThemeMode,
         TimeOfDay,
         VisualDensity;
 export 'package:flutter/widgets.dart';
