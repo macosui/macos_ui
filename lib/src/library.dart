@@ -22,7 +22,6 @@ export 'package:flutter/material.dart'
         VisualDensity,
         Colors,
         MaterialLocalizations,
-        Dialog,
         kElevationToShadow,
         DateUtils,
         TimeOfDay,

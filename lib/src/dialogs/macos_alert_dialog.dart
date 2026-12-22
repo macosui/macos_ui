@@ -1,9 +1,15 @@
 import 'package:flutter/physics.dart';
+import 'package:flutter/semantics.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
 const _kDialogBorderRadius = BorderRadius.all(Radius.circular(12.0));
 const _kDefaultDialogConstraints = BoxConstraints(minWidth: 260, maxWidth: 260);
+const _kDialogInsetPadding = EdgeInsets.symmetric(
+  horizontal: 40.0,
+  vertical: 24.0,
+);
+const _kDialogMinWidth = 280.0;
 
 /// A macOS-style AlertDialog.
 ///
@@ -15,7 +21,8 @@ const _kDefaultDialogConstraints = BoxConstraints(minWidth: 260, maxWidth: 260);
 /// showMacosAlertDialog(
 ///    context: context,
 ///    builder: (_) => MacosAlertDialog(
-///     appIcon: FlutterLogo(
+///     appIcon: MacosIcon(
+///       CupertinoIcons.info_circle,
 ///       size: 56,
 ///     ),
 ///     title: Text('Alert Dialog with Primary Action'),
@@ -123,21 +130,20 @@ class MacosAlertDialog extends StatelessWidget {
     final brightness = MacosTheme.brightnessOf(context);
 
     final outerBorderColor = brightness.resolve(
-      Colors.black.withValues(alpha: 0.23),
-      Colors.black.withValues(alpha: 0.76),
+      MacosColors.black.withValues(alpha: 0.23),
+      MacosColors.black.withValues(alpha: 0.76),
     );
 
     final innerBorderColor = brightness.resolve(
-      Colors.white.withValues(alpha: 0.45),
-      Colors.white.withValues(alpha: 0.15),
+      MacosColors.white.withValues(alpha: 0.45),
+      MacosColors.white.withValues(alpha: 0.15),
     );
 
-    return Dialog(
+    return _DialogFrame(
       backgroundColor: brightness.resolve(
         CupertinoColors.systemGrey6.color,
         MacosColors.controlBackgroundColor.darkColor,
       ),
-      shape: const RoundedRectangleBorder(borderRadius: _kDialogBorderRadius),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         decoration: BoxDecoration(
@@ -206,6 +212,45 @@ class MacosAlertDialog extends StatelessWidget {
               ],
               const SizedBox(height: 16),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Positions and paints the surface of a [MacosAlertDialog].
+class _DialogFrame extends StatelessWidget {
+  const _DialogFrame({required this.backgroundColor, required this.child});
+
+  final Color backgroundColor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      role: SemanticsRole.dialog,
+      child: AnimatedPadding(
+        padding: MediaQuery.viewInsetsOf(context) + _kDialogInsetPadding,
+        duration: const Duration(milliseconds: 100),
+        curve: Curves.decelerate,
+        child: MediaQuery.removeViewInsets(
+          context: context,
+          removeLeft: true,
+          removeTop: true,
+          removeRight: true,
+          removeBottom: true,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: _kDialogMinWidth),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: backgroundColor,
+                  borderRadius: _kDialogBorderRadius,
+                ),
+                child: child,
+              ),
+            ),
           ),
         ),
       ),
