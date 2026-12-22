@@ -192,7 +192,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     Color? dividerColor,
     HelpButtonThemeData? helpButtonTheme,
     MacosTooltipThemeData? tooltipTheme,
-    VisualDensity? visualDensity,
     MacosScrollbarThemeData? scrollbarTheme,
     MacosIconButtonThemeData? macosIconButtonTheme,
     MacosIconThemeData? iconTheme,
@@ -262,8 +261,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
         maxHeight: 30,
       ),
     );
-
-    visualDensity ??= VisualDensity.adaptivePlatformDensity;
 
     iconTheme ??= MacosIconThemeData(
       color: _ColorProvider.getActiveColor(
@@ -381,7 +378,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       dividerColor: dividerColor,
       helpButtonTheme: helpButtonTheme,
       tooltipTheme: tooltipTheme,
-      visualDensity: visualDensity,
       scrollbarTheme: scrollbarTheme,
       iconButtonTheme: macosIconButtonTheme,
       iconTheme: iconTheme,
@@ -403,7 +399,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       dividerColor: dividerColor,
       helpButtonTheme: helpButtonTheme,
       tooltipTheme: tooltipTheme,
-      visualDensity: visualDensity,
       scrollbarTheme: scrollbarTheme,
       iconButtonTheme: macosIconButtonTheme,
       iconTheme: iconTheme,
@@ -433,7 +428,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     required this.dividerColor,
     required this.helpButtonTheme,
     required this.tooltipTheme,
-    required this.visualDensity,
     required this.scrollbarTheme,
     required this.iconButtonTheme,
     required this.iconTheme,
@@ -467,9 +461,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
   /// The default color theme. Same as [MacosThemeData.light].
   ///
   /// This is used by [MacosTheme.of] when no theme has been specified.
-  factory MacosThemeData.fallback() => MacosThemeData.light().copyWith(
-    visualDensity: VisualDensity.adaptivePlatformDensity,
-  );
+  factory MacosThemeData.fallback() => MacosThemeData.light();
 
   /// The overall theme brightness.
   ///
@@ -501,11 +493,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
 
   /// The default style for [MacosTooltip]s below the overall [MacosTheme]
   final MacosTooltipThemeData tooltipTheme;
-
-  /// The density value for specifying the compactness of various UI components.
-  ///
-  /// {@macro flutter.material.themedata.visualDensity}
-  final VisualDensity visualDensity;
 
   /// The default style for [MacosScrollbar]s below the overall [MacosTheme]
   final MacosScrollbarThemeData scrollbarTheme;
@@ -558,7 +545,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
         b.tooltipTheme,
         t,
       ),
-      visualDensity: VisualDensity.lerp(a.visualDensity, b.visualDensity, t),
       scrollbarTheme: MacosScrollbarThemeData.lerp(
         a.scrollbarTheme,
         b.scrollbarTheme,
@@ -611,7 +597,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     Color? dividerColor,
     HelpButtonThemeData? helpButtonTheme,
     MacosTooltipThemeData? tooltipTheme,
-    VisualDensity? visualDensity,
     MacosScrollbarThemeData? scrollbarTheme,
     MacosIconButtonThemeData? iconButtonTheme,
     MacosIconThemeData? iconTheme,
@@ -632,7 +617,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       pushButtonTheme: this.pushButtonTheme,
       helpButtonTheme: this.helpButtonTheme.merge(helpButtonTheme),
       tooltipTheme: this.tooltipTheme.merge(tooltipTheme),
-      visualDensity: visualDensity ?? this.visualDensity,
       scrollbarTheme: this.scrollbarTheme.merge(scrollbarTheme),
       iconButtonTheme: this.iconButtonTheme.merge(iconButtonTheme),
       iconTheme: this.iconTheme.merge(iconTheme),
@@ -658,7 +642,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       pushButtonTheme: pushButtonTheme,
       helpButtonTheme: helpButtonTheme.merge(other.helpButtonTheme),
       tooltipTheme: tooltipTheme.merge(other.tooltipTheme),
-      visualDensity: other.visualDensity,
       scrollbarTheme: scrollbarTheme.merge(other.scrollbarTheme),
       iconButtonTheme: iconButtonTheme.merge(other.iconButtonTheme),
       iconTheme: iconTheme.merge(other.iconTheme),
@@ -755,7 +738,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     dividerColor,
     helpButtonTheme,
     tooltipTheme,
-    visualDensity,
     scrollbarTheme,
     iconButtonTheme,
     iconTheme,

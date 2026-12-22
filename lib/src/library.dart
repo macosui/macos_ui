@@ -9,11 +9,7 @@ export 'package:cupertino_ui/cupertino_ui.dart'
         cupertinoDesktopTextSelectionControls,
         CupertinoAdaptiveTextSelectionToolbar;
 export 'package:flutter/material.dart'
-    show
-        DefaultMaterialLocalizations,
-        MaterialLocalizations,
-        TimeOfDay,
-        VisualDensity;
+    show DefaultMaterialLocalizations, MaterialLocalizations, TimeOfDay;
 export 'package:flutter/widgets.dart';
 
 export 'utils/utils.dart';

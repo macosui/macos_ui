@@ -127,7 +127,6 @@ class SidebarItems extends StatelessWidget {
     if (items.isEmpty) return const SizedBox.shrink();
     assert(debugCheckHasMacosTheme(context));
     assert(currentIndex < _allItems.length);
-    final theme = MacosTheme.of(context);
     return MacosIconTheme.merge(
       data: const MacosIconThemeData(size: 20),
       child: StreamBuilder(
@@ -144,9 +143,7 @@ class SidebarItems extends StatelessWidget {
                 child: ListView(
                   controller: scrollController,
                   physics: const ClampingScrollPhysics(),
-                  padding: EdgeInsets.all(
-                    10.0 - theme.visualDensity.horizontal,
-                  ),
+                  padding: const EdgeInsets.all(12.0),
                   children: List.generate(items.length, (index) {
                     final item = items[index];
                     if (item.section == true && item.disclosureItems != null) {
@@ -252,7 +249,7 @@ class _SidebarHeaderItem extends StatelessWidget {
     assert(debugCheckHasMacosTheme(context));
     final theme = MacosTheme.of(context);
 
-    final double spacing = 10.0 + theme.visualDensity.horizontal;
+    final double spacing = 8.0;
     final itemSize = _SidebarItemsConfiguration.of(context).itemSize;
 
     TextStyle? labelStyle;
@@ -271,16 +268,13 @@ class _SidebarHeaderItem extends StatelessWidget {
     return Semantics(
       label: item.semanticLabel,
       child: Container(
-        width: 134.0 + theme.visualDensity.horizontal,
-        height: itemSize.height + theme.visualDensity.vertical,
+        width: 132.0,
+        height: itemSize.height - 2.0,
         decoration: ShapeDecoration(
           color: MacosColors.transparent,
           shape: item.shape ?? _SidebarItemsConfiguration.of(context).shape,
         ),
-        padding: EdgeInsets.symmetric(
-          vertical: 7 + theme.visualDensity.horizontal,
-          horizontal: spacing,
-        ),
+        padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: spacing),
         child: Row(
           children: [
             if (hasLeading)
@@ -393,7 +387,7 @@ class _SidebarItem extends StatelessWidget {
       context,
     );
 
-    final double spacing = 10.0 + theme.visualDensity.horizontal;
+    final double spacing = 8.0;
     final itemSize = _SidebarItemsConfiguration.of(context).itemSize;
 
     TextStyle? labelStyle;
@@ -425,16 +419,13 @@ class _SidebarItem extends StatelessWidget {
           //mouseCursor: SystemMouseCursors.basic,
           actions: _actionMap,
           child: Container(
-            width: 134.0 + theme.visualDensity.horizontal,
-            height: itemSize.height + theme.visualDensity.vertical,
+            width: 132.0,
+            height: itemSize.height - 2.0,
             decoration: ShapeDecoration(
               color: selected ? selectedColor : unselectedColor,
               shape: item.shape ?? _SidebarItemsConfiguration.of(context).shape,
             ),
-            padding: EdgeInsets.symmetric(
-              vertical: 7 + theme.visualDensity.horizontal,
-              horizontal: spacing,
-            ),
+            padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: spacing),
             child: Row(
               children: [
                 if (hasLeading)
@@ -643,7 +634,6 @@ class __DisclosureSidebarHeaderState extends State<_DisclosureSidebarHeaderItem>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasMacosTheme(context));
-    final theme = MacosTheme.of(context);
 
     final bool closed = !_isExpanded && _controller.isDismissed;
 
@@ -655,9 +645,7 @@ class __DisclosureSidebarHeaderState extends State<_DisclosureSidebarHeaderItem>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: widget.item.disclosureItems!.map((item) {
             return Padding(
-              padding: EdgeInsets.only(
-                left: 24.0 + theme.visualDensity.horizontal,
-              ),
+              padding: EdgeInsets.only(left: 22.0),
               child: SizedBox(
                 width: double.infinity,
                 child: _SidebarItem(
@@ -753,7 +741,7 @@ class __DisclosureSidebarItemState extends State<_DisclosureSidebarItem>
 
   Widget _buildChildren(BuildContext context, Widget? child) {
     final theme = MacosTheme.of(context);
-    final double spacing = 10.0 + theme.visualDensity.horizontal;
+    final double spacing = 8.0;
 
     final itemSize = _SidebarItemsConfiguration.of(context).itemSize;
     TextStyle? labelStyle;
@@ -833,7 +821,6 @@ class __DisclosureSidebarItemState extends State<_DisclosureSidebarItem>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasMacosTheme(context));
-    final theme = MacosTheme.of(context);
 
     final bool closed = !_isExpanded && _controller.isDismissed;
 
@@ -845,9 +832,7 @@ class __DisclosureSidebarItemState extends State<_DisclosureSidebarItem>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: widget.item.disclosureItems!.map((item) {
             return Padding(
-              padding: EdgeInsets.only(
-                left: 24.0 + theme.visualDensity.horizontal,
-              ),
+              padding: EdgeInsets.only(left: 22.0),
               child: SizedBox(
                 width: double.infinity,
                 child: _SidebarItem(
