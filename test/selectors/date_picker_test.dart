@@ -295,13 +295,11 @@ void main() {
       expect(selectedDay, dayToFind);
     });
 
-    testWidgets(
-      'Can change the month by clicking the left and right calendar view controls',
-      (tester) async {
-        final today = DateTime.now();
-        int selectedMonth = 0;
-        DateTime? selectedDate;
-        await tester.pumpWidget(
+    group('Can change the month by clicking the calendar view controls', () {
+      late DateTime selectedDate;
+
+      Future<void> pumpDatePicker(WidgetTester tester, DateTime initialDate) {
+        return tester.pumpWidget(
           MacosApp(
             home: MacosWindow(
               child: MacosScaffold(
@@ -310,10 +308,8 @@ void main() {
                     builder: (context, _) {
                       return Center(
                         child: MacosDatePicker(
-                          onDateChanged: (date) {
-                            selectedDate = date;
-                            selectedMonth = date.month;
-                          },
+                          initialDate: initialDate,
+                          onDateChanged: (date) => selectedDate = date,
                         ),
                       );
                     },
@@ -323,33 +319,47 @@ void main() {
             ),
           ),
         );
+      }
 
-        final leftControl = find.byType(MacosIcon).first;
-        final rightControl = find.byType(MacosIcon).last;
-        await tester.tap(leftControl);
+      Future<void> tapLeftControl(WidgetTester tester) async {
+        await tester.tap(find.byType(MacosIcon).first);
         await tester.pumpAndSettle();
-        final diff = today.difference(selectedDate!);
+      }
 
-        // Account for going from January to December
-        if (today.month == 1) {
-          expect(today.subtract(diff).month, 12);
-        } else {
-          expect(selectedMonth, today.month - 1);
-        }
-        await tester.tap(rightControl);
+      Future<void> tapRightControl(WidgetTester tester) async {
+        await tester.tap(find.byType(MacosIcon).last);
         await tester.pumpAndSettle();
-        expect(selectedMonth, today.month);
-        await tester.tap(rightControl);
-        await tester.pumpAndSettle();
+      }
 
-        // Account for going from December to January
-        if (today.month == 12) {
-          expect(today.add(diff).month, 1);
-        } else {
-          expect(selectedMonth, today.month + 1);
-        }
-      },
-    );
+      testWidgets('within a year', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 6, 15));
+
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2024, 5));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024, 6));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024, 7));
+      });
+
+      testWidgets('from January to December and back', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 1, 31));
+
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2023, 12));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024));
+      });
+
+      testWidgets('from December to January and back', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 12, 31));
+
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2025));
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2024, 12));
+      });
+    });
 
     testWidgets(
       'Graphical MacosDatePicker renders abbreviations based on "weekdayAbbreviations" and "monthAbbreviations" properties',

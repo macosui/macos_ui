@@ -3,6 +3,8 @@
 * Fix dartdoc templates that didn't render for `MacosDatePicker` and `MacosTimePicker`.
 * Fix unresolved references, inaccurate descriptions, and typos in the documentation.
 * Fix the `HelpButton` and `MacosRadioButton` README samples.
+* Fix theme `lerp` tests that compared `Color` with `MacosColor`.
+* Fix a `MacosDatePicker` test that failed in December.
 
 ## [2.2.3]
 ### 🛠 Fixed 🛠
