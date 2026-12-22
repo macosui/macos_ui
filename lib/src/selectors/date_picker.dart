@@ -7,6 +7,7 @@ import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
 import 'package:macos_ui/src/utils/date_utils.dart';
+import 'package:macos_ui/src/utils/localization_utils.dart';
 
 /// Defines the possible [MacosDatePicker] styles.
 enum DatePickerStyle {
@@ -46,8 +47,8 @@ class MacosDatePicker extends StatefulWidget {
     this.style = DatePickerStyle.combined,
     required this.onDateChanged,
     this.initialDate,
-    // Use this to get the weekday abbreviations instead of
-    // localizations.narrowWeekdays() in order to match Apple's spec
+    // Use this to get the weekday abbreviations instead of the locale's narrow
+    // weekdays in order to match Apple's spec
     this.weekdayAbbreviations = const [
       'Su',
       'Mo',
@@ -537,11 +538,10 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
       fontSize: 10.0,
       letterSpacing: 0.12,
     );
-    final localizations = MaterialLocalizations.of(context);
     // startWeekOnMonday overrides the locale's first day of the week.
     final firstDayOfWeekIndex = widget.startWeekOnMonday == true
         ? 1
-        : localizations.firstDayOfWeekIndex;
+        : firstDayOfWeekIndexOf(context);
     final daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
     final dayHeaders = _dayHeaders(
       MacosTheme.of(context).typography.caption1.copyWith(
@@ -582,7 +582,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
 
         if (isToday && isSelectedDay) {
           dayText = Text(
-            localizations.formatDecimal(day),
+            formatNumber(context, day),
             style: dayStyle.apply(
               color: textLuminance(datePickerTheme.monthViewCurrentDateColor!),
             ),
@@ -593,13 +593,13 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
           );
         } else if (isToday) {
           dayText = Text(
-            localizations.formatDecimal(day),
+            formatNumber(context, day),
             style: dayStyle.apply(
               color: datePickerTheme.monthViewCurrentDateColor,
             ),
           );
         } else if (isSelectedDay) {
-          dayText = Text(localizations.formatDecimal(day), style: dayStyle);
+          dayText = Text(formatNumber(context, day), style: dayStyle);
           decoration = BoxDecoration(
             color: datePickerTheme.monthViewSelectedDateColor,
             borderRadius: const BorderRadius.all(Radius.circular(3.0)),
@@ -624,7 +624,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                 padding: const EdgeInsets.only(right: 2.0),
                 child:
                     dayText ??
-                    Text(localizations.formatDecimal(day), style: dayStyle),
+                    Text(formatNumber(context, day), style: dayStyle),
               ),
             ),
           ),

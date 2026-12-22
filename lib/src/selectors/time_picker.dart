@@ -5,6 +5,7 @@ import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/graphical_time_picker_painter.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
+import 'package:macos_ui/src/utils/localization_utils.dart';
 
 enum _DayPeriod { am, pm }
 
@@ -73,7 +74,6 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   bool _isHourSelected = false;
   bool _isMinuteSelected = false;
   bool _isPeriodSelected = false;
-  late MaterialLocalizations localizations = MaterialLocalizations.of(context);
   late var time = DateTime(
     DateTime.now().year,
     DateTime.now().month,
@@ -189,10 +189,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
     widget.onTimeChanged.call(_formatAsTimeOfDay());
   }
 
-  Widget _buildTextualTimePicker(
-    MacosTimePickerThemeData timePickerTheme,
-    MaterialLocalizations localizations,
-  ) {
+  Widget _buildTextualTimePicker(MacosTimePickerThemeData timePickerTheme) {
     return KeyboardShortcutRunner(
       onUpArrowKeypress: _incrementElement,
       onDownArrowKeypress: _decrementElement,
@@ -215,8 +212,9 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                   children: [
                     TimePickerFieldElement(
                       isSelected: _isHourSelected,
-                      element: localizations.formatHour(
-                        TimeOfDay(hour: _selectedHour, minute: _selectedMinute),
+                      element: formatNumber(
+                        context,
+                        _selectedHour % 12 == 0 ? 12 : _selectedHour % 12,
                       ),
                       onSelected: () {
                         setState(() {
@@ -230,8 +228,10 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                     const Text(':'),
                     TimePickerFieldElement(
                       isSelected: _isMinuteSelected,
-                      element: localizations.formatMinute(
-                        TimeOfDay(hour: _selectedHour, minute: _selectedMinute),
+                      element: formatNumber(
+                        context,
+                        _selectedMinute,
+                        pattern: '00',
                       ),
                       onSelected: () {
                         setState(() {
@@ -357,17 +357,16 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   @override
   Widget build(BuildContext context) {
     final timePickerTheme = MacosTimePickerTheme.of(context);
-    final localizations = MaterialLocalizations.of(context);
 
     switch (widget.style) {
       case TimePickerStyle.textual:
-        return _buildTextualTimePicker(timePickerTheme, localizations);
+        return _buildTextualTimePicker(timePickerTheme);
       case TimePickerStyle.graphical:
         return _buildGraphicalTimePicker(timePickerTheme);
       case TimePickerStyle.combined:
         return Column(
           children: [
-            _buildTextualTimePicker(timePickerTheme, localizations),
+            _buildTextualTimePicker(timePickerTheme),
             const SizedBox(height: 16),
             _buildGraphicalTimePicker(timePickerTheme),
           ],

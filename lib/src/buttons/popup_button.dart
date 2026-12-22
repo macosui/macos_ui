@@ -1172,7 +1172,7 @@ class _MacosPopupButtonState<T> extends State<MacosPopupButton<T>>
         to: navigator.context,
       ),
       style: _textStyle!,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierLabel: CupertinoLocalizations.of(context).modalBarrierDismissLabel,
       itemHeight: widget.itemHeight,
       popupColor: widget.popupColor,
       menuMaxHeight: widget.menuMaxHeight,

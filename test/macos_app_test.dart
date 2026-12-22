@@ -1,8 +1,28 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 
 void main() {
+  testWidgets('MacosApp provides CupertinoLocalizations', (tester) async {
+    late CupertinoLocalizations? localizations;
+    await tester.pumpWidget(
+      MacosApp(
+        home: Builder(
+          builder: (context) {
+            localizations = Localizations.of<CupertinoLocalizations>(
+              context,
+              CupertinoLocalizations,
+            );
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(localizations, isNotNull);
+  });
+
   group('MacosApp themeMode', () {
     const lightColor = Color(0xFF112233);
     const darkColor = Color(0xFF445566);

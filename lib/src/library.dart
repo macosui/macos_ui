@@ -3,13 +3,12 @@ export 'package:cupertino_ui/cupertino_ui.dart'
         CupertinoColors,
         CupertinoDynamicColor,
         CupertinoIcons,
+        CupertinoLocalizations,
         createCupertinoColorProperty,
         cupertinoTextSelectionControls,
         DefaultCupertinoLocalizations,
         cupertinoDesktopTextSelectionControls,
         CupertinoAdaptiveTextSelectionToolbar;
-export 'package:flutter/material.dart'
-    show DefaultMaterialLocalizations, MaterialLocalizations, TimeOfDay;
 export 'package:flutter/widgets.dart';
 
 export 'utils/utils.dart';

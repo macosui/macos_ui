@@ -829,7 +829,7 @@ class _MacosPulldownButtonState extends State<MacosPulldownButton>
         to: navigator.context,
       ),
       style: _textStyle!,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierLabel: CupertinoLocalizations.of(context).modalBarrierDismissLabel,
       itemHeight: widget.itemHeight,
       menuAlignment: widget.menuAlignment,
     );

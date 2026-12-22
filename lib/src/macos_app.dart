@@ -452,7 +452,6 @@ class _MacosAppState extends State<MacosApp> {
     if (widget.localizationsDelegates != null) {
       yield* widget.localizationsDelegates!;
     }
-    yield DefaultMaterialLocalizations.delegate;
     yield DefaultCupertinoLocalizations.delegate;
     yield DefaultWidgetsLocalizations.delegate;
   }

@@ -1,5 +1,4 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/layout/line_divider.dart';
@@ -471,9 +470,7 @@ void main() {
     },
   );
 
-  // Regression test due to invalid "firstDayOfWeekIndex" implementation in MaterialLocalizations
-  // issue: https://github.com/flutter/flutter/issues/122274
-  // TODO: remove this once the issue is fixed and test starts failing
+  // No date data for `en_PL`: Sunday is first unless "startWeekOnMonday" is set.
   testWidgets(
     'Graphical MacosDatePicker still needs "startWeekOnMonday" to show Monday as the first day of the week, even when the locale is set to something other than "en_US"',
     (tester) async {
@@ -510,7 +507,6 @@ void main() {
           (firstWeekday.evaluate().first.widget as Text).data;
       await tester.pumpAndSettle();
 
-      // The result will be 'Tu' if the fix is no longer needed and can be removed
       expect(firstWeekdayText, 'Mo');
     },
   );
@@ -629,6 +625,79 @@ void main() {
             headers[column],
             abbreviations[DateTime(2023, month, day).weekday % 7],
             reason: 'day $day',
+          );
+        }
+      });
+    }
+  });
+
+  group('MacosDatePicker with global localizations', () {
+    Future<void> pumpDatePicker(
+      WidgetTester tester,
+      Locale locale, {
+      bool? startWeekOnMonday,
+    }) async {
+      await tester.pumpWidget(
+        MacosApp(
+          supportedLocales: [locale],
+          localizationsDelegates: GlobalCupertinoLocalizations.delegates,
+          home: Center(
+            child: MacosDatePicker(
+              style: DatePickerStyle.graphical,
+              startWeekOnMonday: startWeekOnMonday,
+              // October 2023 starts on a Sunday.
+              initialDate: DateTime(2023, 10, 15),
+              onDateChanged: (date) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    for (final startWeekOnMonday in [null, true]) {
+      testWidgets('starts the week on Monday in "de" when "startWeekOnMonday" '
+          'is $startWeekOnMonday', (tester) async {
+        await pumpDatePicker(
+          tester,
+          const Locale('de'),
+          startWeekOnMonday: startWeekOnMonday,
+        );
+
+        final firstHeader = tester.widget<Text>(
+          find
+              .descendant(
+                of: find.byType(GridView).first,
+                matching: find.byType(Text),
+              )
+              .first,
+        );
+        expect(firstHeader.data, 'Mo');
+
+        final emptyCells = find.descendant(
+          of: find.byType(GridView).last,
+          matching: find.byType(SizedBox),
+        );
+        expect(emptyCells, findsNWidgets(6));
+      });
+    }
+
+    for (final (locale, days) in const [
+      (Locale('ar'), ['1', '15', '31']),
+      (Locale('ar', 'EG'), ['١', '١٥', '٣١']),
+    ]) {
+      testWidgets('shows day numbers with the digits of $locale', (
+        tester,
+      ) async {
+        await pumpDatePicker(tester, locale);
+
+        for (final day in days) {
+          expect(
+            find.descendant(
+              of: find.byType(GridView).last,
+              matching: find.text(day),
+            ),
+            findsOneWidget,
           );
         }
       });

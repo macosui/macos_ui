@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -8,10 +10,14 @@ void main() {
 
     Future<void> pumpTimePicker(
       WidgetTester tester,
-      MacosTimeOfDay initialTime,
-    ) {
+      MacosTimeOfDay initialTime, {
+      Locale locale = const Locale('en', 'US'),
+      Iterable<LocalizationsDelegate<dynamic>>? localizationsDelegates,
+    }) {
       return tester.pumpWidget(
         MacosApp(
+          supportedLocales: [locale],
+          localizationsDelegates: localizationsDelegates,
           home: Center(
             child: MacosTimePicker(
               style: TimePickerStyle.textual,
@@ -58,6 +64,17 @@ void main() {
 
     testWidgets('shows an afternoon time on a 12-hour clock', (tester) async {
       await pumpTimePicker(tester, const MacosTimeOfDay(hour: 13, minute: 5));
+      expectShown('1', '05', 'PM');
+    });
+
+    testWidgets('keeps a 12-hour clock in a 24-hour locale', (tester) async {
+      await pumpTimePicker(
+        tester,
+        const MacosTimeOfDay(hour: 13, minute: 5),
+        locale: const Locale('de'),
+        localizationsDelegates: GlobalCupertinoLocalizations.delegates,
+      );
+      await tester.pumpAndSettle();
       expectShown('1', '05', 'PM');
     });
 

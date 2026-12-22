@@ -130,7 +130,7 @@ Future<T?> showMacosSheet<T>({
       barrierColor: barrierColor,
       barrierLabel:
           barrierLabel ??
-          MaterialLocalizations.of(context).modalBarrierDismissLabel,
+          CupertinoLocalizations.of(context).modalBarrierDismissLabel,
     ),
   );
 }

@@ -290,7 +290,7 @@ Future<T?> showMacosAlertDialog<T>({
       barrierColor: barrierColor,
       barrierLabel:
           barrierLabel ??
-          MaterialLocalizations.of(context).modalBarrierDismissLabel,
+          CupertinoLocalizations.of(context).modalBarrierDismissLabel,
     ),
   );
 }
