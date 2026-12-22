@@ -6,6 +6,8 @@ import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/graphical_time_picker_painter.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
 
+enum _DayPeriod { am, pm }
+
 /// Defines the possible [MacosTimePicker] styles.
 enum TimePickerStyle {
   /// A text-only variant of the time picker.
@@ -67,7 +69,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   late final _initialTime = widget.initialTime ?? TimeOfDay.now();
   late int _selectedHour;
   late int _selectedMinute;
-  late DayPeriod _selectedPeriod;
+  late _DayPeriod _selectedPeriod;
   bool _isHourSelected = false;
   bool _isMinuteSelected = false;
   bool _isPeriodSelected = false;
@@ -102,7 +104,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   void _parseInitialTime() {
     _selectedHour = _initialTime.hour;
     _selectedMinute = _initialTime.minute;
-    _selectedPeriod = _initialTime.period;
+    _selectedPeriod = _initialTime.hour < 12 ? _DayPeriod.am : _DayPeriod.pm;
   }
 
   TimeOfDay _formatAsTimeOfDay() {
@@ -114,13 +116,13 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
       if (_selectedHour + 1 >= 24) {
         setState(() {
           _selectedHour = 0;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       } else {
         if (_selectedHour + 1 >= 12) {
           setState(() {
             _selectedHour++;
-            _selectedPeriod = DayPeriod.pm;
+            _selectedPeriod = _DayPeriod.pm;
           });
         } else {
           setState(() => _selectedHour++);
@@ -133,15 +135,15 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
         setState(() => _selectedMinute++);
       }
     } else {
-      if (_selectedPeriod == DayPeriod.am) {
+      if (_selectedPeriod == _DayPeriod.am) {
         setState(() {
           _selectedHour = _selectedHour + 12;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       } else {
         setState(() {
           _selectedHour = _selectedHour - 12;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       }
     }
@@ -153,13 +155,13 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
       if (_selectedHour - 1 < 0) {
         setState(() {
           _selectedHour = 23;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       } else {
         if (_selectedHour - 1 < 12) {
           setState(() {
             _selectedHour--;
-            _selectedPeriod = DayPeriod.am;
+            _selectedPeriod = _DayPeriod.am;
           });
         } else {
           setState(() => _selectedHour--);
@@ -172,15 +174,15 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
         setState(() => _selectedMinute--);
       }
     } else {
-      if (_selectedPeriod == DayPeriod.pm) {
+      if (_selectedPeriod == _DayPeriod.pm) {
         setState(() {
           _selectedHour = _selectedHour - 12;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       } else {
         setState(() {
           _selectedHour = _selectedHour + 12;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       }
     }
@@ -243,7 +245,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                     const Text(' '),
                     TimePickerFieldElement(
                       isSelected: _isPeriodSelected,
-                      element: _selectedPeriod == DayPeriod.am ? 'AM' : 'PM',
+                      element: _selectedPeriod == _DayPeriod.am ? 'AM' : 'PM',
                       onSelected: () {
                         setState(() {
                           _focusNode.requestFocus();
@@ -345,7 +347,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
             _selectedMinute,
             DateTime.now().second,
           ),
-          dayPeriod: _selectedPeriod == DayPeriod.am ? 'AM' : 'PM',
+          dayPeriod: _selectedPeriod == _DayPeriod.am ? 'AM' : 'PM',
           theme: timePickerTheme,
         ),
       ),

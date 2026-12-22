@@ -571,4 +571,67 @@ void main() {
       expect(divider.color, dividerColor);
     },
   );
+
+  group('MacosDatePicker day grid', () {
+    for (final (month, startWeekOnMonday) in [
+      (10, true),
+      (10, false),
+      (4, true),
+      (4, false),
+      (5, true),
+      (5, false),
+    ]) {
+      testWidgets('shows each day of 2023-$month once under its weekday when '
+          '"startWeekOnMonday" is $startWeekOnMonday', (tester) async {
+        const abbreviations = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+        await tester.pumpWidget(
+          MacosApp(
+            home: Center(
+              child: MacosDatePicker(
+                style: DatePickerStyle.graphical,
+                startWeekOnMonday: startWeekOnMonday,
+                initialDate: DateTime(2023, month),
+                onDateChanged: (date) {},
+              ),
+            ),
+          ),
+        );
+
+        final headers = tester
+            .widgetList<Text>(
+              find.descendant(
+                of: find.byType(GridView).first,
+                matching: find.byType(Text),
+              ),
+            )
+            .map((text) => text.data)
+            .toList();
+        final dayGrid = find.byType(GridView).last;
+        final children =
+            (tester.widget<GridView>(dayGrid).childrenDelegate
+                    as SliverChildListDelegate)
+                .children;
+        final daysInMonth = DateTime(2023, month + 1, 0).day;
+
+        for (var day = 1; day <= daysInMonth; day++) {
+          final dayText = find.descendant(
+            of: dayGrid,
+            matching: find.text('$day'),
+          );
+          expect(dayText, findsOneWidget, reason: 'day $day');
+          final cell = tester.widget(
+            find
+                .ancestor(of: dayText, matching: find.byType(GestureDetector))
+                .first,
+          );
+          final column = children.indexOf(cell) % 7;
+          expect(
+            headers[column],
+            abbreviations[DateTime(2023, month, day).weekday % 7],
+            reason: 'day $day',
+          );
+        }
+      });
+    }
+  });
 }
