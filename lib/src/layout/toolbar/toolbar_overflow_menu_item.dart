@@ -27,12 +27,14 @@ class ToolbarOverflowMenuItem extends StatefulWidget {
   /// An optional list of menu items to show in a submenu. This submenu will
   /// be opened at the left side, when the mouse hovers over this menu item.
   ///
-  /// Used when a toolbar pulldown button is included in the toolbar overflowed actions menu.
+  /// Used when a toolbar pulldown button is included in the toolbar overflowed
+  /// actions menu.
   final List<ToolbarOverflowMenuItem>? subMenuItems;
 
   /// If this menu item is currently selected, i.e. its submenu is open.
   ///
-  /// Used when a toolbar pulldown button is included in the toolbar overflowed actions menu.
+  /// Used when a toolbar pulldown button is included in the toolbar overflowed
+  /// actions menu.
   final bool? isSelected;
 
   @override

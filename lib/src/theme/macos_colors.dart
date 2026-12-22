@@ -263,25 +263,25 @@ class MacosColors {
   /// The text on a selected surface in a list or table.
   static const alternateSelectedControlTextColor = MacosColors.white;
 
-  ///	The text of a header cell in a table.
+  /// The text of a header cell in a table.
   static const headerTextColor = MacosColors.white;
 
-  ///	A separator between different sections of content.
+  /// A separator between different sections of content.
   static const separatorColor = MacosColor(0xff39373c);
 
-  ///	The gridlines of an interface element such as a table.
+  /// The gridlines of an interface element such as a table.
   static const gridColor = MacosColor(0xff39373c);
 
-  ///	The text in a document.
+  /// The text in a document.
   static const textColor = MacosColors.white;
 
-  ///	Text background.
+  /// Text background.
   static const textBackgroundColor = MacosColor(0xff1e1e1e);
 
-  ///	Selected text.
+  /// Selected text.
   static const selectedTextColor = MacosColors.white;
 
-  ///	The background of selected text.
+  /// The background of selected text.
   static const selectedTextBackgroundColor = MacosColor(0xff3f638b);
 
   /// A background for selected text in a non-key window or view.
@@ -364,14 +364,15 @@ class MacosColors {
     darkColor: Color.fromRGBO(152, 152, 157, 1),
   );
 
-  /// The color of the tick marks which are not selected (the portion to the right of the thumb) of [MacosSlider].
+  /// The color of the tick marks which are not selected (the portion to the
+  /// right of the thumb) of [MacosSlider].
   static const tickBackgroundColor = CupertinoDynamicColor.withBrightness(
     color: Color.fromRGBO(220, 220, 220, 1),
     darkColor: Color.fromRGBO(70, 70, 70, 1),
   );
 
-  /// The color of the slider in [MacosSlider] which is not selected (the portion
-  /// to the right of the thumb).
+  /// The color of the slider in [MacosSlider] which is not selected (the
+  /// portion to the right of the thumb).
   static const sliderBackgroundColor = CupertinoDynamicColor.withBrightness(
     color: Color.fromRGBO(0, 0, 0, 0.1),
     darkColor: Color.fromRGBO(255, 255, 255, 0.1),

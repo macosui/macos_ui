@@ -60,12 +60,12 @@ class MacosAlertDialog extends StatelessWidget {
 
   /// The primary action a user can take.
   ///
-  /// Must a [PushButton] with a [ControlSize] of `large`.
+  /// Must be a [PushButton] with a [ControlSize] of `large`.
   final PushButton primaryButton;
 
   /// The secondary action a user can take.
   ///
-  /// Must a [PushButton] with a [ControlSize] of `large`.
+  /// Must be a [PushButton] with a [ControlSize] of `large`.
   final PushButton? secondaryButton;
 
   /// Determines whether to lay out [primaryButton] and [secondaryButton]
@@ -108,7 +108,7 @@ class MacosAlertDialog extends StatelessWidget {
   /// }
   /// ```
   ///
-  /// Notable, the above widget is a `StatefulWidget`. Your widget must be
+  /// Notably, the above widget is a `StatefulWidget`. Your widget must be
   /// stateful or your checkbox will not update as you expect.
   final Widget? suppress;
 
@@ -213,7 +213,7 @@ class MacosAlertDialog extends StatelessWidget {
   }
 }
 
-/// Displays a macos alert dialog above the current contents of the app.
+/// Displays a macOS alert dialog above the current contents of the app.
 Future<T?> showMacosAlertDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,

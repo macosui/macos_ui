@@ -6,7 +6,7 @@ import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/graphical_time_picker_painter.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
 
-/// Defines the possibles [MacosTimePicker] styles.
+/// Defines the possible [MacosTimePicker] styles.
 enum TimePickerStyle {
   /// A text-only variant of the time picker.
   textual,
@@ -18,12 +18,12 @@ enum TimePickerStyle {
   combined,
 }
 
-/// {template onTimeChanged}
+/// {@template onTimeChanged}
 /// The action to perform when a new time is selected.
-/// {end-template}
+/// {@endtemplate}
 typedef OnTimeChanged = void Function(TimeOfDay time);
 
-/// {template macosTimePicker}
+/// {@template macosTimePicker}
 /// A [MacosTimePicker] lets the user choose a time.
 ///
 /// There are three types of [MacosTimePicker]s:
@@ -36,7 +36,7 @@ typedef OnTimeChanged = void Function(TimeOfDay time);
 ///
 /// The [onTimeChanged] callback passes through the user's selected time, and
 /// must be provided.
-/// {end-template}
+/// {@endtemplate}
 class MacosTimePicker extends StatefulWidget {
   /// {@macro macosTimePicker}
   const MacosTimePicker({

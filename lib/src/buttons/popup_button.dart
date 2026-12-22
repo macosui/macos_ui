@@ -759,7 +759,7 @@ class _MacosPopupMenuItemContainer extends StatelessWidget {
 
   /// Defines how the item is positioned within the container.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   ///
   /// See also:
   ///
@@ -849,11 +849,9 @@ class MacosPopupButton<T> extends StatefulWidget {
   /// If [value] is null and the button is enabled, [hint] will be displayed
   /// if it is non-null.
   ///
-  /// If [value] is null and the button is disabled, [disabledHint] will be displayed
-  /// if it is non-null. If [disabledHint] is null, then [hint] will be displayed
-  /// if it is non-null.
-  ///
-  /// The [autofocus] argument must not be null.
+  /// If [value] is null and the button is disabled, [disabledHint] will be
+  /// displayed if it is non-null. If [disabledHint] is null, then [hint] will
+  /// be displayed if it is non-null.
   ///
   /// The [popupColor] argument specifies the background color of the
   /// popup when it is open. If it is null, the appropriate macOS canvas color
@@ -901,34 +899,38 @@ class MacosPopupButton<T> extends StatefulWidget {
   /// If [value] is null and the button is enabled, [hint] will be displayed
   /// if it is non-null.
   ///
-  /// If [value] is null and the button is disabled, [disabledHint] will be displayed
-  /// if it is non-null. If [disabledHint] is null, then [hint] will be displayed
-  /// if it is non-null.
+  /// If [value] is null and the button is disabled, [disabledHint] will be
+  /// displayed if it is non-null. If [disabledHint] is null, then [hint] will
+  /// be displayed if it is non-null.
   final T? value;
 
   /// A placeholder widget that is displayed by the popup button.
   ///
-  /// If [value] is null and the popup is enabled ([items] and [onChanged] are non-null),
-  /// this widget is displayed as a placeholder for the popup button's value.
+  /// If [value] is null and the popup is enabled ([items] and [onChanged] are
+  /// non-null), this widget is displayed as a placeholder for the popup
+  /// button's value.
   ///
   /// If [value] is null and the popup is disabled and [disabledHint] is null,
   /// this widget is used as the placeholder.
   final Widget? hint;
 
-  /// A preferred placeholder widget that is displayed when the popup is disabled.
+  /// A preferred placeholder widget that is displayed when the popup is
+  /// disabled.
   ///
-  /// If [value] is null, the popup is disabled ([items] or [onChanged] is null),
-  /// this widget is displayed as a placeholder for the popup button's value.
+  /// If [value] is null, the popup is disabled ([items] or [onChanged] is
+  /// null), this widget is displayed as a placeholder for the popup button's
+  /// value.
   final Widget? disabledHint;
 
   /// Called when the user selects an item.
   ///
-  /// If the [onChanged] callback is null or the list of [MacosPopupButton.items]
-  /// is null then the popup button will be disabled, i.e. its up/down caret will
-  /// be displayed in grey and it will not respond to input. A disabled button
-  /// will display the [MacosPopupButton.disabledHint] widget if it is non-null.
-  /// If [MacosPopupButton.disabledHint] is also null but [MacosPopupButton.hint] is
-  /// non-null, [MacosPopupButton.hint] will instead be displayed.
+  /// If the [onChanged] callback is null or the list of
+  /// [MacosPopupButton.items] is null then the popup button will be disabled,
+  /// i.e. its up/down caret will be displayed in grey and it will not respond
+  /// to input. A disabled button will display the
+  /// [MacosPopupButton.disabledHint] widget if it is non-null. If
+  /// [MacosPopupButton.disabledHint] is also null but [MacosPopupButton.hint]
+  /// is non-null, [MacosPopupButton.hint] will instead be displayed.
   final ValueChanged<T?>? onChanged;
 
   /// Called when the popup button is tapped.
@@ -959,11 +961,11 @@ class MacosPopupButton<T> extends StatefulWidget {
   /// Defaults to MacosTheme.of(context).typography.body.
   final TextStyle? style;
 
-  /// If null, then the menu item heights will vary according to each menu item's
-  /// intrinsic height.
+  /// If null, then the menu item heights will vary according to each menu
+  /// item's intrinsic height.
   ///
-  /// The default value is [_kMinInteractiveDimension], which is also the minimum
-  /// height for menu items.
+  /// The default value is [_kMinInteractiveDimension], which is also the
+  /// minimum height for menu items.
   ///
   /// If this value is null and there isn't enough vertical room for the menu,
   /// then the menu's initial scroll offset may not align the selected item with
@@ -980,7 +982,7 @@ class MacosPopupButton<T> extends StatefulWidget {
 
   /// The background color of the popup.
   ///
-  /// If it is not provided, the the appropriate macOS canvas color
+  /// If it is not provided, the appropriate macOS canvas color
   /// will be used.
   final Color? popupColor;
 
@@ -997,7 +999,7 @@ class MacosPopupButton<T> extends StatefulWidget {
 
   /// Defines how the hint or the selected item is positioned within the button.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   ///
   /// See also:
   ///
@@ -1405,7 +1407,7 @@ class _UpDownCaretsPainter extends CustomPainter {
     final vPadding = size.height / 8 + 1.25;
     final hPadding = 2 * size.height / 8 + 1.25;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
       const BorderRadius.all(
         Radius.circular(radius),
@@ -1413,7 +1415,7 @@ class _UpDownCaretsPainter extends CustomPainter {
       Paint()..color = backgroundColor,
     );
 
-    /// Draw carets
+    // Draw carets
     final p1 = Offset(hPadding, size.height / 2 - 2.0);
     final p2 = Offset(size.width / 2, vPadding);
     final p3 = Offset(size.width / 2 + 1.0, vPadding + 1.0);

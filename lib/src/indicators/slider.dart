@@ -17,8 +17,8 @@ const double _kDiscreteThumbBorderRadius = 8;
 /// A slider is a horizontal track with a control, called a thumb,
 /// that people can adjust between a minimum and maximum value.
 ///
-/// The slider doesn't maintain any state itself, instead the user is expected to
-/// update this widget with a new [value] whenever the slider changes.
+/// The slider doesn't maintain any state itself, instead the user is expected
+/// to update this widget with a new [value] whenever the slider changes.
 ///
 /// {@endtemplate}
 class MacosSlider extends StatelessWidget {
@@ -50,8 +50,9 @@ class MacosSlider extends StatelessWidget {
 
   /// Whether the slider is discrete or continuous.
   ///
-  /// Continuous sliders have a thumb that can be dragged anywhere along the track.
-  /// Discrete sliders have a thumb that can only be dragged to the tick marks.
+  /// Continuous sliders have a thumb that can be dragged anywhere along the
+  /// track. Discrete sliders have a thumb that can only be dragged to the tick
+  /// marks.
   ///
   /// [splits] will only be considered if this is true.
   final bool discrete;
@@ -67,8 +68,8 @@ class MacosSlider extends StatelessWidget {
   /// This includes the split at [min] and [max]
   final int splits;
 
-  /// The color of the slider (the part where the thumb is sliding on) that is not
-  /// considered selected.
+  /// The color of the slider (the part where the thumb is sliding on) that is
+  /// not considered selected.
   ///
   /// Defaults to [CupertinoColors.quaternaryLabel]
   final Color backgroundColor;

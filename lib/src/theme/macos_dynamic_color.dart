@@ -6,11 +6,11 @@ import 'macos_theme.dart';
 extension MacosDynamicColor on CupertinoDynamicColor {
   /// Resolves the given [Color] by calling [resolveFrom].
   ///
-  /// If the given color is already a concrete [Color], it will be returned as is.
-  /// If the given color is null, returns null.
-  /// If the given color is a [CupertinoDynamicColor], but the given [BuildContext]
-  /// lacks the dependencies required to the color resolution, the default trait
-  /// value will be used ([Brightness.light] platform brightness, normal contrast,
+  /// If the given color is already a concrete [Color], it will be returned as
+  /// is. If the given color is null, returns null. If the given color is a
+  /// [CupertinoDynamicColor], but the given [BuildContext] lacks the
+  /// dependencies required to the color resolution, the default trait value
+  /// will be used ([Brightness.light] platform brightness, normal contrast,
   /// [CupertinoUserInterfaceLevelData.base] elevation level).
   ///
   /// See also:
@@ -24,11 +24,12 @@ extension MacosDynamicColor on CupertinoDynamicColor {
 
   /// Resolves the given [Color] by calling [resolveFrom].
   ///
-  /// If the given color is already a concrete [Color], it will be returned as is.
-  /// If the given color is a [CupertinoDynamicColor], but the given [BuildContext]
-  /// lacks the dependencies required to the color resolution, the default trait
-  /// value will be used ([Brightness.light] platform brightness, normal contrast,
-  /// [CupertinoUserInterfaceLevelData.base] elevation level).
+  /// If the given color is already a concrete [Color], it will be returned as
+  /// is. If the given color is a [CupertinoDynamicColor], but the given
+  /// [BuildContext] lacks the dependencies required to the color resolution,
+  /// the default trait value will be used ([Brightness.light] platform
+  /// brightness, normal contrast, [CupertinoUserInterfaceLevelData.base]
+  /// elevation level).
   ///
   /// See also:
   ///

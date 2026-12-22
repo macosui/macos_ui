@@ -27,7 +27,8 @@ enum ResizableSide {
 /// The [maxSize] and the [windowBreakpoint] default to `500.00`.
 /// [isResizable] defaults to `true`.
 ///
-/// The [startSize] is the initial width or height depending on the orientation of the pane.
+/// The [startSize] is the initial width or height depending on the orientation
+/// of the pane.
 /// {@endtemplate}
 class ResizablePane extends StatefulWidget {
   /// Creates a [ResizablePane] with an internal [MacosScrollbar].
@@ -81,15 +82,16 @@ class ResizablePane extends StatefulWidget {
        );
 
   /// The builder that creates a child to display in this widget, which will
-  /// use the provided [_scrollController] to enable the scrollbar to work.
+  /// use the provided scroll controller to enable the scrollbar to work.
   ///
-  /// Pass the [scrollController] obtained from this method, to a scrollable
+  /// Pass the `scrollController` obtained from this method, to a scrollable
   /// widget used in this method to work with the internal [MacosScrollbar].
   final ScrollableWidgetBuilder? builder;
 
   /// The child to display in this widget.
   ///
-  /// This is only referenced when the constructor used is [ResizablePane.noScrollbar].
+  /// This is only referenced when the constructor used is
+  /// [ResizablePane.noScrollBar].
   final Widget? child;
 
   /// Specify if this [ResizablePane] should have an internal [MacosScrollbar].
@@ -134,7 +136,8 @@ class ResizablePane extends StatefulWidget {
   /// Indicates the draggable side of the [ResizablePane] for resizing
   final ResizableSide resizableSide;
 
-  /// Specifies the width of the window at which this [ResizablePane] will be hidden.
+  /// Specifies the width of the window at which this [ResizablePane] will be
+  /// hidden.
   final double? windowBreakpoint;
 
   @override

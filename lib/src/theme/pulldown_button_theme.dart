@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosPulldownButtonThemeData], which is used to configure this theme.
 class MacosPulldownButtonTheme extends InheritedTheme {
   /// Creates a [MacosPulldownButtonTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosPulldownButtonTheme({
     super.key,
     required this.data,
@@ -23,7 +21,7 @@ class MacosPulldownButtonTheme extends InheritedTheme {
   /// The closest instance of this class that encloses the given context.
   ///
   /// If there is no enclosing [MacosPulldownButtonTheme] widget, then
-  /// [MacosThemeData.MacosPulldownButtonTheme] is used.
+  /// [MacosThemeData.pulldownButtonTheme] is used.
   ///
   /// Typical usage is as follows:
   ///
@@ -46,15 +44,16 @@ class MacosPulldownButtonTheme extends InheritedTheme {
       data != oldWidget.data;
 }
 
-/// A style that overrides the default appearance of
-/// [MacosPulldownButton]s when it is used with [MacosPulldownButtonTheme] or with the
-/// overall [MacosTheme]'s [MacosThemeData.MacosPulldownButtonTheme].
+/// A style that overrides the default appearance of [MacosPulldownButton]s when
+/// it is used with [MacosPulldownButtonTheme] or with the overall
+/// [MacosTheme]'s [MacosThemeData.pulldownButtonTheme].
 ///
 /// See also:
 ///
-///  * [MacosPulldownButtonTheme], the theme which is configured with this class.
-///  * [MacosThemeData.MacosPulldownButtonTheme], which can be used to override the default
-///    style for [MacosPulldownButton]s below the overall [MacosTheme].
+///  * [MacosPulldownButtonTheme], the theme which is configured with this
+///    class.
+///  * [MacosThemeData.pulldownButtonTheme], which can be used to override the
+///    default style for [MacosPulldownButton]s below the overall [MacosTheme].
 class MacosPulldownButtonThemeData with Diagnosticable {
   /// Creates a [MacosPulldownButtonThemeData].
   const MacosPulldownButtonThemeData({
@@ -66,7 +65,8 @@ class MacosPulldownButtonThemeData with Diagnosticable {
 
   /// The default highlight color for [MacosPulldownButton].
   ///
-  /// Sets the color of the caret icon and the color of a [MacosPulldownMenuItem]'s background when the mouse hovers over it.
+  /// Sets the color of the caret icon and the color of a
+  /// [MacosPulldownMenuItem]'s background when the mouse hovers over it.
   final Color? highlightColor;
 
   /// The default background color for [MacosPulldownButton].

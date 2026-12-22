@@ -38,12 +38,12 @@ class MacosCheckbox extends StatelessWidget {
   /// [MacosThemeData.accentColor] is used
   final Color? activeColor;
 
-  /// The background color when the checkbox is disabled. [CupertinoColors.quaternaryLabel]
-  /// is used by default
+  /// The background color when the checkbox is disabled.
+  /// [CupertinoColors.quaternaryLabel] is used by default
   final Color disabledColor;
 
-  /// The color of the border when the checkbox is off. [CupertinoColors.tertiaryLabel]
-  /// is used by default
+  /// The color of the border when the checkbox is off.
+  /// [CupertinoColors.tertiaryLabel] is used by default
   final Color offBorderColor;
 
   /// The semantic label used by screen readers.
@@ -411,7 +411,7 @@ class _BoxDecorationBuilder {
     }
   }
 
-  /// Builds a [BoxDecoration] for a [MacosPushButton].
+  /// Builds a [BoxDecoration] for a [MacosCheckbox].
   static BoxDecoration buildBoxDecoration({
     required AccentColor accentColor,
     required bool isEnabled,

@@ -44,9 +44,8 @@ class SidebarItem with Diagnosticable {
   /// Defaults to transparent.
   final Color? unselectedColor;
 
-  /// The [shape] property specifies the outline (border) of the
-  /// decoration. The shape must not be null. It's used alongside
-  /// [selectedColor].
+  /// The [shape] property specifies the outline (border) of the decoration.
+  /// It's used alongside [selectedColor].
   final ShapeBorder? shape;
 
   /// The focus node used by this item.

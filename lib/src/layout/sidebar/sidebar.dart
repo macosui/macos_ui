@@ -27,9 +27,9 @@ class Sidebar {
   }) : dragClosedBuffer = dragClosedBuffer ?? minWidth / 2;
 
   /// The builder that creates a child to display in this widget, which will
-  /// use the provided [_scrollController] to enable the scrollbar to work.
+  /// use the provided scroll controller to enable the scrollbar to work.
   ///
-  /// Pass the [scrollController] obtained from this method to a scrollable
+  /// Pass the `scrollController` obtained from this method to a scrollable
   /// widget used in this method to work with the internal [MacosScrollbar].
   final ScrollableWidgetBuilder builder;
 
@@ -89,8 +89,8 @@ class Sidebar {
   /// less than the [minWidth].
   final double? startWidth;
 
-  /// Empty space to inscribe inside the title bar. The [child], if any, is
-  /// placed inside this padding.
+  /// Empty space to inscribe inside the [Sidebar], around the widget returned
+  /// by [builder].
   ///
   /// Defaults to `EdgeInsets.zero`.
   final EdgeInsets padding;
@@ -110,7 +110,8 @@ class Sidebar {
 
   /// Specifies the top offset of the sidebar.
   ///
-  /// Defaults to `51.0` which levels it up with the default height of the [TitleBar]
+  /// Defaults to `51.0` which levels it up with the default height of the
+  /// [TitleBar]
   final double topOffset;
 
   /// Whether the sidebar should be open by default or not.

@@ -35,7 +35,7 @@ The features of `macos_ui` that will _not_ work on platforms other than macOS du
 
 ### <img src="https://storage.googleapis.com/cms-storage-bucket/0dbfcc7a59cd1cf16282.png" height="14"/> Flutter Compatibility
 
-Starting with version `2.2.0+1`, `macos_ui` requires Flutter `3.35.0` or higher due to a depredation in Flutter 3.35.0. If you use an older Flutter version along with `macos_ui` version `2.2.0+1`, only version `2.2.0` will be available to you when you run `flutter pub get`.
+Starting with version `2.2.0+1`, `macos_ui` requires Flutter `3.35.0` or higher due to a deprecation in Flutter 3.35.0. If you use an older Flutter version along with `macos_ui` version `2.2.0+1`, only version `2.2.0` will be available to you when you run `flutter pub get`.
 
 **We therefore strongly recommend that you use Flutter `3.35.0` or higher if developing with `macos_ui` so that you gain access to the latest features and fixes.**
 
@@ -44,7 +44,7 @@ Starting with version `2.2.0+1`, `macos_ui` requires Flutter `3.35.0` or higher 
 Since at this time Flutter does not allow UI elements to overflow the bounds of the window, popups are constrained to
 the available space.
 
-Therefore, if you are using widgets that create popups in your toolbar, like `ToolBarPopupButton`, you 
+Therefore, if you are using widgets that create popups in your toolbar, like `ToolBarPullDownButton`, you 
 should avoid allowing your application window to be resized below the height of your tallest popup.
 
 ## Contents
@@ -283,7 +283,7 @@ Creates a toolbar in the `MacosScaffold`. The toolbar appears below the title ba
 
 A toolbar provides convenient access to frequently used commands and features (toolbar items). Different routes of your app could have different toolbars. 
 
-Toolbar items include `ToolBarIconButton`, `ToolBarPulldownButton`, and `ToolBarSpacer` widgets, and should be provided via the `items` property. The action of every toolbar item should also be provided as a menu bar command of your app.
+Toolbar items include `ToolBarIconButton`, `ToolBarPullDownButton`, and `ToolBarSpacer` widgets, and should be provided via the `actions` property. The action of every toolbar item should also be provided as a menu bar command of your app.
 
 Toolbars look best and are easiest to understand when they contain elements of the same type (so either use labels for every toolbar item or not).
 
@@ -375,7 +375,7 @@ CustomToolbarItem(
 is compatible with scrollable widgets like `CustomScrollView` and `NestedScrollView`. There are three additional 
 properties on `SliverToolBar`:
 * `pinned`, which determines if the toolbar should remain visible while scrolling
-* `floating`, which determines if the toolbar should become visible as soon as the use starts scrolling upwards
+* `floating`, which determines if the toolbar should become visible as soon as the user starts scrolling upwards
 * `opacity`, which manages the translucency effect of the toolbar
 
 This widget enables developers to achieve the toolbar behaviors seen in Apple's App Store.
@@ -517,7 +517,7 @@ Here's an example of how to create a help button:
 ```dart
 HelpButton(
   onPressed: () {
-    print('pressed help button'),
+    print('pressed help button');
   },
 )
 ```
@@ -536,14 +536,17 @@ buttons provide the user a set of related but mutually exclusive choices. A radi
 Here's an example of how to create a basic radio button:
 
 ```dart
-bool selected = false;
+enum Fruit { apple, orange }
 
-MacosRadioButton(
-  value: selected,
+Fruit? selected = Fruit.apple;
+
+MacosRadioButton<Fruit>(
+  value: Fruit.apple,
+  groupValue: selected,
   onChanged: (value) {
     setState(() => selected = value);
   },
-),
+)
 ```
 
 ## PulldownButton
@@ -562,7 +565,7 @@ If `items` is null, the button will be disabled (greyed out).
 
 The menu can also be navigated with the up/down keys and an action selected with the Return key.
 
-It can also appear in the toolbar, via the `ToolBarPulldownButton` widget.
+It can also appear in the toolbar, via the `ToolBarPullDownButton` widget.
 
 | Dark Theme                                 | Light Theme                                |
 | ------------------------------------------ | ------------------------------------------ |
@@ -673,7 +676,7 @@ PushButton(
 A switch (also known as a toggle) is a control that offers a binary choice between two mutually exclusive states — on and off. A switch shows that it's on when the 
 accent color is visible and off when the switch appears colorless.
 
-The `ContolSize` enum can be passed to the `size` property to control the size of the switch. `MacosSwitch` supports the following
+The `ControlSize` enum can be passed to the `size` property to control the size of the switch. `MacosSwitch` supports the following
 control sizes:
 * `mini`
 * `small`
@@ -794,7 +797,7 @@ MacosSearchField(
 )
 ```
 
-Check the `examples/fields_page` for more examples.
+Check the `example/lib/pages/fields_page.dart` for more examples.
 
 # Labels
 

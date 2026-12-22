@@ -11,7 +11,8 @@ const _eventChannel = EventChannel('dev.groovinchip.macos_ui/color_panel');
 
 /// Describes the possible modes for an `NSColorPanel`.
 ///
-/// Source documentation: https://developer.apple.com/documentation/appkit/nscolorpanel/mode
+/// Source documentation:
+/// https://developer.apple.com/documentation/appkit/nscolorpanel/mode
 enum ColorPickerMode {
   /// No color panel mode.
   none,

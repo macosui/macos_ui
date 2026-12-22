@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosDatePickerThemeData], which is used to configure this theme.
 class MacosDatePickerTheme extends InheritedTheme {
   /// Builds a [MacosDatePickerTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosDatePickerTheme({
     super.key,
     required this.data,

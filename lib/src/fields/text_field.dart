@@ -71,7 +71,8 @@ const Color _kDisabledBackground = CupertinoDynamicColor.withBrightness(
 // throughout the codebase.
 const int _iOSHorizontalCursorOffsetPixels = -2;
 
-/// Visibility of text field overlays based on the state of the current text entry.
+/// Visibility of text field overlays based on the state of the current text
+/// entry.
 ///
 /// Used to toggle the visibility behavior of the optional decorating widgets
 /// surrounding the [EditableText] such as the clear text button.
@@ -137,12 +138,12 @@ class _TextFieldSelectionGestureDetectorBuilder
   }
 }
 
-/// An macos-style text field.
+/// A macOS-style text field.
 ///
-/// A text field lets the user enter text, either with a hardware keyboard or with
-/// an onscreen keyboard.
+/// A text field lets the user enter text, either with a hardware keyboard or
+/// with an onscreen keyboard.
 ///
-/// This widget corresponds to a `NSTextField` on macos.
+/// This widget corresponds to a `NSTextField` on macOS.
 ///
 /// The text field calls the [onChanged] callback whenever the user changes the
 /// text in the field. If the user indicates that they are done typing in the
@@ -193,13 +194,14 @@ class _TextFieldSelectionGestureDetectorBuilder
 /// See also:
 ///
 ///  * <https://developer.apple.com/design/human-interface-guidelines/macos/fields-and-labels/text-fields/>
-///  * [MacosTextField], an alternative text field widget that follows the Material
-///    Design UI conventions.
+///  * [MacosTextField], an alternative text field widget that follows the
+///    Material Design UI conventions.
 ///  * [EditableText], which is the raw text editing control at the heart of a
 ///    [TextField].
-///  * Learn how to use a [TextEditingController] in one of our [cookbook recipes](https://flutter.dev/docs/cookbook/forms/text-field-changes#2-use-a-texteditingcontroller).
+///  * Learn how to use a [TextEditingController] in one of our
+///    [cookbook recipes](https://flutter.dev/docs/cookbook/forms/text-field-changes#2-use-a-texteditingcontroller).
 class MacosTextField extends StatefulWidget {
-  /// Creates an macos-style text field.
+  /// Creates a macOS-style text field.
   ///
   /// To provide a prefilled text entry, pass in a [TextEditingController] with
   /// an initial value to the [controller] parameter.
@@ -220,13 +222,7 @@ class MacosTextField extends StatefulWidget {
   ///
   /// The [selectionHeightStyle] and [selectionWidthStyle] properties allow
   /// changing the shape of the selection highlighting. These properties default
-  /// to [ui.BoxHeightStyle.tight] and [ui.BoxWidthStyle.tight] respectively and
-  /// must not be null.
-  ///
-  /// The [autocorrect], [autofocus], [clearButtonMode], [dragStartBehavior],
-  /// [expands], [maxLengthEnforcement], [obscureText], [prefixMode], [readOnly],
-  /// [scrollPadding], [suffixMode], [textAlign], [selectionHeightStyle],
-  /// [selectionWidthStyle], and [enableSuggestions] properties must not be null.
+  /// to [ui.BoxHeightStyle.tight] and [ui.BoxWidthStyle.tight] respectively.
   ///
   /// See also:
   ///
@@ -348,13 +344,7 @@ class MacosTextField extends StatefulWidget {
   ///
   /// The [selectionHeightStyle] and [selectionWidthStyle] properties allow
   /// changing the shape of the selection highlighting. These properties default
-  /// to [ui.BoxHeightStyle.tight] and [ui.BoxWidthStyle.tight] respectively and
-  /// must not be null.
-  ///
-  /// The [autocorrect], [autofocus], [clearButtonMode], [dragStartBehavior],
-  /// [expands], [maxLengthEnforcement], [obscureText], [prefixMode], [readOnly],
-  /// [scrollPadding], [suffixMode], [textAlign], [selectionHeightStyle],
-  /// [selectionWidthStyle], and [enableSuggestions] properties must not be null.
+  /// to [ui.BoxHeightStyle.tight] and [ui.BoxWidthStyle.tight] respectively.
   ///
   /// See also:
   ///
@@ -475,8 +465,8 @@ class MacosTextField extends StatefulWidget {
   /// no box decoration.
   final BoxDecoration? decoration;
 
-  /// Controls the [BoxDecoration] of the box behind the text input when focused.
-  /// This decoration is drawn above [decoration].
+  /// Controls the [BoxDecoration] of the box behind the text input when
+  /// focused. This decoration is drawn above [decoration].
   ///
   /// Defaults to having a rounded rectangle blue border and can be null to have
   /// no box decoration.
@@ -505,7 +495,8 @@ class MacosTextField extends StatefulWidget {
   ///
   /// Defaults to the [style] property with w300 font weight and grey color.
   ///
-  /// If specifically set to null, placeholder's style will be the same as [style].
+  /// If specifically set to null, placeholder's style will be the same as
+  /// [style].
   final TextStyle? placeholderStyle;
 
   /// An optional [Widget] to display before the text.
@@ -1528,7 +1519,7 @@ class _MacosTextFieldState extends State<MacosTextField>
           child: IgnorePointer(
             ignoring: !enabled,
             child: AnimatedContainer(
-              /// Value eyeballed from MacOS Big Sur
+              // Value eyeballed from macOS Big Sur
               duration: const Duration(milliseconds: 125),
               decoration: _effectiveFocusNode.hasFocus
                   ? focusedDecoration

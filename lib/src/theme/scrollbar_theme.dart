@@ -80,8 +80,8 @@ class MacosScrollbarThemeData with Diagnosticable {
   /// descendant [MacosScrollbar] widgets.
   final double? thickness;
 
-  /// Overrides the default value of [MacosScrollbar.hoverThickness] in all
-  /// descendant [MacosScrollbar] widgets when hovering is active.
+  /// Overrides the default value of [MacosScrollbar.thicknessWhileHovering]
+  /// in all descendant [MacosScrollbar] widgets when hovering is active.
   final double? thicknessWhileHovering;
 
   /// Overrides the default value of [MacosScrollbar.thumbVisibility] in all
@@ -117,8 +117,6 @@ class MacosScrollbarThemeData with Diagnosticable {
   }
 
   /// Linearly interpolate between two Scrollbar themes.
-  ///
-  /// The argument `t` must not be null.
   ///
   /// {@macro dart.ui.shadow.lerp}
   // ignore: code-metrics

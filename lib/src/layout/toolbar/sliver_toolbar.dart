@@ -89,15 +89,16 @@ class SliverToolBar extends StatefulWidget with Diagnosticable {
 
   /// Controls whether we should try to imply the leading widget if null.
   ///
-  /// If `true` and [leading] is null, automatically try to deduce what the leading
-  /// widget should be. If `false` and [leading] is null, leading space is given to [title].
-  /// If leading widget is not null, this parameter has no effect.
+  /// If `true` and [leading] is null, automatically try to deduce what the
+  /// leading widget should be. If `false` and [leading] is null, leading space
+  /// is given to [title]. If leading widget is not null, this parameter has no
+  /// effect.
   final bool automaticallyImplyLeading;
 
-  /// A list of [ToolbarItem] widgets to display in a row after the [title] widget,
-  /// as the toolbar actions.
+  /// A list of [ToolbarItem] widgets to display in a row after the [title]
+  /// widget, as the toolbar actions.
   ///
-  /// Toolbar items include [ToolBarIconButton], [ToolBarPulldownButton],
+  /// Toolbar items include [ToolBarIconButton], [ToolBarPullDownButton],
   /// [ToolBarSpacer], and [CustomToolbarItem] widgets.
   ///
   /// If the toolbar actions exceed the available toolbar width (e.g. when the

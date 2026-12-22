@@ -30,7 +30,7 @@ class MacosSearchField<T> extends StatefulWidget {
   /// [onResultSelected] property.
   ///
   /// You can also set a callback action individually for each
-  /// [SearchResultItem] via the [onSelected] property.
+  /// [SearchResultItem] via the [SearchResultItem.onSelected] property.
   const MacosSearchField({
     super.key,
     this.results,
@@ -104,8 +104,8 @@ class MacosSearchField<T> extends StatefulWidget {
   /// no box decoration.
   final BoxDecoration? decoration;
 
-  /// Controls the [BoxDecoration] of the box behind the text input when focused.
-  /// This decoration is drawn above [decoration].
+  /// Controls the [BoxDecoration] of the box behind the text input when
+  /// focused. This decoration is drawn above [decoration].
   ///
   /// Defaults to having a rounded rectangle blue border and can be null to have
   /// no box decoration.
@@ -133,7 +133,8 @@ class MacosSearchField<T> extends StatefulWidget {
   ///
   /// Defaults to the [style] property with w300 font weight and grey color.
   ///
-  /// If specifically set to null, placeholder's style will be the same as [style].
+  /// If specifically set to null, placeholder's style will be the same as
+  /// [style].
   final TextStyle? placeholderStyle;
 
   /// The style to use for the text being edited.
@@ -149,7 +150,9 @@ class MacosSearchField<T> extends StatefulWidget {
   /// {@macro flutter.widgets.editableText.autofocus}
   final bool autofocus;
 
-  /// {@macro flutter.widgets.editableText.autocorrect}
+  /// Whether to enable autocorrection.
+  ///
+  /// Defaults to `true`.
   final bool autocorrect;
 
   /// {@macro flutter.widgets.editableText.maxLines}
@@ -193,7 +196,8 @@ class MacosSearchField<T> extends StatefulWidget {
 
   /// Use this to get the current search query of the [MacosSearchField].
   ///
-  /// {@macro flutter.widgets.editableText.onChanged}
+  /// Called when the user inserts or deletes text. It isn't called when the
+  /// text is changed programmatically via the [controller].
   final ValueChanged<String>? onChanged;
 
   /// {@macro flutter.widgets.editableText.inputFormatters}
@@ -202,8 +206,7 @@ class MacosSearchField<T> extends StatefulWidget {
   /// Disables the text field when false.
   ///
   /// Text fields in disabled states have a light grey background and don't
-  /// respond to touch events including the [prefix], [suffix] and the clear
-  /// button.
+  /// respond to touch events, including on the clear button.
   final bool? enabled;
 
   /// {@macro flutter.material.textfield.onTap}

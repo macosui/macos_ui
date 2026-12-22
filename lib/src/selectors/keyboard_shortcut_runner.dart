@@ -29,7 +29,7 @@ class KeyboardShortcutRunner extends StatelessWidget {
     this.focusNode,
   });
 
-  /// This child of this widget.
+  /// The child of this widget.
   final Widget child;
 
   /// The function to execute when the "up arrow" key is pressed.

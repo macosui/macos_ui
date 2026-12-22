@@ -14,8 +14,8 @@ CupertinoDynamicColor _kScrollbarColor = CupertinoDynamicColor.withBrightness(
 /// are not overridden when constructing the respective widgets instances.
 ///
 /// Descendant widgets can retrieve the current [MacosThemeData] by calling
-/// [MacosThemeData.of]. An [InheritedWidget] dependency is created when
-/// an ancestor [MacosThemeData] is retrieved via [MacosThemeData.of].
+/// [MacosTheme.of]. An [InheritedWidget] dependency is created when
+/// an ancestor [MacosThemeData] is retrieved via [MacosTheme.of].
 ///
 /// See also:
 ///
@@ -24,8 +24,6 @@ CupertinoDynamicColor _kScrollbarColor = CupertinoDynamicColor.withBrightness(
 ///    value of [MacosApp.theme].
 class MacosTheme extends StatelessWidget {
   /// Creates a [MacosTheme] to change descendant macOS widgets' styling.
-  ///
-  /// The [data] and [child] parameters must not be null.
   const MacosTheme({super.key, required this.data, required this.child});
 
   /// The [MacosThemeData] styling for this theme.
@@ -63,8 +61,9 @@ class MacosTheme extends StatelessWidget {
   /// Retrieves the [Brightness] to use for descendant macOS widgets, based
   /// on the value of [MacosThemeData.brightness] in the given [context].
   ///
-  /// If no [MacosTheme] can be found in the given [context], or its `brightness`
-  /// is null, it will fall back to [MediaQueryData.platformBrightness].
+  /// If no [MacosTheme] can be found in the given [context], or its
+  /// `brightness` is null, it will fall back to
+  /// [MediaQueryData.platformBrightness].
   ///
   /// Throws an exception if no valid [MacosTheme] or [MediaQuery] widgets
   /// exist in the ancestry tree.
@@ -474,7 +473,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
 
   /// The overall theme brightness.
   ///
-  /// The default [TextStyle] color for the [textTheme] is black if the
+  /// The default [TextStyle] color for the [typography] is black if the
   /// theme is constructed with [Brightness.light] and white if the
   /// theme is constructed with [Brightness.dark].
   final Brightness brightness;
@@ -494,7 +493,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
   final PushButtonThemeData pushButtonTheme;
 
   /// The color to use when painting the line used for the [TitleBar] bottom,
-  /// [Sidebar] and [ResizableBar] sides
+  /// [Sidebar] and [ResizablePane] sides.
   final Color dividerColor;
 
   /// The default style for [HelpButton]s below the overall [MacosTheme].
@@ -520,7 +519,8 @@ class MacosThemeData extends Equatable with Diagnosticable {
   /// The default style for [MacosPopupButton]s below the overall [MacosTheme]
   final MacosPopupButtonThemeData popupButtonTheme;
 
-  /// The default style for [MacosPulldownButton]s below the overall [MacosTheme]
+  /// The default style for [MacosPulldownButton]s below the overall
+  /// [MacosTheme]
   final MacosPulldownButtonThemeData pulldownButtonTheme;
 
   /// The default style for [MacosDatePicker]s below the overall [MacosTheme]
@@ -600,7 +600,8 @@ class MacosThemeData extends Equatable with Diagnosticable {
     );
   }
 
-  /// Creates a copy of this theme but with the given fields replaced with the new values.
+  /// Creates a copy of this theme but with the given fields replaced with the
+  /// new values.
   MacosThemeData copyWith({
     Brightness? brightness,
     Color? primaryColor,

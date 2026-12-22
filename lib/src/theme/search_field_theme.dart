@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosSearchFieldThemeData], which is used to configure this theme.
 class MacosSearchFieldTheme extends InheritedTheme {
   /// Creates a [MacosSearchFieldTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosSearchFieldTheme({
     super.key,
     required this.data,
@@ -23,7 +21,7 @@ class MacosSearchFieldTheme extends InheritedTheme {
   /// The closest instance of this class that encloses the given context.
   ///
   /// If there is no enclosing [MacosSearchFieldTheme] widget, then
-  /// [MacosThemeData.MacosSearchFieldTheme] is used.
+  /// [MacosThemeData.searchFieldTheme] is used.
   ///
   /// Typical usage is as follows:
   ///
@@ -49,13 +47,13 @@ class MacosSearchFieldTheme extends InheritedTheme {
 /// {@template macosSearchFieldThemeData}
 /// A style that overrides the default appearance of
 /// [MacosSearchField]s when it is used with [MacosSearchFieldTheme] or with the
-/// overall [MacosTheme]'s [MacosThemeData.MacosSearchFieldTheme].
+/// overall [MacosTheme]'s [MacosThemeData.searchFieldTheme].
 ///
 /// See also:
 ///
 ///  * [MacosSearchFieldTheme], the theme which is configured with this class.
-///  * [MacosThemeData.MacosSearchFieldTheme], which can be used to override the default
-///    style for [MacosSearchField]s below the overall [MacosTheme].
+///  * [MacosThemeData.searchFieldTheme], which can be used to override the
+///    default style for [MacosSearchField]s below the overall [MacosTheme].
 /// {@endtemplate}
 class MacosSearchFieldThemeData with Diagnosticable {
   /// {@macro macosSearchFieldThemeData}
@@ -66,7 +64,7 @@ class MacosSearchFieldThemeData with Diagnosticable {
 
   /// The default highlight color for [MacosSearchField].
   ///
-  /// Sets the color of a [SearchSuggestionItem]'s background when the mouse
+  /// Sets the color of a [SearchResultItem]'s background when the mouse
   /// hovers over it.
   final Color? highlightColor;
 

@@ -36,8 +36,6 @@ class MacosApp extends StatefulWidget {
   /// unsupported route.
   ///
   /// This class creates an instance of [CupertinoApp].
-  ///
-  /// The boolean arguments, [routes], and [navigatorObservers], must not be null.
   const MacosApp({
     super.key,
     this.navigatorKey,
@@ -460,7 +458,8 @@ class _MacosAppState extends State<MacosApp> {
 ///  * [ScrollBehavior], the default scrolling behavior extended by this class.
 class MacosScrollBehavior extends ScrollBehavior {
   /// Creates a MacosScrollBehavior that decorates [Scrollable]s with
-  /// [MacosScrollbar]s based on the current platform and provided [ScrollableDetails].
+  /// [MacosScrollbar]s based on the current platform and provided
+  /// [ScrollableDetails].
   const MacosScrollBehavior();
 
   /*@override

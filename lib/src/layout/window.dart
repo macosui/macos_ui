@@ -63,11 +63,12 @@ class MacosWindow extends StatefulWidget {
   /// [#16296](https://github.com/flutter/flutter/issues/16296) is resolved in
   /// the Flutter project.
   ///
-  /// Since the disabling of wallpaper tinting may be found to be too noticeable,
-  /// this property may be used to disable wallpaper tinting outright.
+  /// Since the disabling of wallpaper tinting may be found to be too
+  /// noticeable, this property may be used to disable wallpaper tinting
+  /// outright.
   final bool disableWallpaperTinting;
 
-  /// The state of the sidebar's [NSVisualEffectView].
+  /// The state of the sidebar's `NSVisualEffectView`.
   ///
   /// Possible values are:
   ///
@@ -640,8 +641,7 @@ class MacosWindowScope extends InheritedWidget {
   /// [ResizablePane] and [ContentArea] are other widgets that depend
   /// on the [MacosWindowScope] for layout.
   ///
-  /// The [constraints], [contentAreaWidth], [child], [valueNotifier]
-  /// and [_scaffoldState] arguments are required and must not be null.
+  /// The [constraints] are those of the enclosing [MacosWindow].
   const MacosWindowScope({
     super.key,
     required this.constraints,
@@ -662,13 +662,11 @@ class MacosWindowScope extends InheritedWidget {
   /// Provides a callback which will be used to privately toggle the sidebar.
   final Function _endSidebarToggler;
 
-  /// Returns the [MacosWindowScope] of the [MacosWindow] that most tightly encloses
-  /// the given [context].
+  /// Returns the [MacosWindowScope] of the [MacosWindow] that most tightly
+  /// encloses the given [context].
   ///
-  /// If the [context] does not have a [MacosWindow] as its ancestor, an assertion
-  /// is thrown.
-  ///
-  /// The [context] argument must not be null.
+  /// If the [context] does not have a [MacosWindow] as its ancestor, an
+  /// assertion is thrown.
   static MacosWindowScope of(BuildContext context) {
     final MacosWindowScope? result = context
         .dependOnInheritedWidgetOfExactType<MacosWindowScope>();
@@ -679,10 +677,8 @@ class MacosWindowScope extends InheritedWidget {
   /// Returns a [MacosWindowScope] of the [MacosWindow] that most tightly
   /// encloses the given [context]. The result can be null.
   ///
-  /// If this [context] does not have a [MacosWindow] as its ancestor, the result
-  /// returned is null.
-  ///
-  /// The [context] argument must not be null.
+  /// If this [context] does not have a [MacosWindow] as its ancestor, the
+  /// result returned is null.
   static MacosWindowScope? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<MacosWindowScope>();
   }
@@ -701,10 +697,10 @@ class MacosWindowScope extends InheritedWidget {
     _sidebarToggler();
   }
 
-  /// Toggles the [endSidebar] of the [MacosWindow].
+  /// Toggles the [MacosWindow.endSidebar] of the [MacosWindow].
   ///
-  /// This does not change the current width of the [endSidebar]. It only
-  /// hides or shows it.
+  /// This does not change the current width of the [MacosWindow.endSidebar].
+  /// It only hides or shows it.
   void toggleEndSidebar() {
     _endSidebarToggler();
   }

@@ -6,7 +6,7 @@ import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
 
-/// Defines the possibles [MacosDatePicker] styles.
+/// Defines the possible [MacosDatePicker] styles.
 enum DatePickerStyle {
   /// A text-only date picker.
   textual,
@@ -18,12 +18,12 @@ enum DatePickerStyle {
   combined,
 }
 
-/// {template onDateChanged}
+/// {@template onDateChanged}
 /// The action to perform when a new date is selected.
-/// {endtemplate}
+/// {@endtemplate}
 typedef OnDateChanged = void Function(DateTime date);
 
-/// {template macosDatePicker}
+/// {@template macosDatePicker}
 /// A [MacosDatePicker] lets the user choose a date.
 ///
 /// There are three types of [MacosDatePicker]s:
@@ -36,9 +36,9 @@ typedef OnDateChanged = void Function(DateTime date);
 ///
 /// The [onDateChanged] callback passes through the user's selected date, and
 /// must be provided.
-/// {endtemplate}
+/// {@endtemplate}
 class MacosDatePicker extends StatefulWidget {
-  /// {macro macosDatePicker}
+  /// {@macro macosDatePicker}
   const MacosDatePicker({
     super.key,
     this.style = DatePickerStyle.combined,
@@ -78,7 +78,7 @@ class MacosDatePicker extends StatefulWidget {
   /// Defaults to [DatePickerStyle.combined].
   final DatePickerStyle style;
 
-  /// {macro onDateChanged}
+  /// {@macro onDateChanged}
   final OnDateChanged onDateChanged;
 
   /// Set an initial date for the picker.
@@ -89,7 +89,8 @@ class MacosDatePicker extends StatefulWidget {
   /// A list of 7 strings, one for each day of the week, starting with Sunday.
   final List<String> weekdayAbbreviations;
 
-  /// A list of 12 strings, one for each month of the year, starting with January.
+  /// A list of 12 strings, one for each month of the year, starting with
+  /// January.
   final List<String> monthAbbreviations;
 
   /// Changes the way dates are displayed in the textual interface.
@@ -108,7 +109,8 @@ class MacosDatePicker extends StatefulWidget {
   /// Allows for changing the order of day headers in the graphical Date Picker
   /// to Mo, Tu, We, Th, Fr, Sa, Su.
   ///
-  /// This is useful for internationalization purposes, as many countries begin their weeks on Mondays.
+  /// This is useful for internationalization purposes, as many countries begin
+  /// their weeks on Mondays.
   ///
   /// Defaults to `false`.
   final bool? startWeekOnMonday;

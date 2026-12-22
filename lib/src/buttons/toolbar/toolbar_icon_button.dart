@@ -34,7 +34,8 @@ class ToolBarIconButton extends ToolbarItem {
   /// Typically a [MacosIcon] widget.
   final Widget icon;
 
-  /// The callback that is called when the button is tapped or otherwise activated.
+  /// The callback that is called when the button is tapped or otherwise
+  /// activated.
   ///
   /// If this is set to null, the button will be disabled (greyed out).
   final VoidCallback? onPressed;

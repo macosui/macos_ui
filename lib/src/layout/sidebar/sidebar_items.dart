@@ -10,17 +10,18 @@ const ShapeBorder _defaultShape = RoundedRectangleBorder(
 /// {@template sidebarItemSize}
 /// Enumerates the size specifications of [SidebarItem]s
 ///
-/// Values were adapted from https://developer.apple.com/design/human-interface-guidelines/components/navigation-and-search/sidebars/#platform-considerations
+/// Values were adapted from
+/// https://developer.apple.com/design/human-interface-guidelines/components/navigation-and-search/sidebars/#platform-considerations
 /// and were eyeballed against apps like App Store, Notes, and Mail.
 /// {@endtemplate}
 enum SidebarItemSize {
   /// A small [SidebarItem]. Has a [height] of 24 and an [iconSize] of 12.
   small(24.0, 12.0),
 
-  /// A medium [SidebarItem]. Has a [height] of 28 and an [iconSize] of 16.
+  /// A medium [SidebarItem]. Has a [height] of 29 and an [iconSize] of 16.
   medium(29.0, 16.0),
 
-  /// A large [SidebarItem]. Has a [height] of 32 and an [iconSize] of 20.0.
+  /// A large [SidebarItem]. Has a [height] of 36 and an [iconSize] of 18.
   large(36.0, 18.0);
 
   /// {@macro sidebarItemSize}
@@ -59,7 +60,7 @@ class SidebarItems extends StatelessWidget {
   final List<SidebarItem> items;
 
   /// The current selected index. It must be in the range of 0 to
-  /// [items.length]
+  /// `items.length`.
   final int currentIndex;
 
   /// Called when the current selected index should be changed.
@@ -85,9 +86,8 @@ class SidebarItems extends StatelessWidget {
   /// Defaults to transparent.
   final Color? unselectedColor;
 
-  /// The [shape] property specifies the outline (border) of the
-  /// decoration. The shape must not be null. It's used alongside
-  /// [selectedColor].
+  /// The [shape] property specifies the outline (border) of the decoration.
+  /// It's used alongside [selectedColor].
   final ShapeBorder? shape;
 
   /// Specifies the kind of cursor to use for all sidebar items.
@@ -322,9 +322,7 @@ class _SidebarItem extends StatelessWidget {
     required this.selected,
   }) : super(key: key);
 
-  /// The widget to lay out first.
-  ///
-  /// Typically an [Icon]
+  /// The [SidebarItem] to display.
   final SidebarItem item;
 
   /// Whether the item is selected or not

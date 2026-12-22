@@ -562,7 +562,7 @@ class MacosPulldownMenuItem extends StatelessWidget
 
   /// Defines how the item is positioned within the container.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   final AlignmentGeometry alignment;
 
   /// An optional label to describe the action of this menu item.
@@ -609,8 +609,6 @@ class MacosPulldownButton extends StatefulWidget {
   /// If the button is disabled and [icon] is null, [disabledTitle] will be
   /// displayed if it is non-null. If [disabledTitle] is null, then [title]
   /// will be displayed if it is non-null.
-  ///
-  /// The [autofocus] argument must not be null.
   const MacosPulldownButton({
     super.key,
     required this.items,
@@ -686,7 +684,7 @@ class MacosPulldownButton extends StatefulWidget {
 
   /// Defines how the title is positioned within the button.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   ///
   /// See also:
   ///
@@ -1091,7 +1089,7 @@ class _DownCaretPainter extends CustomPainter {
     const radius = 4.0;
     final hPadding = size.height / 3;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
       const BorderRadius.all(
         Radius.circular(radius),
@@ -1099,7 +1097,7 @@ class _DownCaretPainter extends CustomPainter {
       Paint()..color = backgroundColor,
     );
 
-    /// Draw carets
+    // Draw carets
     final p1 = Offset(hPadding, size.height / 2 - 1.0);
     final p2 = Offset(size.width / 2, size.height / 2 + 2.0);
     final p3 = Offset(size.width / 2 + 1.0, size.height / 2 + 1.0);

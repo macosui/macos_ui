@@ -5,7 +5,8 @@ import 'package:macos_ui/macos_ui.dart';
 /// {@template macosImageIcon}
 /// An icon that comes from an [ImageProvider], e.g. an [AssetImage].
 ///
-/// The [size] and [color] default to the value given by the current [MacosIconTheme].
+/// The [size] and [color] default to the value given by the current
+/// [MacosIconTheme].
 ///
 /// See also:
 ///  * [MacosIconButton], for interactive icons.
@@ -52,7 +53,7 @@ class MacosImageIcon extends StatelessWidget {
   /// This label does not show in the UI.
   ///
   ///  * [SemanticsProperties.label], which is set to [semanticLabel] in the
-  ///    underlying	 [Semantics] widget.
+  ///    underlying [Semantics] widget.
   final String? semanticLabel;
 
   @override

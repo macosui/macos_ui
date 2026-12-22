@@ -43,7 +43,7 @@ class MacosIcon extends StatelessWidget {
   /// [MacosIconTheme], if any.
   ///
   /// If no [MacosIconTheme] and no [MacosTheme] is specified, icons will
-  /// default to the color value of [CupertinoColors.activeBlue.color].
+  /// default to the color value of `CupertinoColors.activeBlue.color`.
   ///
   /// See [MacosTheme] to set the current theme and [MacosThemeData.brightness]
   /// for setting the current theme's brightness.
@@ -55,7 +55,7 @@ class MacosIcon extends StatelessWidget {
   /// This label does not show in the UI.
   ///
   ///  * [SemanticsProperties.label], which is set to [semanticLabel] in the
-  ///    underlying	 [Semantics] widget.
+  ///    underlying [Semantics] widget.
   final String? semanticLabel;
 
   /// The text direction to use for rendering the icon.

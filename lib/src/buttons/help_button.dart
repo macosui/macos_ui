@@ -3,14 +3,17 @@ import 'package:flutter/rendering.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
-/// A help button appears within a view and opens app-specific help documentation when clicked.
-/// For help documentation creation guidance, see Help. All help buttons are circular,
-/// consistently sized buttons that contain a question mark icon. Whenever possible,
-/// open a help topic related to the current context. For example,
-/// the Rules pane of Mail preferences includes a help button.
-/// When clicked, it opens directly to a Rules preferences help topic.
+/// A help button appears within a view and opens app-specific help
+/// documentation when clicked. For help documentation creation guidance, see
+/// Help. All help buttons are circular, consistently sized buttons that contain
+/// a question mark icon. Whenever possible, open a help topic related to the
+/// current context. For example, the Rules pane of Mail preferences includes a
+/// help button. When clicked, it opens directly to a Rules preferences help
+/// topic.
 class HelpButton extends StatefulWidget {
-  ///pressedOpacity, if non-null, must be in the range if 0.0 to 1.0
+  /// Creates a [HelpButton].
+  ///
+  /// The [pressedOpacity], if non-null, must be in the range of 0.0 to 1.0.
   const HelpButton({
     super.key,
     this.color,
@@ -36,7 +39,8 @@ class HelpButton extends StatefulWidget {
   /// specified.
   final Color? disabledColor;
 
-  /// The callback that is called when the button is tapped or otherwise activated.
+  /// The callback that is called when the button is tapped or otherwise
+  /// activated.
   ///
   /// If this is set to null, the button will be disabled.
   final VoidCallback? onPressed;
@@ -48,12 +52,7 @@ class HelpButton extends StatefulWidget {
   /// your own custom effects is desired.
   final double? pressedOpacity;
 
-  /// The alignment of the button's [child].
-  ///
-  /// Typically buttons are sized to be just big enough to contain the child and its
-  /// [padding]. If the button's size is constrained to a fixed size, for example by
-  /// enclosing it with a [SizedBox], this property defines how the child is aligned
-  /// within the available space.
+  /// The alignment of the question mark icon within the button.
   ///
   /// Always defaults to [Alignment.center].
   final AlignmentGeometry alignment;
@@ -64,8 +63,9 @@ class HelpButton extends StatefulWidget {
   /// The mouse cursor to use when hovering over this widget.
   final MouseCursor? mouseCursor;
 
-  /// Whether the button is enabled or disabled. Buttons are disabled by default. To
-  /// enable a button, set its [onPressed] property to a non-null value.
+  /// Whether the button is enabled or disabled. Buttons are disabled by
+  /// default. To enable a button, set its [onPressed] property to a non-null
+  /// value.
   bool get enabled => onPressed != null;
 
   @override

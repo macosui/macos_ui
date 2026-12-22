@@ -1,3 +1,9 @@
+## [2.2.3+1]
+### 🛠️ Fixed 🛠️
+* Fix dartdoc templates that didn't render for `MacosDatePicker` and `MacosTimePicker`.
+* Fix unresolved references, inaccurate descriptions, and typos in the documentation.
+* Fix the `HelpButton` and `MacosRadioButton` README samples.
+
 ## [2.2.3]
 ### 🛠 Fixed 🛠
 - Fixed sidebar background painting when wallpaper tinting is disabled: the macOS sidebar now stays transparent unless a decoration color is provided (previously showed a black strip). Addresses #587.
@@ -161,7 +167,7 @@
 * `Toolbar` now uses the correct `title3` text style instead of the incorrect `headline`
 * `MacosTheme` sets the global typography more efficiently
 * `HelpButton` now sizes itself according to specification
-* `ResizablePane` can now disallow the usage of its internal scrollbar via the  `ReziablePane.noScrollBar` constructor.
+* `ResizablePane` can now disallow the usage of its internal scrollbar via the `ResizablePane.noScrollBar` constructor.
 
 ### 🛠️ Fixed 🛠️
 * Clicking on the calendar elements in `MacosDatePicker` has better UX

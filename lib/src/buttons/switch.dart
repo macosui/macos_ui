@@ -47,8 +47,6 @@ class MacosSwitch extends StatefulWidget {
   });
 
   /// Whether this switch is on or off.
-  ///
-  /// Must not be null.
   final bool value;
 
   /// The size of the switch, which is [ControlSize.regular] by default.
@@ -64,7 +62,8 @@ class MacosSwitch extends StatefulWidget {
   /// change state until the parent widget rebuilds the switch with the new
   /// value.
   ///
-  /// If null, the switch will be displayed as disabled, which has a reduced opacity.
+  /// If null, the switch will be displayed as disabled, which has a reduced
+  /// opacity.
   ///
   /// The callback provided to onChanged should update the state of the parent
   /// [StatefulWidget] using the [State.setState] method, so that the parent
@@ -92,7 +91,8 @@ class MacosSwitch extends StatefulWidget {
 
   /// The color to use for track when this switch is off.
   ///
-  /// Defaults to [MacosTheme.primaryColor] when null.
+  /// If null, a light or dark gray is used, depending on the theme's
+  /// brightness.
   final MacosColor? trackColor;
 
   /// The color to use for the switch's knob.
