@@ -115,7 +115,10 @@ class MacosDatePicker extends StatefulWidget {
   /// This is useful for internationalization purposes, as many countries begin
   /// their weeks on Mondays.
   ///
-  /// Defaults to `false`.
+  /// If `true`, the week always starts on Monday. Otherwise, the first day of
+  /// the week comes from the app's locale. This needs the app's localizations
+  /// to have loaded date data, which `GlobalCupertinoLocalizations` does. If
+  /// they haven't, the week starts on Sunday.
   final bool? startWeekOnMonday;
 
   @override

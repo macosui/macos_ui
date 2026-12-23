@@ -39,6 +39,9 @@ typedef OnTimeChanged = void Function(MacosTimeOfDay time);
 ///
 /// The [onTimeChanged] callback passes through the user's selected time, and
 /// must be provided.
+///
+/// The hour is always shown on a 12-hour clock, with AM or PM beside it. The
+/// [MacosTimeOfDay] passed to [onTimeChanged] uses a 24-hour clock.
 /// {@endtemplate}
 class MacosTimePicker extends StatefulWidget {
   /// {@macro macosTimePicker}

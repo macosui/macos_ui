@@ -1,3 +1,23 @@
+## [3.0.0]
+### 🚨 Breaking Changes 🚨
+See the "Migrating to 3.0.0" section of the README for how to update your app.
+
+* `macos_ui` now requires Flutter `3.47.0` and Dart `3.13.0` or higher.
+* `macos_ui` widgets now use `package:cupertino_ui`. Import `package:cupertino_ui/cupertino_ui.dart` in place of `package:flutter/cupertino.dart`, because the old library's `CupertinoDynamicColor` does not resolve against a `macos_ui` theme.
+* `MacosApp.themeMode` now takes a `MacosThemeMode` instead of a `ThemeMode`.
+* `MacosTimePicker.initialTime` and `onTimeChanged` now use `MacosTimeOfDay` instead of `TimeOfDay`.
+* Remove `MacosThemeData.visualDensity`. The sidebar always uses the sizes it had on macOS, so sidebar items on iOS and Android are 2 logical pixels shorter than before.
+* `MacosApp` no longer adds `DefaultMaterialLocalizations.delegate`. Apps that place Material widgets inside `MacosApp` must add it to `localizationsDelegates`.
+* Popup menus, pulldown menus, toolbar popups, sheets and alert dialogs now read their barrier label from `CupertinoLocalizations`. Apps that support languages other than English must pass `GlobalCupertinoLocalizations.delegates` from `package:cupertino_ui`, not the class of the same name in `flutter_localizations`.
+
+### ✨ New ✨
+* Add `MacosThemeMode`, with the values `system`, `light` and `dark`.
+* Add `MacosTimeOfDay`, with `hour`, `minute`, `now()`, `fromDateTime()` and `copyWith()`.
+
+### 🔄 Updated 🔄
+* `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
+* `MacosTimePicker` always shows the hour on a 12-hour clock, because AM or PM is shown beside it. Before, a 24-hour locale could show "13:05 PM".
+
 ## [2.2.4]
 ### 🛠️ Fixed 🛠️
 * Fix `MacosDatePicker` leaving out the first day of months that start on a Sunday when `startWeekOnMonday` is `true`.

@@ -35,9 +35,9 @@ The features of `macos_ui` that will _not_ work on platforms other than macOS du
 
 ### <img src="https://storage.googleapis.com/cms-storage-bucket/0dbfcc7a59cd1cf16282.png" height="14"/> Flutter Compatibility
 
-Starting with version `2.2.0+1`, `macos_ui` requires Flutter `3.35.0` or higher due to a deprecation in Flutter 3.35.0. If you use an older Flutter version along with `macos_ui` version `2.2.0+1`, only version `2.2.0` will be available to you when you run `flutter pub get`.
+Starting with version `3.0.0`, `macos_ui` requires Flutter `3.47.0` or higher because it uses `cupertino_ui`. If you use an older Flutter version, you will get `macos_ui` version `2.2.4` at the latest.
 
-**We therefore strongly recommend that you use Flutter `3.35.0` or higher if developing with `macos_ui` so that you gain access to the latest features and fixes.**
+**We therefore strongly recommend that you use Flutter `3.47.0` or higher if developing with `macos_ui` so that you gain access to the latest features and fixes.**
 
 ### <img src="https://imgur.com/TIP0V7H.png" height="14"/> Popups & window resizing
 
@@ -47,7 +47,84 @@ the available space.
 Therefore, if you are using widgets that create popups in your toolbar, like `ToolBarPullDownButton`, you 
 should avoid allowing your application window to be resized below the height of your tallest popup.
 
+## Migrating to 3.0.0
+
+`macos_ui` `3.0.0` removes Flutter's Material library and moves to `package:cupertino_ui`. It requires Flutter `3.47.0` and Dart `3.13.0` or higher.
+
+### Imports
+
+`macos_ui` widgets use `package:cupertino_ui`. The `CupertinoDynamicColor` in `package:flutter/cupertino.dart` is a different type and does not resolve against a `macos_ui` theme, so import `package:cupertino_ui/cupertino_ui.dart` in its place. This command makes the switch for you:
+
+```bash
+dart fix --apply --code=migrate_design_widgets
+```
+
+### MacosThemeMode
+
+`MacosApp.themeMode` takes a `MacosThemeMode` (`system`, `light` or `dark`) instead of a `ThemeMode`.
+
+Before:
+```dart
+MacosApp(
+  themeMode: ThemeMode.dark,
+),
+```
+
+After:
+```dart
+MacosApp(
+  themeMode: MacosThemeMode.dark,
+),
+```
+
+### MacosTimeOfDay
+
+`MacosTimePicker.initialTime` and `onTimeChanged` use `MacosTimeOfDay` instead of `TimeOfDay`. It has `hour`, `minute`, `now()`, `fromDateTime()` and `copyWith()`.
+
+Before:
+```dart
+MacosTimePicker(
+  initialTime: const TimeOfDay(hour: 9, minute: 30),
+  onTimeChanged: (TimeOfDay time) => debugPrint('$time'),
+),
+```
+
+After:
+```dart
+MacosTimePicker(
+  initialTime: const MacosTimeOfDay(hour: 9, minute: 30),
+  onTimeChanged: (MacosTimeOfDay time) => debugPrint('$time'),
+),
+```
+
+### visualDensity
+
+`MacosThemeData.visualDensity` has been removed from the constructor, `copyWith` and the class. Delete any use of it. The sidebar always uses the sizes it had on macOS, so sidebar items on iOS and Android are 2 logical pixels shorter than before.
+
+### Localizations
+
+Popup menus, pulldown menus, toolbar popups, sheets and alert dialogs read their barrier label from `CupertinoLocalizations`. If your app supports languages other than English, pass `GlobalCupertinoLocalizations.delegates` from `package:cupertino_ui`, not the class of the same name in `flutter_localizations`:
+
+```dart
+MacosApp(
+  localizationsDelegates: GlobalCupertinoLocalizations.delegates,
+  supportedLocales: const [Locale('en'), Locale('fr')],
+),
+```
+
+`MacosApp` also no longer adds `DefaultMaterialLocalizations.delegate`. If you place Material widgets inside `MacosApp`, add it to `localizationsDelegates` yourself, from the same Material library as those widgets. It only supports English, so use `GlobalMaterialLocalizations` for other languages.
+
+### Packages that use the old library
+
+Packages that still use `package:flutter/cupertino.dart` can be wrapped in `CupertinoUiCompatibilityBridge` from `cupertino_ui`. That class is a temporary aid and is itself marked deprecated.
+
 ## Contents
+
+<details>
+<summary>Migrating</summary>
+
+- [Migrating to 3.0.0](#migrating-to-300)
+</details>
 
 <details>
 <summary>Contributing & Resources</summary>
@@ -969,9 +1046,13 @@ There are three styles of `MacosDatePickers`:
   calendar-like interface to select a date.
 * `combined`: provides both `textual` and `graphical` interfaces.
 
-Localization of the time picker is supported by the `weekdayAbbreviations` and `monthAbbreviations` parameters (instead of e.g. standard `localizations.narrowWeekdays()` in order to match Apple's spec).
+Localization of the date picker is supported by the `weekdayAbbreviations` and `monthAbbreviations` parameters, which are used instead of the locale's names in order to match Apple's spec.
 * `weekdayAbbreviations` should be a list of 7 strings, one for each day of the week, starting with Sunday
 * `monthAbbreviations` should be a list of 12 strings, one for each month of the year, starting with January
+
+The first day of the week and the digits of the days in the calendar come from the app's locale.
+The first day needs the app's localizations to have loaded date data, which `GlobalCupertinoLocalizations` does.
+Otherwise, the week starts on Sunday. Set `startWeekOnMonday` to `true` to always start the week on Monday.
 
 You can also define the `dateFormat` to change the way dates are displayed in the textual interface.
 It takes a string of tokens (case-insensitive) and replaces them with their corresponding values.
@@ -1005,6 +1086,9 @@ There are three styles of `MacosTimePickers`:
 * `graphical`: a visual time picker where the user can move the hands of a
   clock-like interface to select a time.
 * `combined`: provides both `textual` and `graphical` interfaces.
+
+`onTimeChanged` gives you a `MacosTimeOfDay`, whose `hour` is on a 24-hour clock.
+The picker itself always shows the hour on a 12-hour clock, with AM or PM beside it.
 
 Example usage:
 ```dart

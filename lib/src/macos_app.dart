@@ -181,6 +181,15 @@ class MacosApp extends StatefulWidget {
   final Locale? locale;
 
   /// {@macro flutter.widgets.widgetsApp.localizationsDelegates}
+  ///
+  /// [MacosApp] also adds [DefaultCupertinoLocalizations.delegate] and
+  /// [DefaultWidgetsLocalizations.delegate], which only provide English text.
+  /// For other languages, pass `GlobalCupertinoLocalizations.delegates` from
+  /// `package:cupertino_ui`, not the class of the same name in
+  /// `flutter_localizations`.
+  ///
+  /// [MacosApp] does not add Material localizations. Apps that place Material
+  /// widgets inside it add `DefaultMaterialLocalizations.delegate` here.
   final Iterable<LocalizationsDelegate<dynamic>>? localizationsDelegates;
 
   /// {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
