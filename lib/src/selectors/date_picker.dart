@@ -32,7 +32,8 @@ typedef OnDateChanged = void Function(DateTime date);
 /// There are three types of [MacosDatePicker]s:
 /// * `textual`: a text-only date picker where the user must select the day,
 ///   month, or year and use the caret-control buttons to change the value.
-///   This is useful when space in your app is constrained.
+///   This is useful when space in your app is constrained. If the new month is
+///   too short for the selected day, the last day of that month is selected.
 /// * `graphical`: a visual date picker where the user can navigate through a
 ///   calendar-like interface to select a date.
 /// * `combined`: provides both `textual` and `graphical` interfaces.
@@ -156,6 +157,15 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
     return DateTime(_selectedYear, _selectedMonth, _selectedDay);
   }
 
+  // Moves the selected day back to the last day of the month if the selected
+  // month is too short for it
+  void _clampSelectedDay() {
+    _selectedDay = math.min(
+      _selectedDay,
+      getDaysInMonth(_selectedYear, _selectedMonth),
+    );
+  }
+
   // Increments the currently selected element - day, month, or year
   void _incrementElement() {
     if (_isDaySelected) {
@@ -176,6 +186,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
     if (_isYearSelected) {
       setState(() => _selectedYear++);
     }
+    setState(_clampSelectedDay);
     widget.onDateChanged.call(_formatAsDateTime());
   }
 
@@ -199,6 +210,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
     if (_isYearSelected) {
       setState(() => _selectedYear--);
     }
+    setState(_clampSelectedDay);
     widget.onDateChanged.call(_formatAsDateTime());
   }
 

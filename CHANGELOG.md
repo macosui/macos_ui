@@ -17,6 +17,15 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 
 ### 🛠️ Fixed 🛠️
 * Fix the color panel of `MacosColorWell` not opening again after it was closed.
+* Fix `MacosThemeData` ignoring `datePickerTheme`.
+* Fix widgets throwing an error when their theme in `MacosThemeData` sets only some values. The help button, tooltip, scrollbar, icon button, popup button, pulldown button, date picker and time picker themes now take the values they leave out from the default style.
+* Fix `MacosThemeData.lerp` using `primaryColor` for the `canvasColor`, and never changing the `pushButtonTheme`.
+* Fix `MacosTypography.merge` using the `callout` style for the `footnote`.
+* Fix `MacosScrollbarThemeData.merge` ignoring `thicknessWhileHovering`.
+* Fix the textual `MacosDatePicker` reporting a date in the wrong month when the new month or year is too short for the selected day. It now selects the last day of the month, so January 31 becomes February 28 or 29.
+* Fix the clock of `MacosTimePicker` not running when `style` changes from `textual` to `graphical` or `combined`.
+* Fix `MacosTimePicker` leaving a timer running after it is removed.
+* Fix the arrow keys switching `MacosTimePicker` between AM and PM when no field is selected.
 
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.

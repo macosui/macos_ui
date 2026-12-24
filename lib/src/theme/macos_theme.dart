@@ -179,6 +179,11 @@ class MacosThemeData extends Equatable with Diagnosticable {
   ///
   /// Unspecified parameters default to a reasonable macOS default style.
   ///
+  /// The [helpButtonTheme], [tooltipTheme], [scrollbarTheme],
+  /// [macosIconButtonTheme], [popupButtonTheme], [pulldownButtonTheme],
+  /// [datePickerTheme] and [timePickerTheme] don't need to be complete. Any
+  /// value they leave out comes from the default style.
+  ///
   /// See also:
   ///
   ///   * [MacosThemeData.light], which creates a light theme.
@@ -228,26 +233,28 @@ class MacosThemeData extends Equatable with Diagnosticable {
           : const Color.fromRGBO(244, 245, 245, 1.0),
     );
     dividerColor ??= isDark ? const Color(0x1FFFFFFF) : const Color(0x1F000000);
-    helpButtonTheme ??= HelpButtonThemeData(
+    // The widgets need every value of these themes, so a theme that sets only
+    // some of them is merged into the defaults.
+    helpButtonTheme = HelpButtonThemeData(
       color: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.1)
           : const Color.fromRGBO(244, 245, 245, 1.0),
       disabledColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.1)
           : const Color.fromRGBO(244, 245, 245, 1.0),
-    );
-    tooltipTheme ??= MacosTooltipThemeData.standard(
+    ).merge(helpButtonTheme);
+    tooltipTheme = MacosTooltipThemeData.standard(
       brightness: _brightness,
       textStyle: typography.callout,
-    );
-    scrollbarTheme ??= MacosScrollbarThemeData(
+    ).merge(tooltipTheme);
+    scrollbarTheme = MacosScrollbarThemeData(
       thickness: 6.0,
       thicknessWhileHovering: 9.0,
       thumbColor: isDark ? _kScrollbarColor.darkColor : _kScrollbarColor.color,
       radius: const Radius.circular(25),
       thumbVisibility: false,
-    );
-    macosIconButtonTheme ??= MacosIconButtonThemeData(
+    ).merge(scrollbarTheme);
+    macosIconButtonTheme = MacosIconButtonThemeData(
       backgroundColor: MacosColors.transparent,
       disabledColor: isDark
           ? const Color(0xff353535)
@@ -260,7 +267,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
         maxWidth: 30,
         maxHeight: 30,
       ),
-    );
+    ).merge(macosIconButtonTheme);
 
     iconTheme ??= MacosIconThemeData(
       color: _ColorProvider.getActiveColor(
@@ -271,7 +278,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
       size: 20,
     );
 
-    popupButtonTheme ??= MacosPopupButtonThemeData(
+    popupButtonTheme = MacosPopupButtonThemeData(
       highlightColor: _ColorProvider.getActiveColor(
         accentColor: accentColor ?? AccentColor.blue,
         isDarkModeEnabled: isDark,
@@ -283,9 +290,9 @@ class MacosThemeData extends Equatable with Diagnosticable {
       popupColor: isDark
           ? const Color.fromRGBO(30, 30, 30, 1)
           : const Color.fromRGBO(242, 242, 247, 1),
-    );
+    ).merge(popupButtonTheme);
 
-    pulldownButtonTheme ??= MacosPulldownButtonThemeData(
+    pulldownButtonTheme = MacosPulldownButtonThemeData(
       highlightColor: _ColorProvider.getActiveColor(
         accentColor: accentColor ?? AccentColor.blue,
         isDarkModeEnabled: isDark,
@@ -300,7 +307,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
       iconColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.7)
           : const Color.fromRGBO(0, 0, 0, 0.7),
-    );
+    ).merge(pulldownButtonTheme);
 
     datePickerTheme = MacosDatePickerThemeData(
       shadowColor: const Color.fromRGBO(0, 0, 0, 0.1),
@@ -333,9 +340,9 @@ class MacosThemeData extends Equatable with Diagnosticable {
       monthViewHeaderDividerColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.1)
           : const Color.fromRGBO(0, 0, 0, 0.1),
-    );
+    ).merge(datePickerTheme);
 
-    timePickerTheme ??= MacosTimePickerThemeData(
+    timePickerTheme = MacosTimePickerThemeData(
       shadowColor: const Color.fromRGBO(0, 0, 0, 0.1),
       backgroundColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.1)
@@ -356,7 +363,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
       minuteHandColor: MacosColors.black,
       secondHandColor: const MacosColor(0xFFFF3B2F),
       hourTextColor: MacosColors.black,
-    );
+    ).merge(timePickerTheme);
 
     searchFieldTheme ??= MacosSearchFieldThemeData(
       highlightColor: _ColorProvider.getActiveColor(
@@ -532,14 +539,18 @@ class MacosThemeData extends Equatable with Diagnosticable {
       brightness: t < 0.5 ? a.brightness : b.brightness,
       dividerColor: Color.lerp(a.dividerColor, b.dividerColor, t)!,
       primaryColor: Color.lerp(a.primaryColor, b.primaryColor, t)!,
-      canvasColor: Color.lerp(a.primaryColor, b.primaryColor, t)!,
+      canvasColor: Color.lerp(a.canvasColor, b.canvasColor, t)!,
       typography: MacosTypography.lerp(a.typography, b.typography, t),
       helpButtonTheme: HelpButtonThemeData.lerp(
         a.helpButtonTheme,
         b.helpButtonTheme,
         t,
       ),
-      pushButtonTheme: a.pushButtonTheme,
+      pushButtonTheme: PushButtonThemeData.lerp(
+        a.pushButtonTheme,
+        b.pushButtonTheme,
+        t,
+      ),
       tooltipTheme: MacosTooltipThemeData.lerp(
         a.tooltipTheme,
         b.tooltipTheme,
