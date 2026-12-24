@@ -155,21 +155,26 @@ class _DecoratedContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: _BoxDecorationBuilder.buildBoxDecoration(
-        accentColor: accentColor,
-        isEnabled: !isDisabled,
-        isDarkModeEnabled: !isLight,
-        isMainWindow: isMainWindow,
-        value: value,
-      ),
-      child: _CheckboxStack(
-        value: value,
-        isDisabled: isDisabled,
-        isMixed: isMixed,
-        theme: theme,
-        isMainWindow: isMainWindow,
-        size: size,
+    final decoration = _BoxDecorationBuilder.buildBoxDecoration(
+      accentColor: accentColor,
+      isEnabled: !isDisabled,
+      isDarkModeEnabled: !isLight,
+      isMainWindow: isMainWindow,
+      value: value,
+    );
+    return DecoratedBox(
+      decoration: decoration,
+      child: Padding(
+        // Keeps the checkmark inside the border.
+        padding: decoration.padding,
+        child: _CheckboxStack(
+          value: value,
+          isDisabled: isDisabled,
+          isMixed: isMixed,
+          theme: theme,
+          isMainWindow: isMainWindow,
+          size: size,
+        ),
       ),
     );
   }

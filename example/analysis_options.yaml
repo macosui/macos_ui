@@ -23,6 +23,8 @@ linter:
   # producing the lint.
   rules:
     - avoid_unnecessary_containers
+    - use_colored_box
+    - use_decorated_box
     - use_super_parameters
     - prefer_single_quotes
 

@@ -84,9 +84,16 @@ class _WallpaperTintedAreaLayoutBuilder extends StatelessWidget {
     if (GlobalWallpaperTintingSettings
         .data
         .isWallpaperTintingDisabledByWindow) {
-      return Container(
+      return DecoratedBox(
         decoration: BoxDecoration(color: backgroundColor),
-        child: child,
+        // Fills the available space when there is no child.
+        child:
+            child ??
+            const LimitedBox(
+              maxWidth: 0.0,
+              maxHeight: 0.0,
+              child: SizedBox.expand(),
+            ),
       );
     }
 
@@ -139,7 +146,7 @@ class _WallpaperTintedAreaTweenAnimationBuilder extends StatelessWidget {
         end: isWallpaperTintingEnabled ? 0.0 : 1.0,
       ),
       builder: (context, value, child) {
-        return Container(
+        return DecoratedBox(
           decoration: BoxDecoration(
             color: backgroundColor.withValues(alpha: value),
             backgroundBlendMode: BlendMode.src,

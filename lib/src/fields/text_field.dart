@@ -1416,6 +1416,11 @@ class _MacosTextFieldState extends State<MacosTextField>
           color: enabled ? decorationColor : disabledColor,
         );
 
+        // While focused, only the focused decoration is painted.
+        final BoxDecoration innerDecoration = _effectiveFocusNode.hasFocus
+            ? const BoxDecoration()
+            : effectiveDecoration ?? const BoxDecoration();
+
         final BoxDecoration? focusedDecoration = widget.focusedDecoration
             ?.copyWith(
               border: Border.all(
@@ -1539,20 +1544,22 @@ class _MacosTextFieldState extends State<MacosTextField>
               decoration: _effectiveFocusNode.hasFocus
                   ? focusedDecoration
                   : focusedPlaceholderDecoration,
-              child: Container(
-                decoration: _effectiveFocusNode.hasFocus
-                    ? null
-                    : effectiveDecoration,
-                child: _selectionGestureDetectorBuilder.buildGestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  child: Align(
-                    alignment: Alignment(-1.0, _textAlignVertical.y),
-                    widthFactor: 1.0,
-                    heightFactor: 1.0,
-                    child: _addTextDependentAttachments(
-                      paddedEditable,
-                      textStyle,
-                      placeholderStyle,
+              child: DecoratedBox(
+                decoration: innerDecoration,
+                child: Padding(
+                  // Keeps the text inside the border.
+                  padding: innerDecoration.padding,
+                  child: _selectionGestureDetectorBuilder.buildGestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    child: Align(
+                      alignment: Alignment(-1.0, _textAlignVertical.y),
+                      widthFactor: 1.0,
+                      heightFactor: 1.0,
+                      child: _addTextDependentAttachments(
+                        paddedEditable,
+                        textStyle,
+                        placeholderStyle,
+                      ),
                     ),
                   ),
                 ),

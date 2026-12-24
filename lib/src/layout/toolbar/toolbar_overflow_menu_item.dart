@@ -97,7 +97,7 @@ class _ToolbarOverflowMenuItemState extends State<ToolbarOverflowMenuItem> {
               return KeyEventResult.ignored;
             },
             onFocusChange: _handleFocusChange,
-            child: Container(
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 color: _isHighlighted
                     ? theme.pulldownButtonTheme.highlightColor

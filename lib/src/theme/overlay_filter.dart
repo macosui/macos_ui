@@ -38,7 +38,7 @@ class MacosOverlayFilter extends StatelessWidget {
     final brightness = MacosTheme.brightnessOf(context);
 
     return WallpaperTintingOverride(
-      child: Container(
+      child: DecoratedBox(
         decoration: BoxDecoration(
           color:
               color ??
@@ -66,11 +66,15 @@ class MacosOverlayFilter extends StatelessWidget {
           ),
           borderRadius: borderRadius,
         ),
-        child: ClipRRect(
-          borderRadius: borderRadius,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20.0, sigmaY: 20.0),
-            child: child,
+        child: Padding(
+          // Keeps the child inside the border.
+          padding: const EdgeInsets.all(1.0),
+          child: ClipRRect(
+            borderRadius: borderRadius,
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 20.0, sigmaY: 20.0),
+              child: child,
+            ),
           ),
         ),
       ),

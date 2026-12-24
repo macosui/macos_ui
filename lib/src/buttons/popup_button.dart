@@ -127,7 +127,7 @@ class _MacosPopupMenuItemButtonState<T>
             },
             onFocusChange: _handleFocusChange,
             autofocus: widget.itemIndex == widget.route.selectedIndex,
-            child: Container(
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 color: _isHighlighted
                     ? MacosPopupButtonTheme.of(context).highlightColor

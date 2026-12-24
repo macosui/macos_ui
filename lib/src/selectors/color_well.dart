@@ -109,6 +109,11 @@ class _MacosColorWellState extends State<MacosColorWell> {
     final outerColor = theme.brightness.isDark
         ? MacosColors.systemGrayColor.withValues(alpha: 0.5)
         : MacosColors.white;
+    final decoration = theme.brightness.isDark
+        ? const BoxDecoration()
+        : BoxDecoration(
+            border: Border.all(color: const MacosColor(0xFFAFAEAE), width: 1.5),
+          );
     return GestureDetector(
       onTap: () async {
         try {
@@ -126,24 +131,21 @@ class _MacosColorWellState extends State<MacosColorWell> {
       child: SizedBox(
         height: 23.0,
         width: 44.0,
-        child: Container(
-          decoration: !theme.brightness.isDark
-              ? BoxDecoration(
-                  border: Border.all(
-                    color: const MacosColor(0xFFAFAEAE),
-                    width: 1.5,
+        child: DecoratedBox(
+          decoration: decoration,
+          child: Padding(
+            // Keeps the color inside the border.
+            padding: decoration.padding,
+            child: ColoredBox(
+              color: outerColor,
+              child: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: SizedBox(
+                  height: 17.0,
+                  width: 38.0,
+                  child: ColoredBox(
+                    color: _selectedColor ?? MacosColors.systemBlueColor,
                   ),
-                )
-              : null,
-          child: ColoredBox(
-            color: outerColor,
-            child: Padding(
-              padding: const EdgeInsets.all(6.0),
-              child: SizedBox(
-                height: 17.0,
-                width: 38.0,
-                child: ColoredBox(
-                  color: _selectedColor ?? MacosColors.systemBlueColor,
                 ),
               ),
             ),

@@ -98,7 +98,7 @@ class _MacosPulldownMenuItemButtonState
                 return KeyEventResult.ignored;
               },
               onFocusChange: _handleFocusChange,
-              child: Container(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: _isHovered
                       ? MacosPulldownButtonTheme.of(context).highlightColor
