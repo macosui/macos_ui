@@ -14,6 +14,9 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 * Add `MacosThemeMode`, with the values `system`, `light` and `dark`.
 * Add `MacosTimeOfDay`, with `hour`, `minute`, `now()`, `fromDateTime()` and `copyWith()`.
 
+### 🛠️ Fixed 🛠️
+* Fix the color panel of `MacosColorWell` not opening again after it was closed.
+
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
 * `MacosTimePicker` always shows the hour on a 12-hour clock, because AM or PM is shown beside it. Before, a 24-hour locale could show "13:05 PM".
