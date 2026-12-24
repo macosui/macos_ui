@@ -51,6 +51,10 @@ should avoid allowing your application window to be resized below the height of 
 
 `macos_ui` `3.0.0` removes Flutter's Material library and moves to `package:cupertino_ui`. It requires Flutter `3.47.0` and Dart `3.13.0` or higher.
 
+### macOS deployment target
+
+Set your app's macOS deployment target to `12.0` or above. Earlier versions of this README recommended `10.14.6`, which Flutter doesn't update for you. See [Modern window look](#modern-window-look) for the steps.
+
 ### Imports
 
 `macos_ui` widgets use `package:cupertino_ui`. The `CupertinoDynamicColor` in `package:flutter/cupertino.dart` is a different type and does not resolve against a `macos_ui` theme, so import `package:cupertino_ui/cupertino_ui.dart` in its place. This command makes the switch for you:
@@ -313,15 +317,15 @@ See the documentation for customizations and `ToolBar` examples.
 
 ## Modern window look
 
-A new look for macOS apps was introduced in Big Sur (macOS 11). To match that look in your Flutter app, macos_ui relies on [macos_window_utils](https://pub.dev/packages/macos_window_utils), which requires a minimum macOS deployment target of 10.14.6. Therefore, make sure to open the `macos/Runner.xcworkspace` folder of your project using Xcode and search for `Runner.xcodeproj`. Go to `Info` > `Deployment Target` and set the `macOS Deployment Target` to `10.14.6` or above.
+A new look for macOS apps was introduced in Big Sur (macOS 11). To match that look in your Flutter app, macos_ui relies on [macos_window_utils](https://pub.dev/packages/macos_window_utils).
 
-It is recommended to enable the Swift Package Manager when using macos_ui. Instructions on how to do that can be found [here](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers#how-to-turn-on-swift-package-manager). Alternatively, macos_ui can also be used with CocoaPods. To do so, it is necessary to open your project's `Podfile` (if it doesn't show up in Xcode, you can find it in your project's `macos` directory via VS Code) and set the minimum deployment version in the first line to `10.14.6` or above:
+Your app needs a macOS deployment target of `12.0` or above, which is the minimum that Flutter supports. To set it, open the `macos/Runner.xcworkspace` folder of your project using Xcode and select the `Runner` project. Go to `Info` > `Deployment Target` and set the `macOS Deployment Target` to `12.0` or above, then check that the `Runner` target uses the same value.
+
+Flutter uses the Swift Package Manager by default, and macos_ui supports it. macos_ui can also be used with CocoaPods. If your project has a `macos/Podfile`, set the minimum deployment version in the first line to `12.0` or above as well:
 
 ```podspec
-platform :osx, '10.14.6'
+platform :osx, '12.0'
 ```
-
-You may also need to open up your app's `Runner.xcodeproj` in XCode and set the minimum deployment version there.
 
 Now, configure your window inside your `main()` as follows:
 
