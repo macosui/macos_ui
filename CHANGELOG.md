@@ -3,6 +3,7 @@
 See the "Migrating to 3.0.0" section of the README for how to update your app.
 
 * `macos_ui` now requires Flutter `3.47.0` and Dart `3.13.0` or higher.
+* Apps now need a macOS deployment target of `12.0` or higher, which is the minimum that Flutter supports.
 * `macos_ui` widgets now use `package:cupertino_ui`. Import `package:cupertino_ui/cupertino_ui.dart` in place of `package:flutter/cupertino.dart`, because the old library's `CupertinoDynamicColor` does not resolve against a `macos_ui` theme.
 * `MacosApp.themeMode` now takes a `MacosThemeMode` instead of a `ThemeMode`.
 * `MacosTimePicker.initialTime` and `onTimeChanged` now use `MacosTimeOfDay` instead of `TimeOfDay`.
@@ -17,6 +18,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
 * `MacosTimePicker` always shows the hour on a 12-hour clock, because AM or PM is shown beside it. Before, a 24-hour locale could show "13:05 PM".
+* Declare the `FlutterFramework` dependency in `Package.swift`, which removes a Flutter build warning in apps that use the Swift Package Manager.
 
 ## [2.2.4]
 ### 🛠️ Fixed 🛠️
