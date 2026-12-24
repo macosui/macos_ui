@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/layout/line_divider.dart';
@@ -567,6 +568,94 @@ void main() {
       expect(divider.color, dividerColor);
     },
   );
+
+  group('Textual MacosDatePicker keeps the day inside the month', () {
+    // The order of the fields in the default date format.
+    const month = 0;
+    const year = 2;
+
+    Future<List<DateTime>> changeField(
+      WidgetTester tester, {
+      required DateTime from,
+      required int field,
+      required LogicalKeyboardKey key,
+      int times = 1,
+    }) async {
+      final dates = <DateTime>[];
+      await tester.pumpWidget(
+        MacosApp(
+          home: Center(
+            child: MacosDatePicker(
+              style: DatePickerStyle.textual,
+              initialDate: from,
+              onDateChanged: dates.add,
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(DatePickerFieldElement).at(field));
+      await tester.pump();
+      for (var i = 0; i < times; i++) {
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+      }
+      return dates;
+    }
+
+    void expectShown(DateTime date) {
+      final elements = find
+          .byType(DatePickerFieldElement)
+          .evaluate()
+          .map((e) => (e.widget as DatePickerFieldElement).element)
+          .toList();
+      expect(elements, ['${date.month}', '${date.day}', '${date.year}']);
+    }
+
+    testWidgets('when incrementing the month', (tester) async {
+      final dates = await changeField(
+        tester,
+        from: DateTime(2023, 1, 31),
+        field: month,
+        key: LogicalKeyboardKey.arrowUp,
+        times: 2,
+      );
+      expect(dates, [DateTime(2023, 2, 28), DateTime(2023, 3, 28)]);
+      expectShown(DateTime(2023, 3, 28));
+    });
+
+    testWidgets('when decrementing the month', (tester) async {
+      final dates = await changeField(
+        tester,
+        from: DateTime(2024, 3, 31),
+        field: month,
+        key: LogicalKeyboardKey.arrowDown,
+      );
+      expect(dates, [DateTime(2024, 2, 29)]);
+      expectShown(DateTime(2024, 2, 29));
+    });
+
+    testWidgets('when incrementing the year from February 29', (tester) async {
+      final dates = await changeField(
+        tester,
+        from: DateTime(2024, 2, 29),
+        field: year,
+        key: LogicalKeyboardKey.arrowUp,
+      );
+      expect(dates, [DateTime(2025, 2, 28)]);
+      expectShown(DateTime(2025, 2, 28));
+    });
+
+    testWidgets('when decrementing the year from February 29', (tester) async {
+      final dates = await changeField(
+        tester,
+        from: DateTime(2024, 2, 29),
+        field: year,
+        key: LogicalKeyboardKey.arrowDown,
+      );
+      expect(dates, [DateTime(2023, 2, 28)]);
+      expectShown(DateTime(2023, 2, 28));
+    });
+  });
 
   group('MacosDatePicker day grid', () {
     for (final (month, startWeekOnMonday) in [
