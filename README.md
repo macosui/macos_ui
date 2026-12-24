@@ -1114,6 +1114,25 @@ MacosColorWell(
 ),
 ```
 
+### Keeping your app open after its window is closed
+
+Some apps stay open after their window is closed, and show it again when their Dock icon is clicked. If your app does this by showing all of its windows, the color panel appears too, even if the user didn't open it.
+
+To prevent this, show only your app's main window. `MacosColorWell` still opens the color panel as usual. In `macos/Runner/AppDelegate.swift`:
+
+```swift
+override func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+  return false
+}
+
+override func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+  if !flag {
+    mainFlutterWindow?.makeKeyAndOrderFront(self)
+  }
+  return true
+}
+```
+
 ## Older macOS versions
 
 If you’re targeting older macOS versions (Monterey and earlier), it is necessary to perform the following steps to make the [macos_window_utils](https://pub.dev/packages/macos_window_utils) plugin, which macos_ui depends on, work correctly:
