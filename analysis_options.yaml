@@ -2,6 +2,7 @@ include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
+    - avoid_unnecessary_containers
     - use_super_parameters
 
 analyzer:

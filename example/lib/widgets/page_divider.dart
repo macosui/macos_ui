@@ -11,7 +11,11 @@ class PageDivider extends StatelessWidget {
     return SizedBox(
       height: 16,
       child: Center(
-        child: Container(height: 1, color: MacosTheme.of(context).dividerColor),
+        child: SizedBox(
+          width: double.infinity,
+          height: 1,
+          child: ColoredBox(color: MacosTheme.of(context).dividerColor),
+        ),
       ),
     );
   }
