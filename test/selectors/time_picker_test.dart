@@ -1,12 +1,14 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/selectors/graphical_time_picker_painter.dart';
 
 void main() {
   group('Textual MacosTimePicker', () {
-    late MacosTimeOfDay selectedTime;
+    MacosTimeOfDay? selectedTime;
 
     Future<void> pumpTimePicker(
       WidgetTester tester,
@@ -92,11 +94,99 @@ void main() {
       expectShown('12', '00', 'PM');
     });
 
+    for (final key in [
+      LogicalKeyboardKey.arrowUp,
+      LogicalKeyboardKey.arrowDown,
+    ]) {
+      testWidgets('${key.keyLabel} does nothing when no field is selected', (
+        tester,
+      ) async {
+        await pumpTimePicker(tester, const MacosTimeOfDay(hour: 9, minute: 30));
+        selectedTime = null;
+        // Selecting a field focuses the picker. The second tap deselects it.
+        await tester.tap(find.byType(TimePickerFieldElement).first);
+        await tester.tap(find.byType(TimePickerFieldElement).first);
+        await tester.pump();
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+        expect(selectedTime, isNull);
+        expectShown('9', '30', 'AM');
+      });
+
+      testWidgets('${key.keyLabel} changes the period when it is selected', (
+        tester,
+      ) async {
+        await pumpTimePicker(tester, const MacosTimeOfDay(hour: 9, minute: 30));
+        await tester.tap(find.byType(TimePickerFieldElement).at(2));
+        await tester.pump();
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+        expect(selectedTime, const MacosTimeOfDay(hour: 21, minute: 30));
+        expectShown('9', '30', 'PM');
+      });
+    }
+
     testWidgets('incrementing the hour from 23 wraps to 0 AM', (tester) async {
       await pumpTimePicker(tester, const MacosTimeOfDay(hour: 23, minute: 0));
       await selectFieldAndIncrement(tester, 0);
       expect(selectedTime, const MacosTimeOfDay(hour: 0, minute: 0));
       expectShown('12', '00', 'AM');
     });
+  });
+
+  group('MacosTimePicker clock', () {
+    Widget picker(TimePickerStyle style) => MacosApp(
+      home: Center(
+        child: MacosTimePicker(
+          style: style,
+          initialTime: const MacosTimeOfDay(hour: 9, minute: 30),
+          onTimeChanged: (_) {},
+        ),
+      ),
+    );
+
+    GraphicalTimePickerPainter clock(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((paint) => paint.painter)
+        .whereType<GraphicalTimePickerPainter>()
+        .single;
+
+    Future<void> expectTicking(WidgetTester tester) async {
+      final before = clock(tester);
+      await tester.pump(const Duration(seconds: 1));
+      expect(clock(tester), isNot(same(before)));
+    }
+
+    for (final style in [TimePickerStyle.graphical, TimePickerStyle.combined]) {
+      // The test fails if a timer is still running when it ends.
+      testWidgets('stops when the ${style.name} picker is removed', (
+        tester,
+      ) async {
+        await tester.pumpWidget(picker(style));
+        await expectTicking(tester);
+        await tester.pumpWidget(const SizedBox());
+      });
+
+      testWidgets('starts when the style changes to ${style.name}', (
+        tester,
+      ) async {
+        await tester.pumpWidget(picker(TimePickerStyle.textual));
+        await tester.pumpWidget(picker(style));
+        await expectTicking(tester);
+      });
+
+      testWidgets('stops when the style changes from ${style.name}', (
+        tester,
+      ) async {
+        await tester.pumpWidget(picker(style));
+        await tester.pumpWidget(picker(TimePickerStyle.textual));
+        final before = tester.widget(find.byType(TimePickerFieldElement).first);
+        await tester.pump(const Duration(seconds: 1));
+        expect(
+          tester.widget(find.byType(TimePickerFieldElement).first),
+          same(before),
+        );
+      });
+    }
   });
 }

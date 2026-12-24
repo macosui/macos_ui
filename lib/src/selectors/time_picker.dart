@@ -86,14 +86,39 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
     DateTime.now().second,
   );
   late final FocusNode _focusNode = FocusNode();
+  Timer? _timer;
+
+  bool get _isAnyElementSelected =>
+      _isHourSelected || _isMinuteSelected || _isPeriodSelected;
 
   @override
   void initState() {
     super.initState();
     _parseInitialTime();
-    if (widget.style == TimePickerStyle.graphical ||
-        widget.style == TimePickerStyle.combined) {
-      Timer.periodic(const Duration(seconds: 1), update);
+    _updateTimer();
+  }
+
+  @override
+  void didUpdateWidget(MacosTimePicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.style != oldWidget.style) {
+      _updateTimer();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  // Runs the timer that moves the second hand only while the clock is shown
+  void _updateTimer() {
+    if (widget.style == TimePickerStyle.textual) {
+      _timer?.cancel();
+      _timer = null;
+    } else {
+      _timer ??= Timer.periodic(const Duration(seconds: 1), update);
     }
   }
 
@@ -115,6 +140,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   }
 
   void _incrementElement() {
+    if (!_isAnyElementSelected) return;
     if (_isHourSelected) {
       if (_selectedHour + 1 >= 24) {
         setState(() {
@@ -154,6 +180,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   }
 
   void _decrementElement() {
+    if (!_isAnyElementSelected) return;
     if (_isHourSelected) {
       if (_selectedHour - 1 < 0) {
         setState(() {
@@ -270,10 +297,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                 height: 10.0,
                 width: 12.0,
                 child: IgnorePointer(
-                  ignoring:
-                      !_isHourSelected &&
-                      !_isMinuteSelected &&
-                      !_isPeriodSelected,
+                  ignoring: !_isAnyElementSelected,
                   child: GestureDetector(
                     onTap: _incrementElement,
                     child: PhysicalModel(
@@ -303,10 +327,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                 height: 10.0,
                 width: 12.0,
                 child: IgnorePointer(
-                  ignoring:
-                      !_isHourSelected &&
-                      !_isMinuteSelected &&
-                      !_isPeriodSelected,
+                  ignoring: !_isAnyElementSelected,
                   child: GestureDetector(
                     onTap: _decrementElement,
                     child: PhysicalModel(
