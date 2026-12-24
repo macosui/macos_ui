@@ -22,6 +22,9 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
+    - avoid_unnecessary_containers
+    - use_colored_box
+    - use_decorated_box
     - use_super_parameters
     - prefer_single_quotes
 

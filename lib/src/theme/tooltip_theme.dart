@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosTooltipThemeData], which is used to configure this theme.
 class MacosTooltipTheme extends InheritedTheme {
   /// Builds a [MacosTooltipTheme].
-  ///
-  /// The data argument must not be null.
   const MacosTooltipTheme({
     super.key,
     required this.data,
@@ -20,8 +18,8 @@ class MacosTooltipTheme extends InheritedTheme {
   /// The configuration for this theme
   final MacosTooltipThemeData data;
 
-  /// Returns the [data] from the closest [MacosTooltipTheme] ancestor. If there is
-  /// no ancestor, it returns [MacosThemeData.tooltipTheme].
+  /// Returns the [data] from the closest [MacosTooltipTheme] ancestor. If there
+  /// is no ancestor, it returns [MacosThemeData.tooltipTheme].
   ///
   /// Typical usage is as follows:
   ///
@@ -126,9 +124,9 @@ class MacosTooltipThemeData with Diagnosticable {
     );
   }
 
-  /// The height of the tooltip's [child].
+  /// The minimum height of the tooltip.
   ///
-  /// If the [child] is null, then this is the tooltip's intrinsic height.
+  /// Defaults to 20.0 logical pixels.
   final double? height;
 
   /// The vertical gap between the widget and the displayed tooltip.
@@ -140,7 +138,7 @@ class MacosTooltipThemeData with Diagnosticable {
   /// widgets with the given offset.
   final double? verticalOffset;
 
-  /// The amount of space by which to inset the tooltip's [child].
+  /// The amount of space by which to inset the tooltip's message.
   ///
   /// Defaults to 6.0 logical pixels in the horizontal direction.
   final EdgeInsetsGeometry? padding;
@@ -163,18 +161,21 @@ class MacosTooltipThemeData with Diagnosticable {
 
   /// Specifies the tooltip's shape and background color.
   ///
-  /// The tooltip shape defaults to a rounded rectangle with a border radius of 2.0.
+  /// The tooltip shape defaults to a rounded rectangle with a border radius
+  /// of 2.0.
   final Decoration? decoration;
 
-  /// The length of time that a pointer must hover over a tooltip's widget before
-  /// the tooltip will be shown.
+  /// The length of time that a pointer must hover over a tooltip's widget
+  /// before the tooltip will be shown.
   ///
-  /// Once the pointer leaves the widget, the tooltip will immediately disappear.
+  /// Once the pointer leaves the widget, the tooltip will immediately
+  /// disappear.
   ///
   /// Defaults to 0 milliseconds (tooltips are shown immediately upon hover).
   final Duration? waitDuration;
 
-  /// The length of time that the tooltip will be shown after a long press is released.
+  /// The length of time that the tooltip will be shown after a long press is
+  /// released.
   ///
   /// Defaults to 10 seconds.
   final Duration? showDuration;

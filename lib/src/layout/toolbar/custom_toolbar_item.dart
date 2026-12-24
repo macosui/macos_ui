@@ -14,13 +14,13 @@ class CustomToolbarItem extends ToolbarItem {
   ///   inToolbarBuilder: (context) => Padding(
   ///     padding: const EdgeInsets.all(8.0),
   ///     child: Container(
-  ///       color: Colors.grey,
+  ///       color: MacosColors.systemGrayColor,
   ///       width: 1,
   ///       height: 30,
   ///     ),
   ///   ),
   ///   inOverflowedBuilder: (context) => Container(
-  ///     color: Colors.grey,
+  ///     color: MacosColors.systemGrayColor,
   ///     width: 30,
   ///     height: 1,
   ///   ),
@@ -50,8 +50,9 @@ class CustomToolbarItem extends ToolbarItem {
 
   /// Builds a widget to include as an entry in the overflowed menu (>>).
   ///
-  /// Normally, a [ToolbarOverflowMenuItem] with [label] and [onPressed]
-  /// properties.
+  /// Normally, a [ToolbarOverflowMenuItem] with its
+  /// [ToolbarOverflowMenuItem.label] and [ToolbarOverflowMenuItem.onPressed]
+  /// properties set.
   ///
   /// Defaults to [SizedBox.shrink].
   final WidgetBuilder? inOverflowedBuilder;

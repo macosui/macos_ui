@@ -1,6 +1,6 @@
+import 'package:cupertino_ui/cupertino_ui.dart' hide OverlayVisibilityMode;
+import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
-import 'package:flutter/cupertino.dart' hide OverlayVisibilityMode;
-import 'package:flutter/material.dart';
 import 'package:macos_ui/macos_ui.dart';
 
 class FieldsPage extends StatefulWidget {
@@ -48,7 +48,7 @@ class _FieldsPageState extends State<FieldsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const WidgetTextTitle1(widgetName: 'MacosTextField'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const SizedBox(
                     width: 300.0,
                     child: MacosTextField(
@@ -101,7 +101,7 @@ class _FieldsPageState extends State<FieldsPage> {
                   ),
                   const SizedBox(height: 20),
                   const WidgetTextTitle1(widgetName: 'MacosSearchField'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   SizedBox(
                     width: 300.0,
                     child: MacosSearchField(

@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 
+import 'plain_color.dart';
+
 void main() {
   group('MacosPopupButton theme tests', () {
     test('lerps from light to dark', () {
@@ -104,13 +106,13 @@ void main() {
 }
 
 final _macosPopupButtonTheme = MacosPopupButtonThemeData(
-  backgroundColor: MacosColors.appleRed,
-  highlightColor: MacosColors.systemGrayColor.color,
-  popupColor: MacosColors.controlColor.color,
+  backgroundColor: plainColor(MacosColors.appleRed),
+  highlightColor: plainColor(MacosColors.systemGrayColor.color),
+  popupColor: plainColor(MacosColors.controlColor.color),
 );
 
 final _macosPopupButtonThemeDark = MacosPopupButtonThemeData(
-  backgroundColor: MacosColors.appleBlue,
-  highlightColor: MacosColors.systemGrayColor.darkColor,
-  popupColor: MacosColors.controlColor.darkColor,
+  backgroundColor: plainColor(MacosColors.appleBlue),
+  highlightColor: plainColor(MacosColors.systemGrayColor.darkColor),
+  popupColor: plainColor(MacosColors.controlColor.darkColor),
 );

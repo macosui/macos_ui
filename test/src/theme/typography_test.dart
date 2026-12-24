@@ -1,66 +1,56 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:macos_ui/macos_ui.dart';
+
+const _color = Color(0xFF000000);
+const _style = TextStyle(fontSize: 42);
 
 void main() {
-  testWidgets('typography equality 1', (tester) async {
-    final typography1 = Typography();
-    final typography2 = Typography();
+  test('equal typographies have the same hashCode', () {
+    final typography1 = MacosTypography(color: _color);
+    final typography2 = MacosTypography(color: _color);
 
     expect(typography1, equals(typography2));
+    expect(typography1.hashCode, typography2.hashCode);
   });
 
-  testWidgets('typography equality 2', (tester) async {
-    final typography1 = Typography(
-      black: const TextTheme(bodyLarge: TextStyle(fontSize: 10)),
+  test('typographies with different body styles are unequal', () {
+    expect(
+      MacosTypography(color: _color, body: _style),
+      isNot(equals(MacosTypography(color: _color))),
     );
-    final typography2 = Typography(
-      black: const TextTheme(bodyLarge: TextStyle(fontSize: 12)),
-    );
-
-    expect(typography1, isNot(equals(typography2)));
   });
 
-  testWidgets('typography equality 3', (tester) async {
-    final typography1 = Typography(
-      englishLike: const TextTheme(bodyLarge: TextStyle(fontSize: 10)),
+  test('typographies with different headline styles are unequal', () {
+    expect(
+      MacosTypography(color: _color, headline: _style),
+      isNot(equals(MacosTypography(color: _color))),
     );
-    final typography2 = Typography(
-      englishLike: const TextTheme(bodyLarge: TextStyle(fontSize: 10)),
-    );
-
-    expect(typography1, equals(typography2));
   });
 
-  testWidgets('typography equality 4', (tester) async {
-    final typography1 = Typography(
-      englishLike: const TextTheme(bodyLarge: TextStyle(fontSize: 10)),
+  test('darkOpaque differs from lightOpaque', () {
+    expect(
+      MacosTypography.darkOpaque(),
+      isNot(equals(MacosTypography.lightOpaque())),
     );
-    final typography2 = Typography(
-      englishLike: const TextTheme(bodyLarge: TextStyle(fontSize: 12)),
-    );
-
-    expect(typography1, isNot(equals(typography2)));
   });
 
-  testWidgets('typography equality 5', (tester) async {
-    final typography1 = Typography(
-      englishLike: const TextTheme(headlineLarge: TextStyle(fontSize: 10)),
-    );
-    final typography2 = Typography(
-      englishLike: const TextTheme(headlineLarge: TextStyle(fontSize: 12)),
-    );
+  test('merge with null returns an equal typography', () {
+    final typography = MacosTypography(color: _color);
 
-    expect(typography1, isNot(equals(typography2)));
+    expect(typography.merge(null), equals(typography));
   });
 
-  testWidgets('typography equality 6', (tester) async {
-    final typography1 = Typography(
-      englishLike: const TextTheme(headlineLarge: TextStyle(fontSize: 10)),
-    );
-    final typography2 = Typography(
-      englishLike: const TextTheme(headlineLarge: TextStyle(fontSize: 10)),
+  test("merge takes the other typography's styles", () {
+    final other = MacosTypography(
+      color: _color,
+      body: _style,
+      headline: _style,
     );
 
-    expect(typography1, equals(typography2));
+    final merged = MacosTypography(color: _color).merge(other);
+
+    expect(merged.body.fontSize, 42);
+    expect(merged.headline.fontSize, 42);
   });
 }

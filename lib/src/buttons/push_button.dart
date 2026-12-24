@@ -159,10 +159,11 @@ class PushButton extends StatefulWidget {
   /// Ignored if the [PushButton] doesn't also have a [color].
   ///
   /// Defaults to [CupertinoColors.quaternarySystemFill] when [color] is
-  /// specified. Must not be null.
+  /// specified.
   final Color? disabledColor;
 
-  /// The callback that is called when the button is tapped or otherwise activated.
+  /// The callback that is called when the button is tapped or otherwise
+  /// activated.
   ///
   /// If this is set to null, the button will be disabled.
   final VoidCallback? onPressed;
@@ -187,10 +188,10 @@ class PushButton extends StatefulWidget {
 
   /// The alignment of the button's [child].
   ///
-  /// Typically buttons are sized to be just big enough to contain the child and its
-  /// [padding]. If the button's size is constrained to a fixed size, for example by
-  /// enclosing it with a [SizedBox], this property defines how the child is aligned
-  /// within the available space.
+  /// Typically buttons are sized to be just big enough to contain the child and
+  /// its [padding]. If the button's size is constrained to a fixed size, for
+  /// example by enclosing it with a [SizedBox], this property defines how the
+  /// child is aligned within the available space.
   ///
   /// Always defaults to [Alignment.center].
   final AlignmentGeometry alignment;
@@ -201,13 +202,15 @@ class PushButton extends StatefulWidget {
   /// The semantic label used by screen readers.
   final String? semanticLabel;
 
-  /// Whether the button is used as a secondary action button (e.g. Cancel buttons in dialogs)
+  /// Whether the button is used as a secondary action button (e.g. Cancel
+  /// buttons in dialogs)
   ///
   /// Can still be overridden if the [color] attribute is non-null.
   final bool? secondary;
 
-  /// Whether the button is enabled or disabled. Buttons are disabled by default. To
-  /// enable a button, set its [onPressed] property to a non-null value.
+  /// Whether the button is enabled or disabled. Buttons are disabled by
+  /// default. To enable a button, set its [onPressed] property to a non-null
+  /// value.
   bool get enabled => onPressed != null;
 
   @override
@@ -651,7 +654,7 @@ class _BoxDecorationBuilder {
     }
   }
 
-  /// Builds a [BoxDecoration] for a [MacosPushButton].
+  /// Builds a [BoxDecoration] for a [PushButton].
   static BoxDecoration buildBoxDecoration({
     required AccentColor accentColor,
     required bool isEnabled,

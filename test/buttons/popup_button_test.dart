@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 
@@ -71,13 +71,11 @@ void main() {
 
       await expectLater(
         () => tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: MacosPopupButton<String>(
-                value: 'c',
-                onChanged: (String? newValue) {},
-                items: itemsWithDuplicateValues,
-              ),
+          MacosApp(
+            home: MacosPopupButton<String>(
+              value: 'c',
+              onChanged: (String? newValue) {},
+              items: itemsWithDuplicateValues,
             ),
           ),
         ),
@@ -105,13 +103,11 @@ void main() {
 
       await expectLater(
         () => tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: MacosPopupButton<String>(
-                value: 'e',
-                onChanged: (String? newValue) {},
-                items: itemsWithDuplicateValues,
-              ),
+          MacosApp(
+            home: MacosPopupButton<String>(
+              value: 'e',
+              onChanged: (String? newValue) {},
+              items: itemsWithDuplicateValues,
             ),
           ),
         ),

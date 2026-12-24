@@ -47,8 +47,6 @@ class MacosSwitch extends StatefulWidget {
   });
 
   /// Whether this switch is on or off.
-  ///
-  /// Must not be null.
   final bool value;
 
   /// The size of the switch, which is [ControlSize.regular] by default.
@@ -64,7 +62,8 @@ class MacosSwitch extends StatefulWidget {
   /// change state until the parent widget rebuilds the switch with the new
   /// value.
   ///
-  /// If null, the switch will be displayed as disabled, which has a reduced opacity.
+  /// If null, the switch will be displayed as disabled, which has a reduced
+  /// opacity.
   ///
   /// The callback provided to onChanged should update the state of the parent
   /// [StatefulWidget] using the [State.setState] method, so that the parent
@@ -92,7 +91,8 @@ class MacosSwitch extends StatefulWidget {
 
   /// The color to use for track when this switch is off.
   ///
-  /// Defaults to [MacosTheme.primaryColor] when null.
+  /// If null, a light or dark gray is used, depending on the theme's
+  /// brightness.
   final MacosColor? trackColor;
 
   /// The color to use for the switch's knob.
@@ -425,23 +425,17 @@ const Duration _kToggleDuration = Duration(milliseconds: 300);
 
 class _RenderMacosSwitch extends RenderConstrainedBox {
   _RenderMacosSwitch({
-    required bool value,
+    required this._value,
     required ControlSize size,
-    required MacosColor activeColor,
-    required MacosColor trackColor,
+    required this._activeColor,
+    required this._trackColor,
     required MacosColor knobColor,
-    required MacosColor borderColor,
-    required ValueChanged<bool>? onChanged,
-    required TextDirection textDirection,
+    required this._borderColor,
+    required this._onChanged,
+    required this._textDirection,
     required _MacosSwitchState state,
-  }) : _value = value,
-       _size = size,
-       _activeColor = activeColor,
-       _trackColor = trackColor,
+  }) : _size = size,
        _knobPainter = MacosSwitchKnobPainter(color: knobColor),
-       _borderColor = borderColor,
-       _onChanged = onChanged,
-       _textDirection = textDirection,
        _state = state,
        super(
          additionalConstraints: BoxConstraints.tightFor(

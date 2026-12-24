@@ -2,12 +2,17 @@ include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
+    - avoid_unnecessary_containers
+    - use_colored_box
+    - use_decorated_box
     - use_super_parameters
 
 analyzer:
   exclude:
     - test/mock_canvas.dart
     - test/recording_canvas.dart
+    - build/**
+    - macos/**
     
 dart_code_metrics:
   metrics:

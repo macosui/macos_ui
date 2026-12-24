@@ -4,8 +4,8 @@ import 'package:macos_ui/src/library.dart';
 
 /// A macOS style disclosure button.
 class MacosDisclosureButton extends StatefulWidget {
-  /// Creates a `DisclosureButton` with the appropriate icon/background colors based
-  /// on light/dark themes.
+  /// Creates a `DisclosureButton` with the appropriate icon/background colors
+  /// based on light/dark themes.
   const MacosDisclosureButton({
     super.key,
     this.fillColor,
@@ -33,7 +33,8 @@ class MacosDisclosureButton extends StatefulWidget {
   /// or inactive state (chevron pointing down).
   final bool isPressed;
 
-  /// Whether the button is enabled or disabled. Buttons are disabled by default.
+  /// Whether the button is enabled or disabled. Buttons are disabled by
+  /// default.
   ///
   /// To enable a button, set its [onPressed] property to a non-null value.
   bool get enabled => onPressed != null;

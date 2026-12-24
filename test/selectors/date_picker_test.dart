@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/widgets.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 
 void main() {
   group('MacosDatePicker tests', () {
@@ -295,13 +295,11 @@ void main() {
       expect(selectedDay, dayToFind);
     });
 
-    testWidgets(
-      'Can change the month by clicking the left and right calendar view controls',
-      (tester) async {
-        final today = DateTime.now();
-        int selectedMonth = 0;
-        DateTime? selectedDate;
-        await tester.pumpWidget(
+    group('Can change the month by clicking the calendar view controls', () {
+      late DateTime selectedDate;
+
+      Future<void> pumpDatePicker(WidgetTester tester, DateTime initialDate) {
+        return tester.pumpWidget(
           MacosApp(
             home: MacosWindow(
               child: MacosScaffold(
@@ -310,10 +308,8 @@ void main() {
                     builder: (context, _) {
                       return Center(
                         child: MacosDatePicker(
-                          onDateChanged: (date) {
-                            selectedDate = date;
-                            selectedMonth = date.month;
-                          },
+                          initialDate: initialDate,
+                          onDateChanged: (date) => selectedDate = date,
                         ),
                       );
                     },
@@ -323,33 +319,47 @@ void main() {
             ),
           ),
         );
+      }
 
-        final leftControl = find.byType(MacosIcon).first;
-        final rightControl = find.byType(MacosIcon).last;
-        await tester.tap(leftControl);
+      Future<void> tapLeftControl(WidgetTester tester) async {
+        await tester.tap(find.byType(MacosIcon).first);
         await tester.pumpAndSettle();
-        final diff = today.difference(selectedDate!);
+      }
 
-        // Account for going from January to December
-        if (today.month == 1) {
-          expect(today.subtract(diff).month, 12);
-        } else {
-          expect(selectedMonth, today.month - 1);
-        }
-        await tester.tap(rightControl);
+      Future<void> tapRightControl(WidgetTester tester) async {
+        await tester.tap(find.byType(MacosIcon).last);
         await tester.pumpAndSettle();
-        expect(selectedMonth, today.month);
-        await tester.tap(rightControl);
-        await tester.pumpAndSettle();
+      }
 
-        // Account for going from December to January
-        if (today.month == 12) {
-          expect(today.add(diff).month, 1);
-        } else {
-          expect(selectedMonth, today.month + 1);
-        }
-      },
-    );
+      testWidgets('within a year', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 6, 15));
+
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2024, 5));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024, 6));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024, 7));
+      });
+
+      testWidgets('from January to December and back', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 1, 31));
+
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2023, 12));
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2024));
+      });
+
+      testWidgets('from December to January and back', (tester) async {
+        await pumpDatePicker(tester, DateTime(2024, 12, 31));
+
+        await tapRightControl(tester);
+        expect(selectedDate, DateTime(2025));
+        await tapLeftControl(tester);
+        expect(selectedDate, DateTime(2024, 12));
+      });
+    });
 
     testWidgets(
       'Graphical MacosDatePicker renders abbreviations based on "weekdayAbbreviations" and "monthAbbreviations" properties',
@@ -460,9 +470,7 @@ void main() {
     },
   );
 
-  // Regression test due to invalid "firstDayOfWeekIndex" implementation in MaterialLocalizations
-  // issue: https://github.com/flutter/flutter/issues/122274
-  // TODO: remove this once the issue is fixed and test starts failing
+  // No date data for `en_PL`: Sunday is first unless "startWeekOnMonday" is set.
   testWidgets(
     'Graphical MacosDatePicker still needs "startWeekOnMonday" to show Monday as the first day of the week, even when the locale is set to something other than "en_US"',
     (tester) async {
@@ -499,8 +507,200 @@ void main() {
           (firstWeekday.evaluate().first.widget as Text).data;
       await tester.pumpAndSettle();
 
-      // The result will be 'Tu' if the fix is no longer needed and can be removed
       expect(firstWeekdayText, 'Mo');
     },
   );
+
+  testWidgets(
+    'Graphical MacosDatePicker falls back to the theme dividerColor when "monthViewHeaderDividerColor" is null',
+    (tester) async {
+      const dividerColor = Color(0xFF123456);
+      const color = Color(0xFF654321);
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData(dividerColor: dividerColor),
+          home: MacosWindow(
+            disableWallpaperTinting: true,
+            child: MacosScaffold(
+              children: [
+                ContentArea(
+                  builder: (context, _) {
+                    return Center(
+                      child: MacosDatePickerTheme(
+                        data: MacosDatePickerThemeData(
+                          backgroundColor: color,
+                          selectedElementColor: color,
+                          selectedElementTextColor: color,
+                          caretColor: color,
+                          caretControlsBackgroundColor: color,
+                          caretControlsSeparatorColor: color,
+                          monthViewControlsColor: color,
+                          monthViewHeaderColor: color,
+                          monthViewSelectedDateColor: color,
+                          monthViewSelectedDateTextColor: color,
+                          monthViewCurrentDateColor: color,
+                          monthViewWeekdayHeaderColor: color,
+                          monthViewDateColor: color,
+                          shadowColor: color,
+                        ),
+                        child: MacosDatePicker(
+                          onDateChanged: (date) {},
+                          style: DatePickerStyle.graphical,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      final divider = tester.widget<LineDivider>(
+        find.descendant(
+          of: find.byType(MacosDatePicker),
+          matching: find.byType(LineDivider),
+        ),
+      );
+      expect(divider.color, dividerColor);
+    },
+  );
+
+  group('MacosDatePicker day grid', () {
+    for (final (month, startWeekOnMonday) in [
+      (10, true),
+      (10, false),
+      (4, true),
+      (4, false),
+      (5, true),
+      (5, false),
+    ]) {
+      testWidgets('shows each day of 2023-$month once under its weekday when '
+          '"startWeekOnMonday" is $startWeekOnMonday', (tester) async {
+        const abbreviations = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+        await tester.pumpWidget(
+          MacosApp(
+            home: Center(
+              child: MacosDatePicker(
+                style: DatePickerStyle.graphical,
+                startWeekOnMonday: startWeekOnMonday,
+                initialDate: DateTime(2023, month),
+                onDateChanged: (date) {},
+              ),
+            ),
+          ),
+        );
+
+        final headers = tester
+            .widgetList<Text>(
+              find.descendant(
+                of: find.byType(GridView).first,
+                matching: find.byType(Text),
+              ),
+            )
+            .map((text) => text.data)
+            .toList();
+        final dayGrid = find.byType(GridView).last;
+        final children =
+            (tester.widget<GridView>(dayGrid).childrenDelegate
+                    as SliverChildListDelegate)
+                .children;
+        final daysInMonth = DateTime(2023, month + 1, 0).day;
+
+        for (var day = 1; day <= daysInMonth; day++) {
+          final dayText = find.descendant(
+            of: dayGrid,
+            matching: find.text('$day'),
+          );
+          expect(dayText, findsOneWidget, reason: 'day $day');
+          final cell = tester.widget(
+            find
+                .ancestor(of: dayText, matching: find.byType(GestureDetector))
+                .first,
+          );
+          final column = children.indexOf(cell) % 7;
+          expect(
+            headers[column],
+            abbreviations[DateTime(2023, month, day).weekday % 7],
+            reason: 'day $day',
+          );
+        }
+      });
+    }
+  });
+
+  group('MacosDatePicker with global localizations', () {
+    Future<void> pumpDatePicker(
+      WidgetTester tester,
+      Locale locale, {
+      bool? startWeekOnMonday,
+    }) async {
+      await tester.pumpWidget(
+        MacosApp(
+          supportedLocales: [locale],
+          localizationsDelegates: GlobalCupertinoLocalizations.delegates,
+          home: Center(
+            child: MacosDatePicker(
+              style: DatePickerStyle.graphical,
+              startWeekOnMonday: startWeekOnMonday,
+              // October 2023 starts on a Sunday.
+              initialDate: DateTime(2023, 10, 15),
+              onDateChanged: (date) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    for (final startWeekOnMonday in [null, true]) {
+      testWidgets('starts the week on Monday in "de" when "startWeekOnMonday" '
+          'is $startWeekOnMonday', (tester) async {
+        await pumpDatePicker(
+          tester,
+          const Locale('de'),
+          startWeekOnMonday: startWeekOnMonday,
+        );
+
+        final firstHeader = tester.widget<Text>(
+          find
+              .descendant(
+                of: find.byType(GridView).first,
+                matching: find.byType(Text),
+              )
+              .first,
+        );
+        expect(firstHeader.data, 'Mo');
+
+        final emptyCells = find.descendant(
+          of: find.byType(GridView).last,
+          matching: find.byType(SizedBox),
+        );
+        expect(emptyCells, findsNWidgets(6));
+      });
+    }
+
+    for (final (locale, days) in const [
+      (Locale('ar'), ['1', '15', '31']),
+      (Locale('ar', 'EG'), ['١', '١٥', '٣١']),
+    ]) {
+      testWidgets('shows day numbers with the digits of $locale', (
+        tester,
+      ) async {
+        await pumpDatePicker(tester, locale);
+
+        for (final day in days) {
+          expect(
+            find.descendant(
+              of: find.byType(GridView).last,
+              matching: find.text(day),
+            ),
+            findsOneWidget,
+          );
+        }
+      });
+    }
+  });
 }

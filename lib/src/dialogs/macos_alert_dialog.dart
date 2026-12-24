@@ -1,9 +1,15 @@
 import 'package:flutter/physics.dart';
+import 'package:flutter/semantics.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
 const _kDialogBorderRadius = BorderRadius.all(Radius.circular(12.0));
 const _kDefaultDialogConstraints = BoxConstraints(minWidth: 260, maxWidth: 260);
+const _kDialogInsetPadding = EdgeInsets.symmetric(
+  horizontal: 40.0,
+  vertical: 24.0,
+);
+const _kDialogMinWidth = 280.0;
 
 /// A macOS-style AlertDialog.
 ///
@@ -15,7 +21,8 @@ const _kDefaultDialogConstraints = BoxConstraints(minWidth: 260, maxWidth: 260);
 /// showMacosAlertDialog(
 ///    context: context,
 ///    builder: (_) => MacosAlertDialog(
-///     appIcon: FlutterLogo(
+///     appIcon: MacosIcon(
+///       CupertinoIcons.info_circle,
 ///       size: 56,
 ///     ),
 ///     title: Text('Alert Dialog with Primary Action'),
@@ -60,12 +67,12 @@ class MacosAlertDialog extends StatelessWidget {
 
   /// The primary action a user can take.
   ///
-  /// Must a [PushButton] with a [ControlSize] of `large`.
+  /// Must be a [PushButton] with a [ControlSize] of `large`.
   final PushButton primaryButton;
 
   /// The secondary action a user can take.
   ///
-  /// Must a [PushButton] with a [ControlSize] of `large`.
+  /// Must be a [PushButton] with a [ControlSize] of `large`.
   final PushButton? secondaryButton;
 
   /// Determines whether to lay out [primaryButton] and [secondaryButton]
@@ -108,7 +115,7 @@ class MacosAlertDialog extends StatelessWidget {
   /// }
   /// ```
   ///
-  /// Notable, the above widget is a `StatefulWidget`. Your widget must be
+  /// Notably, the above widget is a `StatefulWidget`. Your widget must be
   /// stateful or your checkbox will not update as you expect.
   final Widget? suppress;
 
@@ -123,21 +130,20 @@ class MacosAlertDialog extends StatelessWidget {
     final brightness = MacosTheme.brightnessOf(context);
 
     final outerBorderColor = brightness.resolve(
-      Colors.black.withValues(alpha: 0.23),
-      Colors.black.withValues(alpha: 0.76),
+      MacosColors.black.withValues(alpha: 0.23),
+      MacosColors.black.withValues(alpha: 0.76),
     );
 
     final innerBorderColor = brightness.resolve(
-      Colors.white.withValues(alpha: 0.45),
-      Colors.white.withValues(alpha: 0.15),
+      MacosColors.white.withValues(alpha: 0.45),
+      MacosColors.white.withValues(alpha: 0.15),
     );
 
-    return Dialog(
+    return _DialogFrame(
       backgroundColor: brightness.resolve(
         CupertinoColors.systemGrey6.color,
         MacosColors.controlBackgroundColor.darkColor,
       ),
-      shape: const RoundedRectangleBorder(borderRadius: _kDialogBorderRadius),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         decoration: BoxDecoration(
@@ -213,7 +219,46 @@ class MacosAlertDialog extends StatelessWidget {
   }
 }
 
-/// Displays a macos alert dialog above the current contents of the app.
+/// Positions and paints the surface of a [MacosAlertDialog].
+class _DialogFrame extends StatelessWidget {
+  const _DialogFrame({required this.backgroundColor, required this.child});
+
+  final Color backgroundColor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      role: SemanticsRole.dialog,
+      child: AnimatedPadding(
+        padding: MediaQuery.viewInsetsOf(context) + _kDialogInsetPadding,
+        duration: const Duration(milliseconds: 100),
+        curve: Curves.decelerate,
+        child: MediaQuery.removeViewInsets(
+          context: context,
+          removeLeft: true,
+          removeTop: true,
+          removeRight: true,
+          removeBottom: true,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: _kDialogMinWidth),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: backgroundColor,
+                  borderRadius: _kDialogBorderRadius,
+                ),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Displays a macOS alert dialog above the current contents of the app.
 Future<T?> showMacosAlertDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -245,22 +290,19 @@ Future<T?> showMacosAlertDialog<T>({
       barrierColor: barrierColor,
       barrierLabel:
           barrierLabel ??
-          MaterialLocalizations.of(context).modalBarrierDismissLabel,
+          CupertinoLocalizations.of(context).modalBarrierDismissLabel,
     ),
   );
 }
 
 class _MacosAlertDialogRoute<T> extends PopupRoute<T> {
   _MacosAlertDialogRoute({
-    required RoutePageBuilder pageBuilder,
-    bool barrierDismissible = false,
-    Color? barrierColor = const Color(0x80000000),
-    String? barrierLabel,
+    required this._pageBuilder,
+    this._barrierDismissible = false,
+    this._barrierColor = const Color(0x80000000),
+    this._barrierLabel,
     super.settings,
-  }) : _pageBuilder = pageBuilder,
-       _barrierDismissible = barrierDismissible,
-       _barrierLabel = barrierLabel,
-       _barrierColor = barrierColor;
+  });
 
   final RoutePageBuilder _pageBuilder;
 

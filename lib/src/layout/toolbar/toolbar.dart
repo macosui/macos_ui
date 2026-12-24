@@ -23,9 +23,9 @@ class ToolBar extends StatefulWidget with Diagnosticable {
   /// A toolbar provides convenient access to frequently used commands and
   /// features (toolbar items).
   ///
-  /// Toolbar items include [ToolBarIconButton], [ToolBarPulldownButton], and
+  /// Toolbar items include [ToolBarIconButton], [ToolBarPullDownButton], and
   /// [ToolBarSpacer] and [CustomToolbarItem] widgets, and should be provided
-  /// via the [items] property.
+  /// via the [actions] property.
   ///
   /// The action of every toolbar item should also be provided as a menu bar
   /// command of your app.
@@ -104,7 +104,7 @@ class ToolBar extends StatefulWidget with Diagnosticable {
   /// A list of [ToolbarItem] widgets to display in a row after the [title]
   /// widget, as the toolbar actions.
   ///
-  /// Toolbar items include [ToolBarIconButton], [ToolBarPulldownButton],
+  /// Toolbar items include [ToolBarIconButton], [ToolBarPullDownButton],
   /// [ToolBarSpacer], and [CustomToolbarItem] widgets.
   ///
   /// If the toolbar actions exceed the available toolbar width (e.g. when the

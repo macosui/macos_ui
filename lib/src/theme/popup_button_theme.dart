@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosPopupButtonThemeData], which is used to configure this theme.
 class MacosPopupButtonTheme extends InheritedTheme {
   /// Creates a [MacosPopupButtonTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosPopupButtonTheme({
     super.key,
     required this.data,
@@ -23,7 +21,7 @@ class MacosPopupButtonTheme extends InheritedTheme {
   /// The closest instance of this class that encloses the given context.
   ///
   /// If there is no enclosing [MacosPopupButtonTheme] widget, then
-  /// [MacosThemeData.MacosPopupButtonTheme] is used.
+  /// [MacosThemeData.popupButtonTheme] is used.
   ///
   /// Typical usage is as follows:
   ///
@@ -48,13 +46,13 @@ class MacosPopupButtonTheme extends InheritedTheme {
 
 /// A style that overrides the default appearance of
 /// [MacosPopupButton]s when it is used with [MacosPopupButtonTheme] or with the
-/// overall [MacosTheme]'s [MacosThemeData.MacosPopupButtonTheme].
+/// overall [MacosTheme]'s [MacosThemeData.popupButtonTheme].
 ///
 /// See also:
 ///
 ///  * [MacosPopupButtonTheme], the theme which is configured with this class.
-///  * [MacosThemeData.MacosPopupButtonTheme], which can be used to override the default
-///    style for [MacosPopupButton]s below the overall [MacosTheme].
+///  * [MacosThemeData.popupButtonTheme], which can be used to override the
+///    default style for [MacosPopupButton]s below the overall [MacosTheme].
 class MacosPopupButtonThemeData with Diagnosticable {
   /// Creates a [MacosPopupButtonThemeData].
   const MacosPopupButtonThemeData({
@@ -65,7 +63,8 @@ class MacosPopupButtonThemeData with Diagnosticable {
 
   /// The default highlight color for [MacosPopupButton].
   ///
-  /// Sets the color of the caret icons and the color of a [MacosPopupMenuItem]'s background when the mouse hovers over it.
+  /// Sets the color of the caret icons and the color of a
+  /// [MacosPopupMenuItem]'s background when the mouse hovers over it.
   final Color? highlightColor;
 
   /// The default background color for [MacosPopupButton]

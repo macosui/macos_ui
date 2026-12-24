@@ -17,7 +17,8 @@ class ToolbarOverflowButton extends StatefulWidget {
   /// A function that builds the content of the overflowed actions menu.
   final WidgetBuilder overflowContentBuilder;
 
-  /// Whether the icon button should be smaller in size (half the toolbar height).
+  /// Whether the icon button should be smaller in size (half the toolbar
+  /// height).
   final bool isDense;
 
   @override

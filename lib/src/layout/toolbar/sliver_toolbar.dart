@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
@@ -89,15 +87,16 @@ class SliverToolBar extends StatefulWidget with Diagnosticable {
 
   /// Controls whether we should try to imply the leading widget if null.
   ///
-  /// If `true` and [leading] is null, automatically try to deduce what the leading
-  /// widget should be. If `false` and [leading] is null, leading space is given to [title].
-  /// If leading widget is not null, this parameter has no effect.
+  /// If `true` and [leading] is null, automatically try to deduce what the
+  /// leading widget should be. If `false` and [leading] is null, leading space
+  /// is given to [title]. If leading widget is not null, this parameter has no
+  /// effect.
   final bool automaticallyImplyLeading;
 
-  /// A list of [ToolbarItem] widgets to display in a row after the [title] widget,
-  /// as the toolbar actions.
+  /// A list of [ToolbarItem] widgets to display in a row after the [title]
+  /// widget, as the toolbar actions.
   ///
-  /// Toolbar items include [ToolBarIconButton], [ToolBarPulldownButton],
+  /// Toolbar items include [ToolBarIconButton], [ToolBarPullDownButton],
   /// [ToolBarSpacer], and [CustomToolbarItem] widgets.
   ///
   /// If the toolbar actions exceed the available toolbar width (e.g. when the
@@ -306,33 +305,25 @@ class _SliverToolBarDelegate extends SliverPersistentHeaderDelegate {
             color: decoration?.color?.withValues(alpha: opacity),
           ) ??
           BoxDecoration(
-            color: MacosTheme.of(
-              context,
-            ).canvasColor.withValues(alpha: opacity),
+            color: MacosTheme.of(context).canvasColor
+                .withValues(alpha: opacity),
           );
     }
 
-    return FlexibleSpaceBar.createSettings(
-      minExtent: minExtent,
-      maxExtent: maxExtent,
-      currentExtent: math.max(minExtent, maxExtent - shrinkOffset),
-      toolbarOpacity: opacity,
-      isScrolledUnder: isScrolledUnder,
-      child: ToolBar(
-        automaticallyImplyLeading: automaticallyImplyLeading,
-        leading: leading,
-        title: title,
-        titleWidth: titleWidth,
-        decoration: effectiveDecoration,
-        padding: padding,
-        actions: actions,
-        centerTitle: centerTitle,
-        dividerColor: dividerColor,
-        alignment: alignment,
-        height: height,
-        enableBlur: true,
-        allowWallpaperTintingOverrides: allowWallpaperTintingOverrides,
-      ),
+    return ToolBar(
+      automaticallyImplyLeading: automaticallyImplyLeading,
+      leading: leading,
+      title: title,
+      titleWidth: titleWidth,
+      decoration: effectiveDecoration,
+      padding: padding,
+      actions: actions,
+      centerTitle: centerTitle,
+      dividerColor: dividerColor,
+      alignment: alignment,
+      height: height,
+      enableBlur: true,
+      allowWallpaperTintingOverrides: allowWallpaperTintingOverrides,
     );
   }
 

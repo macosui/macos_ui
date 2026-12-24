@@ -8,8 +8,8 @@ class ContentArea extends StatelessWidget {
   /// Creates a widget that fills the body of the scaffold.
   /// The [builder] can be null to show an empty widget.
   ///
-  /// The width of this
-  /// widget is automatically calculated in [MacosScaffoldScope].
+  /// The width of this widget is automatically calculated by the enclosing
+  /// [MacosScaffold].
   const ContentArea({required this.builder, this.minWidth = 300})
     : super(key: const Key('macos_scaffold_content_area'));
 

@@ -27,12 +27,14 @@ class ToolbarOverflowMenuItem extends StatefulWidget {
   /// An optional list of menu items to show in a submenu. This submenu will
   /// be opened at the left side, when the mouse hovers over this menu item.
   ///
-  /// Used when a toolbar pulldown button is included in the toolbar overflowed actions menu.
+  /// Used when a toolbar pulldown button is included in the toolbar overflowed
+  /// actions menu.
   final List<ToolbarOverflowMenuItem>? subMenuItems;
 
   /// If this menu item is currently selected, i.e. its submenu is open.
   ///
-  /// Used when a toolbar pulldown button is included in the toolbar overflowed actions menu.
+  /// Used when a toolbar pulldown button is included in the toolbar overflowed
+  /// actions menu.
   final bool? isSelected;
 
   @override
@@ -62,9 +64,8 @@ class _ToolbarOverflowMenuItemState extends State<ToolbarOverflowMenuItem> {
 
   Color get _textColor => _isHighlighted
       ? MacosColors.white
-      : MacosTheme.brightnessOf(
-          context,
-        ).resolve(MacosColors.black, MacosColors.white);
+      : MacosTheme.brightnessOf(context)
+            .resolve(MacosColors.black, MacosColors.white);
 
   @override
   Widget build(BuildContext context) {
@@ -96,11 +97,11 @@ class _ToolbarOverflowMenuItemState extends State<ToolbarOverflowMenuItem> {
               return KeyEventResult.ignored;
             },
             onFocusChange: _handleFocusChange,
-            child: Container(
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 color: _isHighlighted
                     ? theme.pulldownButtonTheme.highlightColor
-                    : Colors.transparent,
+                    : MacosColors.transparent,
                 borderRadius: const BorderRadius.all(Radius.circular(5.0)),
               ),
               child: DefaultTextStyle(

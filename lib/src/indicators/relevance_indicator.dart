@@ -45,8 +45,8 @@ class RelevanceIndicator extends StatelessWidget {
   /// is used by default
   final Color selectedColor;
 
-  /// The color of each bar when it's not selected. [CupertinoColors.secondaryLabel]
-  /// is used by default
+  /// The color of each bar when it's not selected.
+  /// [CupertinoColors.secondaryLabel] is used by default
   final Color unselectedColor;
 
   /// The semantic label used by screen readers.

@@ -2,11 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
+import 'package:macos_ui/src/utils/date_utils.dart';
+import 'package:macos_ui/src/utils/localization_utils.dart';
 
-/// Defines the possibles [MacosDatePicker] styles.
+/// Defines the possible [MacosDatePicker] styles.
 enum DatePickerStyle {
   /// A text-only date picker.
   textual,
@@ -18,12 +21,12 @@ enum DatePickerStyle {
   combined,
 }
 
-/// {template onDateChanged}
+/// {@template onDateChanged}
 /// The action to perform when a new date is selected.
-/// {endtemplate}
+/// {@endtemplate}
 typedef OnDateChanged = void Function(DateTime date);
 
-/// {template macosDatePicker}
+/// {@template macosDatePicker}
 /// A [MacosDatePicker] lets the user choose a date.
 ///
 /// There are three types of [MacosDatePicker]s:
@@ -36,16 +39,16 @@ typedef OnDateChanged = void Function(DateTime date);
 ///
 /// The [onDateChanged] callback passes through the user's selected date, and
 /// must be provided.
-/// {endtemplate}
+/// {@endtemplate}
 class MacosDatePicker extends StatefulWidget {
-  /// {macro macosDatePicker}
+  /// {@macro macosDatePicker}
   const MacosDatePicker({
     super.key,
     this.style = DatePickerStyle.combined,
     required this.onDateChanged,
     this.initialDate,
-    // Use this to get the weekday abbreviations instead of
-    // localizations.narrowWeekdays() in order to match Apple's spec
+    // Use this to get the weekday abbreviations instead of the locale's narrow
+    // weekdays in order to match Apple's spec
     this.weekdayAbbreviations = const [
       'Su',
       'Mo',
@@ -78,7 +81,7 @@ class MacosDatePicker extends StatefulWidget {
   /// Defaults to [DatePickerStyle.combined].
   final DatePickerStyle style;
 
-  /// {macro onDateChanged}
+  /// {@macro onDateChanged}
   final OnDateChanged onDateChanged;
 
   /// Set an initial date for the picker.
@@ -89,7 +92,8 @@ class MacosDatePicker extends StatefulWidget {
   /// A list of 7 strings, one for each day of the week, starting with Sunday.
   final List<String> weekdayAbbreviations;
 
-  /// A list of 12 strings, one for each month of the year, starting with January.
+  /// A list of 12 strings, one for each month of the year, starting with
+  /// January.
   final List<String> monthAbbreviations;
 
   /// Changes the way dates are displayed in the textual interface.
@@ -108,9 +112,13 @@ class MacosDatePicker extends StatefulWidget {
   /// Allows for changing the order of day headers in the graphical Date Picker
   /// to Mo, Tu, We, Th, Fr, Sa, Su.
   ///
-  /// This is useful for internationalization purposes, as many countries begin their weeks on Mondays.
+  /// This is useful for internationalization purposes, as many countries begin
+  /// their weeks on Mondays.
   ///
-  /// Defaults to `false`.
+  /// If `true`, the week always starts on Monday. Otherwise, the first day of
+  /// the week comes from the app's locale. This needs the app's localizations
+  /// to have loaded date data, which `GlobalCupertinoLocalizations` does. If
+  /// they haven't, the week starts on Sunday.
   final bool? startWeekOnMonday;
 
   @override
@@ -151,7 +159,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
   // Increments the currently selected element - day, month, or year
   void _incrementElement() {
     if (_isDaySelected) {
-      int daysInMonth = DateUtils.getDaysInMonth(_selectedYear, _selectedMonth);
+      int daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
       if (_selectedDay + 1 <= daysInMonth) {
         setState(() => _selectedDay = (_selectedDay + 1));
       } else {
@@ -174,7 +182,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
   // Decrements the currently selected element - day, month, or year
   void _decrementElement() {
     if (_isDaySelected) {
-      int daysInMonth = DateUtils.getDaysInMonth(_selectedYear, _selectedMonth);
+      int daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
       if (_selectedDay - 1 >= 1) {
         setState(() => _selectedDay = (_selectedDay - 1));
       } else {
@@ -196,20 +204,8 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
 
   // Creates the day headers - Su, Mo, Tu, We, Th, Fr, Sa
   // or Mo, Tu, We, Th, Fr, Sa, Su depending on the value of [startWeekOnMonday]
-  List<Widget> _dayHeaders(
-    TextStyle? headerStyle,
-    MaterialLocalizations localizations,
-  ) {
+  List<Widget> _dayHeaders(TextStyle? headerStyle, int firstDayOfWeekIndex) {
     final result = <Widget>[];
-
-    // Hack due to invalid "firstDayOfWeekIndex" implementation in MaterialLocalizations
-    // issue: https://github.com/flutter/flutter/issues/122274
-    // TODO: remove this workaround once the issue is fixed.
-    //  Then, "firstDayOfWeekIndex" can be controlled by passing "localizationsDelegates" and "supportedLocales" to MacosApp
-    int firstDayOfWeekIndex = localizations.firstDayOfWeekIndex;
-    if (widget.startWeekOnMonday == true) {
-      firstDayOfWeekIndex = 1;
-    }
 
     for (int i = firstDayOfWeekIndex; result.length < 7; i = (i + 1) % 7) {
       final weekday = widget.weekdayAbbreviations[i];
@@ -512,9 +508,11 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                         addRepaintBoundaries: false,
                       ),
                     ),
-                    Divider(
-                      color: datePickerTheme.monthViewHeaderDividerColor,
-                      height: 0,
+                    LineDivider(
+                      color:
+                          datePickerTheme.monthViewHeaderDividerColor ??
+                          MacosTheme.of(context).dividerColor,
+                      extent: 0,
                     ),
                     GridView.custom(
                       shrinkWrap: true,
@@ -543,34 +541,29 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
       fontSize: 10.0,
       letterSpacing: 0.12,
     );
-    final localizations = MaterialLocalizations.of(context);
-    final daysInMonth = DateUtils.getDaysInMonth(_selectedYear, _selectedMonth);
-    final dayOffset = DateUtils.firstDayOffset(
-      _selectedYear,
-      _selectedMonth,
-      localizations,
-    );
+    // startWeekOnMonday overrides the locale's first day of the week.
+    final firstDayOfWeekIndex = widget.startWeekOnMonday == true
+        ? 1
+        : firstDayOfWeekIndexOf(context);
+    final daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
     final dayHeaders = _dayHeaders(
       MacosTheme.of(context).typography.caption1.copyWith(
         color: datePickerTheme.monthViewWeekdayHeaderColor,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.12,
       ),
-      localizations,
+      firstDayOfWeekIndex,
     );
 
-    // Hack due to invalid "firstDayOfWeekIndex" implementation in MaterialLocalizations
-    // issue: https://github.com/flutter/flutter/issues/122274
-    // TODO: remove this workaround once the issue is fixed.
-    //  Then, DateUtils.getDaysInMonth will work as expected when proper "localizationsDelegates" and "supportedLocales" are provided to MacosApp
-    int fixedDayOffset = dayOffset;
-    if (widget.startWeekOnMonday == true) {
-      fixedDayOffset = dayOffset - 1;
-    }
+    final dayOffset = firstDayOffset(
+      _selectedYear,
+      _selectedMonth,
+      firstDayOfWeekIndex,
+    );
 
     // 1-based day of month, e.g. 1-31 for January, and 1-29 for February on
     // a leap year.
-    int day = -fixedDayOffset;
+    int day = -dayOffset;
 
     final dayItems = <Widget>[];
 
@@ -581,18 +574,18 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
       } else {
         final dayToBuild = DateTime(_selectedYear, _selectedMonth, day);
         final isDisabled = dayToBuild.day < 1 && dayToBuild.day > daysInMonth;
-        final isSelectedDay = DateUtils.isSameDay(
+        final isSelectedDay = isSameDay(
           DateTime(_selectedYear, _selectedMonth, _selectedDay),
           dayToBuild,
         );
-        final isToday = DateUtils.isSameDay(_today, dayToBuild);
+        final isToday = isSameDay(_today, dayToBuild);
 
         BoxDecoration? decoration;
         Widget? dayText;
 
         if (isToday && isSelectedDay) {
           dayText = Text(
-            localizations.formatDecimal(day),
+            formatNumber(context, day),
             style: dayStyle.apply(
               color: textLuminance(datePickerTheme.monthViewCurrentDateColor!),
             ),
@@ -603,13 +596,13 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
           );
         } else if (isToday) {
           dayText = Text(
-            localizations.formatDecimal(day),
+            formatNumber(context, day),
             style: dayStyle.apply(
               color: datePickerTheme.monthViewCurrentDateColor,
             ),
           );
         } else if (isSelectedDay) {
-          dayText = Text(localizations.formatDecimal(day), style: dayStyle);
+          dayText = Text(formatNumber(context, day), style: dayStyle);
           decoration = BoxDecoration(
             color: datePickerTheme.monthViewSelectedDateColor,
             borderRadius: const BorderRadius.all(Radius.circular(3.0)),
@@ -634,7 +627,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                 padding: const EdgeInsets.only(right: 2.0),
                 child:
                     dayText ??
-                    Text(localizations.formatDecimal(day), style: dayStyle),
+                    Text(formatNumber(context, day), style: dayStyle),
               ),
             ),
           ),

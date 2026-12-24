@@ -1,8 +1,9 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
 import 'package:example/widgets/widget_text_title2.dart';
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/macos_ui.dart';
-// ignore: implementation_imports
-import 'package:macos_ui/src/library.dart';
 
 class IndicatorsPage extends StatefulWidget {
   const IndicatorsPage({super.key});
@@ -53,7 +54,7 @@ class _IndicatorsPageState extends State<IndicatorsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const WidgetTextTitle1(widgetName: 'CapacityIndicator'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   Row(
                     children: [
                       const Text('Standard'),
@@ -83,7 +84,7 @@ class _IndicatorsPageState extends State<IndicatorsPage> {
                   ),
                   const SizedBox(height: 20),
                   const WidgetTextTitle1(widgetName: 'MacosSlider'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   Row(
                     children: [
                       const Text('Standard'),
@@ -112,7 +113,7 @@ class _IndicatorsPageState extends State<IndicatorsPage> {
                   ),
                   const SizedBox(height: 20),
                   const WidgetTextTitle1(widgetName: 'RatingIndicator'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   RatingIndicator(
                     value: ratingValue,
                     onChanged: (v) => setState(() => ratingValue = v),
@@ -122,7 +123,7 @@ class _IndicatorsPageState extends State<IndicatorsPage> {
                     'Progress Indicators',
                     style: MacosTypography.of(context).title1,
                   ),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const WidgetTextTitle2(widgetName: 'ProgressBar'),
                   const SizedBox(height: 8),
                   const ProgressBar(value: 50),
@@ -145,7 +146,7 @@ class _IndicatorsPageState extends State<IndicatorsPage> {
                   ),
                   const SizedBox(height: 20),
                   const WidgetTextTitle1(widgetName: 'RelevanceIndicator'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const SizedBox(height: 8),
                 ],
               ),

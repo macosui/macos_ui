@@ -37,8 +37,8 @@ class MacosIconButton extends StatefulWidget {
 
   /// The background color of this [MacosIconButton].
   ///
-  /// Defaults to [CupertinoColors.activeBlue]. Set to [Colors.transparent] for
-  /// a transparent background color.
+  /// Defaults to [CupertinoColors.activeBlue]. Set to
+  /// [MacosColors.transparent] for a transparent background color.
   final Color? backgroundColor;
 
   /// The color of the button's background when the button is disabled.
@@ -46,10 +46,11 @@ class MacosIconButton extends StatefulWidget {
 
   /// The color of the button's background when the mouse hovers over it.
   ///
-  /// Set to Colors.transparent to disable the hover effect.
+  /// Set to [MacosColors.transparent] to disable the hover effect.
   final Color? hoverColor;
 
-  /// The callback that is called when the button is tapped or otherwise activated.
+  /// The callback that is called when the button is tapped or otherwise
+  /// activated.
   ///
   /// If this is set to null, the button will be disabled.
   final VoidCallback? onPressed;
@@ -73,12 +74,12 @@ class MacosIconButton extends StatefulWidget {
   /// Defaults to `BorderRadius.circular(7.0)`.
   final BorderRadius? borderRadius;
 
-  ///The alignment of the button's icon.
+  /// The alignment of the button's icon.
   ///
-  /// Typically buttons are sized to be just big enough to contain the child and its
-  /// [padding]. If the button's size is constrained to a fixed size, for example by
-  /// enclosing it with a [SizedBox], this property defines how the child is aligned
-  /// within the available space.
+  /// Typically buttons are sized to be just big enough to contain the child and
+  /// its [padding]. If the button's size is constrained to a fixed size, for
+  /// example by enclosing it with a [SizedBox], this property defines how the
+  /// child is aligned within the available space.
   ///
   /// Always defaults to [Alignment.center].
   final AlignmentGeometry alignment;
@@ -93,7 +94,7 @@ class MacosIconButton extends StatefulWidget {
   ///   maxWidth: 30,
   ///   maxHeight: 30,
   /// ),
-  ///```
+  /// ```
   final BoxConstraints boxConstraints;
 
   /// The internal padding for the button's [icon].
@@ -107,8 +108,9 @@ class MacosIconButton extends StatefulWidget {
   /// The mouse cursor to use when hovering over this widget.
   final MouseCursor? mouseCursor;
 
-  /// Whether the button is enabled or disabled. Buttons are disabled by default. To
-  /// enable a button, set its [onPressed] property to a non-null value.
+  /// Whether the button is enabled or disabled. Buttons are disabled by
+  /// default. To enable a button, set its [onPressed] property to a non-null
+  /// value.
   bool get enabled => onPressed != null;
 
   @override

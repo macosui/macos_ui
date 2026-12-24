@@ -19,7 +19,7 @@ class DownCaretPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final hPadding = size.height / 3;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
       const BorderRadius.only(
         bottomLeft: Radius.circular(_buttonRadius),
@@ -28,7 +28,7 @@ class DownCaretPainter extends CustomPainter {
       Paint()..color = backgroundColor,
     );
 
-    /// Draw carets
+    // Draw carets
     final p1 = Offset(hPadding, size.height / 2 - 1.0);
     final p2 = Offset(size.width / 2, size.height / 2 + 2.0);
     final p3 = Offset(size.width / 2 + 1.0, size.height / 2 + 1.0);
@@ -65,7 +65,7 @@ class UpCaretPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final hPadding = size.height / 3;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
       const BorderRadius.only(
         topLeft: Radius.circular(_buttonRadius),
@@ -74,7 +74,7 @@ class UpCaretPainter extends CustomPainter {
       Paint()..color = backgroundColor,
     );
 
-    /// Draw carets
+    // Draw carets
     final p1 = Offset(hPadding, size.height / 2 + 1.0);
     final p2 = Offset(size.width / 2, size.height / 2 - 2.0);
     final p3 = Offset(size.width / 2 + 1.0, size.height / 2 - 1.0);

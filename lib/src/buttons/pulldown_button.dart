@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/library.dart';
 
 enum PulldownButtonState { enabled, hovered, pressed }
 
@@ -14,6 +14,9 @@ const double _kMenuDividerHeight = 10.0;
 const EdgeInsets _kMenuItemPadding = EdgeInsets.symmetric(horizontal: 6.0);
 const BorderRadius _kBorderRadius = BorderRadius.all(Radius.circular(5.0));
 const double _kMenuLeftOffset = 8.0;
+
+// The narrowest the pull-down menu can be.
+const double _kMenuMinWidth = 48.0;
 
 enum PulldownMenuAlignment { left, right }
 
@@ -95,11 +98,11 @@ class _MacosPulldownMenuItemButtonState
                 return KeyEventResult.ignored;
               },
               onFocusChange: _handleFocusChange,
-              child: Container(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: _isHovered
                       ? MacosPulldownButtonTheme.of(context).highlightColor
-                      : Colors.transparent,
+                      : MacosColors.transparent,
                   borderRadius: _kBorderRadius,
                 ),
                 child: DefaultTextStyle(
@@ -193,9 +196,8 @@ class _MacosPulldownMenuState extends State<_MacosPulldownMenu> {
         explicitChildNodes: true,
         child: IntrinsicWidth(
           child: MacosOverlayFilter(
-            color: MacosPulldownButtonTheme.of(
-              context,
-            ).pulldownColor?.withValues(alpha: 0.25),
+            color: MacosPulldownButtonTheme.of(context).pulldownColor
+                ?.withValues(alpha: 0.25),
             borderRadius: _kBorderRadius,
             child: Padding(
               padding: const EdgeInsets.all(6.0),
@@ -228,7 +230,7 @@ class _MacosPulldownMenuRouteLayout extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     return BoxConstraints(
-      minWidth: kMinInteractiveDimension,
+      minWidth: _kMenuMinWidth,
       maxWidth: constraints.maxWidth,
       maxHeight: constraints.maxHeight,
     );
@@ -562,7 +564,7 @@ class MacosPulldownMenuItem extends StatelessWidget
 
   /// Defines how the item is positioned within the container.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   final AlignmentGeometry alignment;
 
   /// An optional label to describe the action of this menu item.
@@ -609,8 +611,6 @@ class MacosPulldownButton extends StatefulWidget {
   /// If the button is disabled and [icon] is null, [disabledTitle] will be
   /// displayed if it is non-null. If [disabledTitle] is null, then [title]
   /// will be displayed if it is non-null.
-  ///
-  /// The [autofocus] argument must not be null.
   const MacosPulldownButton({
     super.key,
     required this.items,
@@ -686,7 +686,7 @@ class MacosPulldownButton extends StatefulWidget {
 
   /// Defines how the title is positioned within the button.
   ///
-  /// This property must not be null. It defaults to [AlignmentDirectional.centerStart].
+  /// Defaults to [AlignmentDirectional.centerStart].
   ///
   /// See also:
   ///
@@ -829,7 +829,7 @@ class _MacosPulldownButtonState extends State<MacosPulldownButton>
         to: navigator.context,
       ),
       style: _textStyle!,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierLabel: CupertinoLocalizations.of(context).modalBarrierDismissLabel,
       itemHeight: widget.itemHeight,
       menuAlignment: widget.menuAlignment,
     );
@@ -1091,15 +1091,14 @@ class _DownCaretPainter extends CustomPainter {
     const radius = 4.0;
     final hPadding = size.height / 3;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
-      const BorderRadius.all(
-        Radius.circular(radius),
-      ).toRRect(Offset.zero & size),
+      const BorderRadius.all(Radius.circular(radius))
+          .toRRect(Offset.zero & size),
       Paint()..color = backgroundColor,
     );
 
-    /// Draw carets
+    // Draw carets
     final p1 = Offset(hPadding, size.height / 2 - 1.0);
     final p2 = Offset(size.width / 2, size.height / 2 + 2.0);
     final p3 = Offset(size.width / 2 + 1.0, size.height / 2 + 1.0);

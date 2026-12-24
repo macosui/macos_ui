@@ -1,6 +1,6 @@
 // ignore_for_file: prefer-trailing-comma
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -57,47 +57,50 @@ void main() {
       expect(mockOnPressedFunction.called, 2);
     });
 
-    testWidgets('MacosPulldownButton displays correctly items ',
-            (WidgetTester tester) async {
-          await tester.pumpWidget(MacosApp(
-            home: MacosWindow(
-              child: MacosScaffold(
-                children: [
-                  ContentArea(
-                    builder: (context, _) {
-                      return Center(
-                        child: MacosPulldownButton(
-                          title: "Menu",
-                          items: [
-                            MacosPulldownMenuItem(
-                              title: const Text('New folder'),
-                              onTap: () {},
-                            ),
-                            MacosPulldownMenuItem(
-                              title: const Text('Document'),
-                              onTap: () {},
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+    testWidgets('MacosPulldownButton displays correctly items ', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        MacosApp(
+          home: MacosWindow(
+            child: MacosScaffold(
+              children: [
+                ContentArea(
+                  builder: (context, _) {
+                    return Center(
+                      child: MacosPulldownButton(
+                        title: "Menu",
+                        items: [
+                          MacosPulldownMenuItem(
+                            title: const Text('New folder'),
+                            onTap: () {},
+                          ),
+                          MacosPulldownMenuItem(
+                            title: const Text('Document'),
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-          ));
+          ),
+        ),
+      );
 
-          // Verify that the title is rendered on the button.
-          expect(find.text('Menu'), findsOneWidget);
+      // Verify that the title is rendered on the button.
+      expect(find.text('Menu'), findsOneWidget);
 
-          // tap on the button to open the pulldown menu.
-          await tester.tap(find.text('Menu'));
-          await tester.pumpAndSettle();
+      // tap on the button to open the pulldown menu.
+      await tester.tap(find.text('Menu'));
+      await tester.pumpAndSettle();
 
-          // Verify that the menu items are displayed.
-          expect(find.text('New folder'), findsOneWidget);
-          expect(find.text('Document'), findsOneWidget);
-        });
+      // Verify that the menu items are displayed.
+      expect(find.text('New folder'), findsOneWidget);
+      expect(find.text('Document'), findsOneWidget);
+    });
 
     testWidgets(
       'MacosPulldownButtonItems\' onTap callback is called when defined',
@@ -169,27 +172,21 @@ void main() {
       },
     );
 
-    test(
-      "MacosPulldownButton's label and icon properties cannot be simultaneously defined",
-      () {
-        expect(() {
-          MacosPulldownButton(
-            icon: CupertinoIcons.eyedropper,
-            title: "test label",
-            items: const [],
-          );
-        }, throwsAssertionError);
-      },
-    );
+    test("MacosPulldownButton's label and icon properties cannot be simultaneously defined", () {
+      expect(() {
+        MacosPulldownButton(
+          icon: CupertinoIcons.eyedropper,
+          title: "test label",
+          items: const [],
+        );
+      }, throwsAssertionError);
+    });
 
-    test(
-      "MacosPulldownButton's label and icon properties cannot be simultaneously missing",
-      () {
-        expect(() {
-          MacosPulldownButton(items: const []);
-        }, throwsAssertionError);
-      },
-    );
+    test("MacosPulldownButton's label and icon properties cannot be simultaneously missing", () {
+      expect(() {
+        MacosPulldownButton(items: const []);
+      }, throwsAssertionError);
+    });
 
     testWidgets('debugFillProperties', (tester) async {
       final builder = DiagnosticPropertiesBuilder();

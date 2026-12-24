@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosTimePickerThemeData], which is used to configure this theme.
 class MacosTimePickerTheme extends InheritedTheme {
   /// Builds a [MacosTimePickerTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosTimePickerTheme({
     super.key,
     required this.data,

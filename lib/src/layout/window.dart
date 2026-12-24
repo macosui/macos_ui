@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 import 'package:macos_ui/src/layout/wallpaper_tinting_settings/global_wallpaper_tinting_settings.dart';
 import 'package:macos_ui/src/library.dart';
 import 'package:macos_window_utils/widgets/transparent_macos_sidebar.dart';
@@ -63,11 +64,12 @@ class MacosWindow extends StatefulWidget {
   /// [#16296](https://github.com/flutter/flutter/issues/16296) is resolved in
   /// the Flutter project.
   ///
-  /// Since the disabling of wallpaper tinting may be found to be too noticeable,
-  /// this property may be used to disable wallpaper tinting outright.
+  /// Since the disabling of wallpaper tinting may be found to be too
+  /// noticeable, this property may be used to disable wallpaper tinting
+  /// outright.
   final bool disableWallpaperTinting;
 
-  /// The state of the sidebar's [NSVisualEffectView].
+  /// The state of the sidebar's `NSVisualEffectView`.
   ///
   /// Possible values are:
   ///
@@ -290,11 +292,7 @@ class _MacosWindowState extends State<MacosWindow> {
                                 const SizedBox.shrink(),
                               if (_sidebarScrollController.hasClients &&
                                   _sidebarScrollController.offset > 0.0)
-                                Divider(
-                                  thickness: 1,
-                                  height: 1,
-                                  color: dividerColor,
-                                ),
+                                LineDivider(extent: 1, color: dividerColor),
                               if (sidebar.top != null &&
                                   constraints.maxHeight > 81)
                                 Padding(
@@ -348,11 +346,7 @@ class _MacosWindowState extends State<MacosWindow> {
                                   const SizedBox.shrink(),
                                 if (_sidebarScrollController.hasClients &&
                                     _sidebarScrollController.offset > 0.0)
-                                  Divider(
-                                    thickness: 1,
-                                    height: 1,
-                                    color: dividerColor,
-                                  ),
+                                  LineDivider(extent: 1, color: dividerColor),
                                 if (sidebar.top != null &&
                                     constraints.maxHeight > 81)
                                   Padding(
@@ -465,9 +459,9 @@ class _MacosWindowState extends State<MacosWindow> {
                     cursor: _sidebarCursor,
                     child: Align(
                       alignment: Alignment.center,
-                      child: VerticalDivider(
-                        thickness: 1,
-                        width: 1,
+                      child: LineDivider(
+                        axis: Axis.vertical,
+                        extent: 1,
                         color: dividerColor,
                       ),
                     ),
@@ -503,7 +497,7 @@ class _MacosWindowState extends State<MacosWindow> {
                           SizedBox(height: endSidebar.topOffset),
                         if (_endSidebarScrollController.hasClients &&
                             _endSidebarScrollController.offset > 0.0)
-                          Divider(thickness: 1, height: 1, color: dividerColor),
+                          LineDivider(extent: 1, color: dividerColor),
                         if (endSidebar.top != null)
                           Padding(
                             padding: const EdgeInsets.symmetric(
@@ -586,9 +580,9 @@ class _MacosWindowState extends State<MacosWindow> {
                     cursor: _endSidebarCursor,
                     child: Align(
                       alignment: Alignment.center,
-                      child: VerticalDivider(
-                        thickness: 1,
-                        width: 1,
+                      child: LineDivider(
+                        axis: Axis.vertical,
+                        extent: 1,
                         color: dividerColor,
                       ),
                     ),
@@ -640,18 +634,16 @@ class MacosWindowScope extends InheritedWidget {
   /// [ResizablePane] and [ContentArea] are other widgets that depend
   /// on the [MacosWindowScope] for layout.
   ///
-  /// The [constraints], [contentAreaWidth], [child], [valueNotifier]
-  /// and [_scaffoldState] arguments are required and must not be null.
+  /// The [constraints] are those of the enclosing [MacosWindow].
   const MacosWindowScope({
     super.key,
     required this.constraints,
     required super.child,
     required this.isSidebarShown,
     required this.isEndSidebarShown,
-    required VoidCallback sidebarToggler,
-    required VoidCallback endSidebarToggler,
-  }) : _sidebarToggler = sidebarToggler,
-       _endSidebarToggler = endSidebarToggler;
+    required VoidCallback this._sidebarToggler,
+    required VoidCallback this._endSidebarToggler,
+  });
 
   /// Provides the constraints from the [MacosWindow] to its descendants.
   final BoxConstraints constraints;
@@ -662,13 +654,11 @@ class MacosWindowScope extends InheritedWidget {
   /// Provides a callback which will be used to privately toggle the sidebar.
   final Function _endSidebarToggler;
 
-  /// Returns the [MacosWindowScope] of the [MacosWindow] that most tightly encloses
-  /// the given [context].
+  /// Returns the [MacosWindowScope] of the [MacosWindow] that most tightly
+  /// encloses the given [context].
   ///
-  /// If the [context] does not have a [MacosWindow] as its ancestor, an assertion
-  /// is thrown.
-  ///
-  /// The [context] argument must not be null.
+  /// If the [context] does not have a [MacosWindow] as its ancestor, an
+  /// assertion is thrown.
   static MacosWindowScope of(BuildContext context) {
     final MacosWindowScope? result = context
         .dependOnInheritedWidgetOfExactType<MacosWindowScope>();
@@ -679,10 +669,8 @@ class MacosWindowScope extends InheritedWidget {
   /// Returns a [MacosWindowScope] of the [MacosWindow] that most tightly
   /// encloses the given [context]. The result can be null.
   ///
-  /// If this [context] does not have a [MacosWindow] as its ancestor, the result
-  /// returned is null.
-  ///
-  /// The [context] argument must not be null.
+  /// If this [context] does not have a [MacosWindow] as its ancestor, the
+  /// result returned is null.
   static MacosWindowScope? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<MacosWindowScope>();
   }
@@ -701,10 +689,10 @@ class MacosWindowScope extends InheritedWidget {
     _sidebarToggler();
   }
 
-  /// Toggles the [endSidebar] of the [MacosWindow].
+  /// Toggles the [MacosWindow.endSidebar] of the [MacosWindow].
   ///
-  /// This does not change the current width of the [endSidebar]. It only
-  /// hides or shows it.
+  /// This does not change the current width of the [MacosWindow.endSidebar].
+  /// It only hides or shows it.
   void toggleEndSidebar() {
     _endSidebarToggler();
   }

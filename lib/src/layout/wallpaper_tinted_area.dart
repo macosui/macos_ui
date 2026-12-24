@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:macos_ui/src/layout/wallpaper_tinting_settings/global_wallpaper_tinting_settings.dart';
 import 'package:macos_ui/src/layout/wallpaper_tinting_settings/wallpaper_tinting_settings_builder.dart';
 import 'package:macos_window_utils/macos/ns_visual_effect_view_material.dart';
@@ -84,9 +84,16 @@ class _WallpaperTintedAreaLayoutBuilder extends StatelessWidget {
     if (GlobalWallpaperTintingSettings
         .data
         .isWallpaperTintingDisabledByWindow) {
-      return Container(
+      return DecoratedBox(
         decoration: BoxDecoration(color: backgroundColor),
-        child: child,
+        // Fills the available space when there is no child.
+        child:
+            child ??
+            const LimitedBox(
+              maxWidth: 0.0,
+              maxHeight: 0.0,
+              child: SizedBox.expand(),
+            ),
       );
     }
 
@@ -139,7 +146,7 @@ class _WallpaperTintedAreaTweenAnimationBuilder extends StatelessWidget {
         end: isWallpaperTintingEnabled ? 0.0 : 1.0,
       ),
       builder: (context, value, child) {
-        return Container(
+        return DecoratedBox(
           decoration: BoxDecoration(
             color: backgroundColor.withValues(alpha: value),
             backgroundBlendMode: BlendMode.src,

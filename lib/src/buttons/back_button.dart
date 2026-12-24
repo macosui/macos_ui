@@ -22,7 +22,8 @@ class MacosBackButton extends StatefulWidget {
   /// The color to fill the space around the icon with.
   final Color? fillColor;
 
-  /// The color of the button's background when the mouse hovers over the button.
+  /// The color of the button's background when the mouse hovers over the
+  /// button.
   final Color? hoverColor;
 
   /// The semantic label used by screen readers.
@@ -31,8 +32,9 @@ class MacosBackButton extends StatefulWidget {
   /// The mouse cursor to use when hovering over this widget.
   final MouseCursor? mouseCursor;
 
-  /// Whether the button is enabled or disabled. Buttons are disabled by default. To
-  /// enable a button, set its [onPressed] property to a non-null value.
+  /// Whether the button is enabled or disabled. Buttons are disabled by
+  /// default. To enable a button, set its [onPressed] property to a non-null
+  /// value.
   bool get enabled => onPressed != null;
 
   @override

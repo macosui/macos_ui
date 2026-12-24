@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:macos_ui/macos_ui.dart';
 
 class AppTheme extends ChangeNotifier {
-  ThemeMode _mode = ThemeMode.system;
-  ThemeMode get mode => _mode;
-  set mode(ThemeMode mode) {
+  MacosThemeMode _mode = MacosThemeMode.system;
+  MacosThemeMode get mode => _mode;
+  set mode(MacosThemeMode mode) {
     _mode = mode;
     notifyListeners();
   }

@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
+import 'plain_color.dart';
+
 void main() {
   group('HelpButtonTheme tests', () {
     test('lerps from light to dark', () {
@@ -82,11 +84,11 @@ void main() {
 }
 
 final _helpButtonTheme = HelpButtonThemeData(
-  color: MacosColors.appleRed,
-  disabledColor: MacosColors.systemGrayColor.color,
+  color: plainColor(MacosColors.appleRed),
+  disabledColor: plainColor(MacosColors.systemGrayColor.color),
 );
 
 final _helpButtonThemeDark = HelpButtonThemeData(
-  color: MacosColors.appleBlue,
-  disabledColor: MacosColors.systemGrayColor.darkColor,
+  color: plainColor(MacosColors.appleBlue),
+  disabledColor: plainColor(MacosColors.systemGrayColor.darkColor),
 );

@@ -62,8 +62,8 @@ class PushButtonTheme extends InheritedTheme {
 /// See also:
 ///
 ///  * [PushButtonTheme], the theme which is configured with this class.
-///  * [MacosThemeData.pushButtonTheme], which can be used to override the default
-///    style for [PushButton]s below the overall [MacosTheme].
+///  * [MacosThemeData.pushButtonTheme], which can be used to override the
+///    default style for [PushButton]s below the overall [MacosTheme].
 class PushButtonThemeData with Diagnosticable {
   /// Creates a [PushButtonThemeData].
   const PushButtonThemeData({

@@ -10,14 +10,10 @@ import 'package:macos_ui/src/library.dart';
 class MacosIconTheme extends InheritedTheme {
   /// Creates an icon theme that controls the color, opacity, and size of
   /// descendant widgets.
-  ///
-  /// Both [data] and [child] arguments must not be null.
   const MacosIconTheme({super.key, required this.data, required super.child});
 
   /// Creates an icon theme that controls the color, opacity, and size of
   /// descendant widgets, and merges in the current icon theme, if any.
-  ///
-  /// The [data] and [child] arguments must not be null.
   static Widget merge({
     Key? key,
     required MacosIconThemeData data,
@@ -40,16 +36,16 @@ class MacosIconTheme extends InheritedTheme {
   /// The data from the closest instance of this class that encloses the given
   /// context, if any.
   ///
-  /// If there is no ambient icon theme, defaults to [MacosIconThemeData.fallback].
-  /// The returned [MacosIconThemeData] is concrete (all values are non-null; see
-  /// [MacosIconThemeData.isConcrete]). Any properties on the ambient icon theme that
-  /// are null get defaulted to the values specified on
-  /// [MacosIconThemeData.fallback].
+  /// If there is no ambient icon theme, defaults to
+  /// [MacosIconThemeData.fallback]. The returned [MacosIconThemeData] is
+  /// concrete (all values are non-null; see [MacosIconThemeData.isConcrete]).
+  /// Any properties on the ambient icon theme that are null get defaulted to
+  /// the values specified on [MacosIconThemeData.fallback].
   ///
-  /// The [MacosTheme] widget from the `macos_ui` library introduces a [MacosIconTheme]
-  /// widget set to the [MacosThemeData.iconTheme], so in a macos_ui-style
-  /// application, this will typically default to the icon theme from the
-  /// ambient [MacosTheme].
+  /// The [MacosTheme] widget from the `macos_ui` library introduces a
+  /// [MacosIconTheme] widget set to the [MacosThemeData.iconTheme], so in a
+  /// macos_ui-style application, this will typically default to the icon theme
+  /// from the ambient [MacosTheme].
   ///
   /// Typical usage is as follows:
   ///
@@ -57,9 +53,8 @@ class MacosIconTheme extends InheritedTheme {
   /// MacosIconThemeData theme = MacosIconTheme.of(context);
   /// ```
   static MacosIconThemeData of(BuildContext context) {
-    final MacosIconThemeData iconThemeData = _getInheritedIconThemeData(
-      context,
-    ).resolve(context);
+    final MacosIconThemeData iconThemeData = _getInheritedIconThemeData(context)
+        .resolve(context);
     return iconThemeData.isConcrete
         ? iconThemeData
         : iconThemeData.copyWith(
@@ -97,19 +92,18 @@ class MacosIconTheme extends InheritedTheme {
 
 /// Defines the color, opacity, and size of icons.
 ///
-/// Used by [MacosIconTheme] to control the color, opacity, and size of icons in a
-/// widget subtree.
+/// Used by [MacosIconTheme] to control the color, opacity, and size of icons in
+/// a widget subtree.
 ///
-/// To obtain the current icon theme, use [MacosIconTheme.of]. To convert an icon
-/// theme to a version with all the fields filled in, use
+/// To obtain the current icon theme, use [MacosIconTheme.of]. To convert an
+/// icon theme to a version with all the fields filled in, use
 /// [MacosIconThemeData.fallback].
 class MacosIconThemeData with Diagnosticable {
   /// Creates an icon theme data.
   ///
   /// The opacity applies to both explicit and default icon colors. The value
   /// is clamped between 0.0 and 1.0.
-  const MacosIconThemeData({this.color, double? opacity, this.size})
-    : _opacity = opacity;
+  const MacosIconThemeData({this.color, this._opacity, this.size});
 
   /// Creates an icon theme with some reasonable default values.
   ///
@@ -141,15 +135,15 @@ class MacosIconThemeData with Diagnosticable {
     );
   }
 
-  /// Called by [MacosIconTheme.of] to convert this instance to an [MacosIconThemeData]
-  /// that fits the given [BuildContext].
+  /// Called by [MacosIconTheme.of] to convert this instance to an
+  /// [MacosIconThemeData] that fits the given [BuildContext].
   ///
-  /// This method gives the ambient [MacosIconThemeData] a chance to update itself,
-  /// after it's been retrieved by [MacosIconTheme.of], and before being returned as
-  /// the final result. For instance, [CupertinoIconThemeData] overrides this method
-  /// to resolve [color], in case [color] is a [CupertinoDynamicColor] and needs
-  /// to be resolved against the given [BuildContext] before it can be used as a
-  /// regular [Color].
+  /// This method gives the ambient [MacosIconThemeData] a chance to update
+  /// itself, after it's been retrieved by [MacosIconTheme.of], and before being
+  /// returned as the final result. For instance, [CupertinoIconThemeData]
+  /// overrides this method to resolve [color], in case [color] is a
+  /// [CupertinoDynamicColor] and needs to be resolved against the given
+  /// [BuildContext] before it can be used as a regular [Color].
   ///
   /// The default implementation returns this [MacosIconThemeData] as-is.
   ///

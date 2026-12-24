@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart' as c;
+import 'package:cupertino_ui/cupertino_ui.dart' as c;
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
@@ -24,7 +24,7 @@ class ProgressCircle extends StatelessWidget {
        assert(radius >= 0);
 
   /// The value of the progress circle. If non-null, this has to
-  /// be non-negative and less the 100. If null, the progress circle
+  /// be non-negative and less than 100. If null, the progress circle
   /// will be considered indeterminate, backed by [c.CupertinoActivityIndicator]
   final double? value;
 
@@ -113,7 +113,7 @@ class _DeterminateCirclePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    /// Draw an arc
+    // Draw an arc
     void drawArc(double value, {Paint? paint, bool useCenter = true}) {
       canvas.drawArc(
         Offset.zero & size,
@@ -128,7 +128,7 @@ class _DeterminateCirclePainter extends CustomPainter {
     // Draw the inner circle
     drawArc(value);
 
-    /// Draw the border
+    // Draw the border
     drawArc(
       100,
       useCenter: false,
@@ -149,7 +149,7 @@ class _DeterminateCirclePainter extends CustomPainter {
 class ProgressBar extends StatelessWidget {
   /// Creates a new progress bar
   ///
-  /// [height] more be non-negative
+  /// [height] must be non-negative
   ///
   /// [value] must be in the range of 0 and 100
   const ProgressBar({
@@ -163,7 +163,7 @@ class ProgressBar extends StatelessWidget {
        assert(height >= 0);
 
   /// The value of the progress bar. If non-null, this has to
-  /// be non-negative and less the 100. If null, the progress bar
+  /// be non-negative and less than 100. If null, the progress bar
   /// will be considered indeterminate.
   final double value;
 
@@ -173,8 +173,8 @@ class ProgressBar extends StatelessWidget {
   /// The color of the track. If null, [MacosThemeData.accentColor] is used
   final Color? trackColor;
 
-  /// The color of the background. If null, [CupertinoColors.secondarySystemFill]
-  /// is used
+  /// The color of the background. If null,
+  /// [CupertinoColors.secondarySystemFill] is used
   final Color? backgroundColor;
 
   /// The semantic label used by screen readers.

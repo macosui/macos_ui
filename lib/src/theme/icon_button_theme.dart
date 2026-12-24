@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [MacosIconButtonThemeData], which is used to configure this theme.
 class MacosIconButtonTheme extends InheritedTheme {
   /// Builds a [MacosIconButtonTheme].
-  ///
-  /// The [data] parameter must not be null.
   const MacosIconButtonTheme({
     super.key,
     required this.data,

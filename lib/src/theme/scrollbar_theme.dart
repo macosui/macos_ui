@@ -11,8 +11,8 @@ import 'package:macos_ui/src/library.dart';
 /// [MacosScrollbarTheme.of], it is automatically rebuilt if the theme later
 /// changes.
 ///
-/// A scrollbar theme can be specified as part of the overall Material theme
-/// using [ThemeData.scrollbarTheme].
+/// A scrollbar theme can be specified as part of the overall macOS theme
+/// using [MacosThemeData.scrollbarTheme].
 ///
 /// See also:
 ///
@@ -31,7 +31,8 @@ class MacosScrollbarTheme extends InheritedWidget {
   final MacosScrollbarThemeData data;
 
   /// Returns the configuration [data] from the closest [MacosScrollbarTheme]
-  /// ancestor. If there is no ancestor, it returns [ThemeData.scrollbarTheme].
+  /// ancestor. If there is no ancestor, it returns
+  /// [MacosThemeData.scrollbarTheme].
   ///
   /// Typical usage is as follows:
   ///
@@ -80,8 +81,8 @@ class MacosScrollbarThemeData with Diagnosticable {
   /// descendant [MacosScrollbar] widgets.
   final double? thickness;
 
-  /// Overrides the default value of [MacosScrollbar.hoverThickness] in all
-  /// descendant [MacosScrollbar] widgets when hovering is active.
+  /// Overrides the default value of [MacosScrollbar.thicknessWhileHovering]
+  /// in all descendant [MacosScrollbar] widgets when hovering is active.
   final double? thicknessWhileHovering;
 
   /// Overrides the default value of [MacosScrollbar.thumbVisibility] in all
@@ -117,8 +118,6 @@ class MacosScrollbarThemeData with Diagnosticable {
   }
 
   /// Linearly interpolate between two Scrollbar themes.
-  ///
-  /// The argument `t` must not be null.
   ///
   /// {@macro dart.ui.shadow.lerp}
   // ignore: code-metrics

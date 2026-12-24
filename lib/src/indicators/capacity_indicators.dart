@@ -56,7 +56,7 @@ class CapacityIndicator extends StatelessWidget {
   /// ![Discrete Capacity Indicator](https://developer.apple.com/design/human-interface-guidelines/macos/images/indicators-discrete.png)
   final bool discrete;
 
-  /// How many parts the indicator will be splitted in if [discrete]
+  /// How many parts the indicator will be split in if [discrete]
   /// is true. Defaults to 10.
   final int splits;
 
@@ -64,8 +64,8 @@ class CapacityIndicator extends StatelessWidget {
   /// used by default.
   final Color color;
 
-  /// The background color of the cells. [CupertinoColors.tertiarySystemGroupedBackground]
-  /// is used by default
+  /// The background color of the cells.
+  /// [CupertinoColors.tertiarySystemGroupedBackground] is used by default
   final Color backgroundColor;
 
   /// The border color of the cells. [CupertinoColors.tertiaryLabel]
@@ -223,15 +223,14 @@ class _CapacityCellPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     const radius = 2.0;
 
-    /// Draw background
+    // Draw background
     canvas.drawRRect(
-      const BorderRadius.all(
-        Radius.circular(radius),
-      ).toRRect(Offset.zero & size),
+      const BorderRadius.all(Radius.circular(radius))
+          .toRRect(Offset.zero & size),
       Paint()..color = backgroundColor,
     );
 
-    /// Draw inside
+    // Draw inside
     canvas.drawRRect(
       BorderRadius.horizontal(
         left: const Radius.circular(radius),
@@ -242,11 +241,10 @@ class _CapacityCellPainter extends CustomPainter {
       Paint()..color = color,
     );
 
-    /// Draw border
+    // Draw border
     canvas.drawRRect(
-      const BorderRadius.all(
-        Radius.circular(radius),
-      ).toRRect(Offset.zero & size),
+      const BorderRadius.all(Radius.circular(radius))
+          .toRRect(Offset.zero & size),
       Paint()
         ..color = borderColor
         ..style = PaintingStyle.stroke

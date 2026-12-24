@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+
+import 'plain_color.dart';
 
 void main() {
   test('==, hashCode, copyWith basics', () {
@@ -50,9 +51,9 @@ void main() {
 }
 
 final _scrollbarThemeData = MacosScrollbarThemeData(
-  thumbColor: Colors.grey.shade600,
+  thumbColor: plainColor(MacosColors.systemGrayColor.color),
 );
 
 final _scrollbarThemeDataDark = MacosScrollbarThemeData(
-  thumbColor: Colors.grey.shade300,
+  thumbColor: plainColor(MacosColors.systemRedColor.color),
 );

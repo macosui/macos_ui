@@ -9,8 +9,6 @@ import 'package:macos_ui/src/library.dart';
 ///  * [HelpButtonThemeData], which is used to configure this theme.
 class HelpButtonTheme extends InheritedTheme {
   /// Create a [HelpButtonTheme].
-  ///
-  /// The [data] parameter must not be null.
   const HelpButtonTheme({super.key, required this.data, required super.child});
 
   /// The configuration of this theme.
@@ -48,8 +46,8 @@ class HelpButtonTheme extends InheritedTheme {
 /// See also:
 ///
 ///  * [HelpButtonTheme], the theme which is configured with this class.
-///  * [MacosThemeData.helpButtonTheme], which can be used to override the default
-///    style for [HelpButton]s below the overall [MacosTheme].
+///  * [MacosThemeData.helpButtonTheme], which can be used to override the
+///    default style for [HelpButton]s below the overall [MacosTheme].
 class HelpButtonThemeData with Diagnosticable {
   /// Creates a [HelpButtonThemeData].
   ///

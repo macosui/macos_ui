@@ -1,7 +1,7 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
 import 'package:example/widgets/widget_text_title2.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -68,7 +68,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const WidgetTextTitle1(widgetName: 'PushButton'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   Text('Primary', style: MacosTypography.of(context).title2),
                   Row(
                     children: [
@@ -85,7 +85,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Small'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -129,7 +129,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Regular'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -173,7 +173,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Large'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -260,7 +260,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Small'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -305,7 +305,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Regular'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -350,7 +350,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                         child: const Text('Large'),
                         onPressed: () {
                           Navigator.of(context).push(
-                            MaterialPageRoute(
+                            CupertinoPageRoute(
                               builder: (_) {
                                 return MacosScaffold(
                                   toolBar: const ToolBar(
@@ -424,21 +424,21 @@ class _ButtonsPageState extends State<ButtonsPage> {
                   ),
                   const SizedBox(height: 16),
                   const WidgetTextTitle1(widgetName: 'HelpButton'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   HelpButton(onPressed: () {}),
                   const SizedBox(height: 16),
                   Text(
                     'Icon Buttons',
                     style: MacosTypography.of(context).title1,
                   ),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const WidgetTextTitle2(widgetName: 'MacosBackButton'),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       MacosBackButton(
                         onPressed: () => debugPrint('click'),
-                        fillColor: Colors.transparent,
+                        fillColor: MacosColors.transparent,
                       ),
                       const SizedBox(width: 16.0),
                       MacosBackButton(onPressed: () => debugPrint('click')),
@@ -481,7 +481,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                       const SizedBox(width: 8),
                       MacosIconButton(
                         icon: const MacosIcon(CupertinoIcons.minus_square),
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: MacosColors.transparent,
                         onPressed: () {},
                       ),
                     ],
@@ -491,7 +491,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     'Switches, Checkboxes, & Radios',
                     style: MacosTypography.of(context).title1,
                   ),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const WidgetTextTitle2(widgetName: 'MacosSwitch'),
                   const SizedBox(height: 8),
                   Column(
@@ -561,9 +561,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('System Theme'),
                       const SizedBox(width: 8),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.system,
+                        value: MacosThemeMode.system,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },
@@ -575,9 +575,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('Light Theme'),
                       const SizedBox(width: 24),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.light,
+                        value: MacosThemeMode.light,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },
@@ -589,9 +589,9 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     children: [
                       const Text('Dark Theme'),
                       const SizedBox(width: 26),
-                      MacosRadioButton<ThemeMode>(
+                      MacosRadioButton<MacosThemeMode>(
                         groupValue: context.watch<AppTheme>().mode,
-                        value: ThemeMode.dark,
+                        value: MacosThemeMode.dark,
                         onChanged: (value) {
                           context.read<AppTheme>().mode = value!;
                         },
@@ -603,7 +603,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                     'Pulldown & Popup Buttons',
                     style: MacosTypography.of(context).title1,
                   ),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const WidgetTextTitle2(widgetName: 'MacosPulldownButton'),
                   const SizedBox(height: 8),
                   Row(
@@ -745,7 +745,7 @@ class _ButtonsPageState extends State<ButtonsPage> {
                   ),
                   const SizedBox(height: 20),
                   const WidgetTextTitle1(widgetName: 'MacosSegmentedControl'),
-                  Divider(color: MacosTheme.of(context).dividerColor),
+                  const PageDivider(),
                   const SizedBox(height: 8),
                   MacosSegmentedControl(
                     controller: _tabController,

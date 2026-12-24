@@ -72,9 +72,8 @@ void main() {
 
   testWidgets('debugFillProperties', (tester) async {
     final builder = DiagnosticPropertiesBuilder();
-    const MacosIconButton(
-      icon: Icon(CupertinoIcons.add),
-    ).debugFillProperties(builder);
+    const MacosIconButton(icon: Icon(CupertinoIcons.add))
+        .debugFillProperties(builder);
 
     final description = builder.properties
         .where((node) => !node.isFiltered(DiagnosticLevel.info))

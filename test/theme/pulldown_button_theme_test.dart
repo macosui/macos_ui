@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 
+import 'plain_color.dart';
+
 void main() {
   group('MacosPulldownButton theme tests', () {
     test('lerps from light to dark', () {
@@ -104,13 +106,13 @@ void main() {
 }
 
 final _macosPulldownButtonTheme = MacosPulldownButtonThemeData(
-  backgroundColor: MacosColors.appleRed,
-  highlightColor: MacosColors.systemGrayColor.color,
-  pulldownColor: MacosColors.controlColor.color,
+  backgroundColor: plainColor(MacosColors.appleRed),
+  highlightColor: plainColor(MacosColors.systemGrayColor.color),
+  pulldownColor: plainColor(MacosColors.controlColor.color),
 );
 
 final _macosPulldownButtonThemeDark = MacosPulldownButtonThemeData(
-  backgroundColor: MacosColors.appleBlue,
-  highlightColor: MacosColors.systemGrayColor.darkColor,
-  pulldownColor: MacosColors.controlColor.darkColor,
+  backgroundColor: plainColor(MacosColors.appleBlue),
+  highlightColor: plainColor(MacosColors.systemGrayColor.darkColor),
+  pulldownColor: plainColor(MacosColors.controlColor.darkColor),
 );

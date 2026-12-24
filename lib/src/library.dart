@@ -1,35 +1,14 @@
-export 'package:flutter/cupertino.dart'
+export 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoColors,
         CupertinoDynamicColor,
         CupertinoIcons,
+        CupertinoLocalizations,
         createCupertinoColorProperty,
         cupertinoTextSelectionControls,
         DefaultCupertinoLocalizations,
         cupertinoDesktopTextSelectionControls,
         CupertinoAdaptiveTextSelectionToolbar;
-export 'package:flutter/material.dart'
-    show
-        Brightness,
-        ThemeMode,
-        Feedback,
-        DefaultMaterialLocalizations,
-        PageTransitionsBuilder,
-        FlutterLogo,
-        CircleAvatar,
-        VerticalDivider,
-        Divider,
-        SelectableText,
-        VisualDensity,
-        Colors,
-        MaterialLocalizations,
-        Dialog,
-        kElevationToShadow,
-        DateUtils,
-        TimeOfDay,
-        DayPeriod,
-        FlexibleSpaceBar,
-        WidgetState;
 export 'package:flutter/widgets.dart';
 
 export 'utils/utils.dart';

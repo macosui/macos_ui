@@ -5,8 +5,11 @@ import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/graphical_time_picker_painter.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
+import 'package:macos_ui/src/utils/localization_utils.dart';
 
-/// Defines the possibles [MacosTimePicker] styles.
+enum _DayPeriod { am, pm }
+
+/// Defines the possible [MacosTimePicker] styles.
 enum TimePickerStyle {
   /// A text-only variant of the time picker.
   textual,
@@ -18,12 +21,12 @@ enum TimePickerStyle {
   combined,
 }
 
-/// {template onTimeChanged}
+/// {@template onTimeChanged}
 /// The action to perform when a new time is selected.
-/// {end-template}
-typedef OnTimeChanged = void Function(TimeOfDay time);
+/// {@endtemplate}
+typedef OnTimeChanged = void Function(MacosTimeOfDay time);
 
-/// {template macosTimePicker}
+/// {@template macosTimePicker}
 /// A [MacosTimePicker] lets the user choose a time.
 ///
 /// There are three types of [MacosTimePicker]s:
@@ -36,7 +39,10 @@ typedef OnTimeChanged = void Function(TimeOfDay time);
 ///
 /// The [onTimeChanged] callback passes through the user's selected time, and
 /// must be provided.
-/// {end-template}
+///
+/// The hour is always shown on a 12-hour clock, with AM or PM beside it. The
+/// [MacosTimeOfDay] passed to [onTimeChanged] uses a 24-hour clock.
+/// {@endtemplate}
 class MacosTimePicker extends StatefulWidget {
   /// {@macro macosTimePicker}
   const MacosTimePicker({
@@ -46,10 +52,10 @@ class MacosTimePicker extends StatefulWidget {
     this.style = TimePickerStyle.combined,
   });
 
-  /// Set an initial date for the picker.
+  /// Set an initial time for the picker.
   ///
-  /// Defaults to `TimeOfDay.now()`.
-  final TimeOfDay? initialTime;
+  /// Defaults to [MacosTimeOfDay.now].
+  final MacosTimeOfDay? initialTime;
 
   /// The [TimePickerStyle] to use.
   ///
@@ -64,14 +70,13 @@ class MacosTimePicker extends StatefulWidget {
 }
 
 class _MacosTimePickerState extends State<MacosTimePicker> {
-  late final _initialTime = widget.initialTime ?? TimeOfDay.now();
+  late final _initialTime = widget.initialTime ?? MacosTimeOfDay.now();
   late int _selectedHour;
   late int _selectedMinute;
-  late DayPeriod _selectedPeriod;
+  late _DayPeriod _selectedPeriod;
   bool _isHourSelected = false;
   bool _isMinuteSelected = false;
   bool _isPeriodSelected = false;
-  late MaterialLocalizations localizations = MaterialLocalizations.of(context);
   late var time = DateTime(
     DateTime.now().year,
     DateTime.now().month,
@@ -102,11 +107,11 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   void _parseInitialTime() {
     _selectedHour = _initialTime.hour;
     _selectedMinute = _initialTime.minute;
-    _selectedPeriod = _initialTime.period;
+    _selectedPeriod = _initialTime.hour < 12 ? _DayPeriod.am : _DayPeriod.pm;
   }
 
-  TimeOfDay _formatAsTimeOfDay() {
-    return TimeOfDay(hour: _selectedHour, minute: _selectedMinute);
+  MacosTimeOfDay _formatAsTimeOfDay() {
+    return MacosTimeOfDay(hour: _selectedHour, minute: _selectedMinute);
   }
 
   void _incrementElement() {
@@ -114,13 +119,13 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
       if (_selectedHour + 1 >= 24) {
         setState(() {
           _selectedHour = 0;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       } else {
         if (_selectedHour + 1 >= 12) {
           setState(() {
             _selectedHour++;
-            _selectedPeriod = DayPeriod.pm;
+            _selectedPeriod = _DayPeriod.pm;
           });
         } else {
           setState(() => _selectedHour++);
@@ -133,15 +138,15 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
         setState(() => _selectedMinute++);
       }
     } else {
-      if (_selectedPeriod == DayPeriod.am) {
+      if (_selectedPeriod == _DayPeriod.am) {
         setState(() {
           _selectedHour = _selectedHour + 12;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       } else {
         setState(() {
           _selectedHour = _selectedHour - 12;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       }
     }
@@ -153,13 +158,13 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
       if (_selectedHour - 1 < 0) {
         setState(() {
           _selectedHour = 23;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       } else {
         if (_selectedHour - 1 < 12) {
           setState(() {
             _selectedHour--;
-            _selectedPeriod = DayPeriod.am;
+            _selectedPeriod = _DayPeriod.am;
           });
         } else {
           setState(() => _selectedHour--);
@@ -172,25 +177,22 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
         setState(() => _selectedMinute--);
       }
     } else {
-      if (_selectedPeriod == DayPeriod.pm) {
+      if (_selectedPeriod == _DayPeriod.pm) {
         setState(() {
           _selectedHour = _selectedHour - 12;
-          _selectedPeriod = DayPeriod.am;
+          _selectedPeriod = _DayPeriod.am;
         });
       } else {
         setState(() {
           _selectedHour = _selectedHour + 12;
-          _selectedPeriod = DayPeriod.pm;
+          _selectedPeriod = _DayPeriod.pm;
         });
       }
     }
     widget.onTimeChanged.call(_formatAsTimeOfDay());
   }
 
-  Widget _buildTextualTimePicker(
-    MacosTimePickerThemeData timePickerTheme,
-    MaterialLocalizations localizations,
-  ) {
+  Widget _buildTextualTimePicker(MacosTimePickerThemeData timePickerTheme) {
     return KeyboardShortcutRunner(
       onUpArrowKeypress: _incrementElement,
       onDownArrowKeypress: _decrementElement,
@@ -213,8 +215,9 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                   children: [
                     TimePickerFieldElement(
                       isSelected: _isHourSelected,
-                      element: localizations.formatHour(
-                        TimeOfDay(hour: _selectedHour, minute: _selectedMinute),
+                      element: formatNumber(
+                        context,
+                        _selectedHour % 12 == 0 ? 12 : _selectedHour % 12,
                       ),
                       onSelected: () {
                         setState(() {
@@ -228,8 +231,10 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                     const Text(':'),
                     TimePickerFieldElement(
                       isSelected: _isMinuteSelected,
-                      element: localizations.formatMinute(
-                        TimeOfDay(hour: _selectedHour, minute: _selectedMinute),
+                      element: formatNumber(
+                        context,
+                        _selectedMinute,
+                        pattern: '00',
                       ),
                       onSelected: () {
                         setState(() {
@@ -243,7 +248,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
                     const Text(' '),
                     TimePickerFieldElement(
                       isSelected: _isPeriodSelected,
-                      element: _selectedPeriod == DayPeriod.am ? 'AM' : 'PM',
+                      element: _selectedPeriod == _DayPeriod.am ? 'AM' : 'PM',
                       onSelected: () {
                         setState(() {
                           _focusNode.requestFocus();
@@ -345,7 +350,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
             _selectedMinute,
             DateTime.now().second,
           ),
-          dayPeriod: _selectedPeriod == DayPeriod.am ? 'AM' : 'PM',
+          dayPeriod: _selectedPeriod == _DayPeriod.am ? 'AM' : 'PM',
           theme: timePickerTheme,
         ),
       ),
@@ -355,17 +360,16 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   @override
   Widget build(BuildContext context) {
     final timePickerTheme = MacosTimePickerTheme.of(context);
-    final localizations = MaterialLocalizations.of(context);
 
     switch (widget.style) {
       case TimePickerStyle.textual:
-        return _buildTextualTimePicker(timePickerTheme, localizations);
+        return _buildTextualTimePicker(timePickerTheme);
       case TimePickerStyle.graphical:
         return _buildGraphicalTimePicker(timePickerTheme);
       case TimePickerStyle.combined:
         return Column(
           children: [
-            _buildTextualTimePicker(timePickerTheme, localizations),
+            _buildTextualTimePicker(timePickerTheme),
             const SizedBox(height: 16),
             _buildGraphicalTimePicker(timePickerTheme),
           ],

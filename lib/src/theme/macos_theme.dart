@@ -14,8 +14,8 @@ CupertinoDynamicColor _kScrollbarColor = CupertinoDynamicColor.withBrightness(
 /// are not overridden when constructing the respective widgets instances.
 ///
 /// Descendant widgets can retrieve the current [MacosThemeData] by calling
-/// [MacosThemeData.of]. An [InheritedWidget] dependency is created when
-/// an ancestor [MacosThemeData] is retrieved via [MacosThemeData.of].
+/// [MacosTheme.of]. An [InheritedWidget] dependency is created when
+/// an ancestor [MacosThemeData] is retrieved via [MacosTheme.of].
 ///
 /// See also:
 ///
@@ -24,8 +24,6 @@ CupertinoDynamicColor _kScrollbarColor = CupertinoDynamicColor.withBrightness(
 ///    value of [MacosApp.theme].
 class MacosTheme extends StatelessWidget {
   /// Creates a [MacosTheme] to change descendant macOS widgets' styling.
-  ///
-  /// The [data] and [child] parameters must not be null.
   const MacosTheme({super.key, required this.data, required this.child});
 
   /// The [MacosThemeData] styling for this theme.
@@ -63,8 +61,9 @@ class MacosTheme extends StatelessWidget {
   /// Retrieves the [Brightness] to use for descendant macOS widgets, based
   /// on the value of [MacosThemeData.brightness] in the given [context].
   ///
-  /// If no [MacosTheme] can be found in the given [context], or its `brightness`
-  /// is null, it will fall back to [MediaQueryData.platformBrightness].
+  /// If no [MacosTheme] can be found in the given [context], or its
+  /// `brightness` is null, it will fall back to
+  /// [MediaQueryData.platformBrightness].
   ///
   /// Throws an exception if no valid [MacosTheme] or [MediaQuery] widgets
   /// exist in the ancestry tree.
@@ -193,7 +192,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     Color? dividerColor,
     HelpButtonThemeData? helpButtonTheme,
     MacosTooltipThemeData? tooltipTheme,
-    VisualDensity? visualDensity,
     MacosScrollbarThemeData? scrollbarTheme,
     MacosIconButtonThemeData? macosIconButtonTheme,
     MacosIconThemeData? iconTheme,
@@ -263,8 +261,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
         maxHeight: 30,
       ),
     );
-
-    visualDensity ??= VisualDensity.adaptivePlatformDensity;
 
     iconTheme ??= MacosIconThemeData(
       color: _ColorProvider.getActiveColor(
@@ -382,7 +378,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       dividerColor: dividerColor,
       helpButtonTheme: helpButtonTheme,
       tooltipTheme: tooltipTheme,
-      visualDensity: visualDensity,
       scrollbarTheme: scrollbarTheme,
       iconButtonTheme: macosIconButtonTheme,
       iconTheme: iconTheme,
@@ -404,7 +399,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       dividerColor: dividerColor,
       helpButtonTheme: helpButtonTheme,
       tooltipTheme: tooltipTheme,
-      visualDensity: visualDensity,
       scrollbarTheme: scrollbarTheme,
       iconButtonTheme: macosIconButtonTheme,
       iconTheme: iconTheme,
@@ -434,7 +428,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     required this.dividerColor,
     required this.helpButtonTheme,
     required this.tooltipTheme,
-    required this.visualDensity,
     required this.scrollbarTheme,
     required this.iconButtonTheme,
     required this.iconTheme,
@@ -465,16 +458,14 @@ class MacosThemeData extends Equatable with Diagnosticable {
         isMainWindow: isMainWindow,
       );
 
-  /// The default color theme. Same as [ThemeData.light].
+  /// The default color theme. Same as [MacosThemeData.light].
   ///
   /// This is used by [MacosTheme.of] when no theme has been specified.
-  factory MacosThemeData.fallback() => MacosThemeData.light().copyWith(
-    visualDensity: VisualDensity.adaptivePlatformDensity,
-  );
+  factory MacosThemeData.fallback() => MacosThemeData.light();
 
   /// The overall theme brightness.
   ///
-  /// The default [TextStyle] color for the [textTheme] is black if the
+  /// The default [TextStyle] color for the [typography] is black if the
   /// theme is constructed with [Brightness.light] and white if the
   /// theme is constructed with [Brightness.dark].
   final Brightness brightness;
@@ -494,7 +485,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
   final PushButtonThemeData pushButtonTheme;
 
   /// The color to use when painting the line used for the [TitleBar] bottom,
-  /// [Sidebar] and [ResizableBar] sides
+  /// [Sidebar] and [ResizablePane] sides.
   final Color dividerColor;
 
   /// The default style for [HelpButton]s below the overall [MacosTheme].
@@ -502,11 +493,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
 
   /// The default style for [MacosTooltip]s below the overall [MacosTheme]
   final MacosTooltipThemeData tooltipTheme;
-
-  /// The density value for specifying the compactness of various UI components.
-  ///
-  /// {@macro flutter.material.themedata.visualDensity}
-  final VisualDensity visualDensity;
 
   /// The default style for [MacosScrollbar]s below the overall [MacosTheme]
   final MacosScrollbarThemeData scrollbarTheme;
@@ -520,7 +506,8 @@ class MacosThemeData extends Equatable with Diagnosticable {
   /// The default style for [MacosPopupButton]s below the overall [MacosTheme]
   final MacosPopupButtonThemeData popupButtonTheme;
 
-  /// The default style for [MacosPulldownButton]s below the overall [MacosTheme]
+  /// The default style for [MacosPulldownButton]s below the overall
+  /// [MacosTheme]
   final MacosPulldownButtonThemeData pulldownButtonTheme;
 
   /// The default style for [MacosDatePicker]s below the overall [MacosTheme]
@@ -558,7 +545,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
         b.tooltipTheme,
         t,
       ),
-      visualDensity: VisualDensity.lerp(a.visualDensity, b.visualDensity, t),
       scrollbarTheme: MacosScrollbarThemeData.lerp(
         a.scrollbarTheme,
         b.scrollbarTheme,
@@ -600,7 +586,8 @@ class MacosThemeData extends Equatable with Diagnosticable {
     );
   }
 
-  /// Creates a copy of this theme but with the given fields replaced with the new values.
+  /// Creates a copy of this theme but with the given fields replaced with the
+  /// new values.
   MacosThemeData copyWith({
     Brightness? brightness,
     Color? primaryColor,
@@ -610,7 +597,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     Color? dividerColor,
     HelpButtonThemeData? helpButtonTheme,
     MacosTooltipThemeData? tooltipTheme,
-    VisualDensity? visualDensity,
     MacosScrollbarThemeData? scrollbarTheme,
     MacosIconButtonThemeData? iconButtonTheme,
     MacosIconThemeData? iconTheme,
@@ -631,7 +617,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       pushButtonTheme: this.pushButtonTheme,
       helpButtonTheme: this.helpButtonTheme.merge(helpButtonTheme),
       tooltipTheme: this.tooltipTheme.merge(tooltipTheme),
-      visualDensity: visualDensity ?? this.visualDensity,
       scrollbarTheme: this.scrollbarTheme.merge(scrollbarTheme),
       iconButtonTheme: this.iconButtonTheme.merge(iconButtonTheme),
       iconTheme: this.iconTheme.merge(iconTheme),
@@ -657,7 +642,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
       pushButtonTheme: pushButtonTheme,
       helpButtonTheme: helpButtonTheme.merge(other.helpButtonTheme),
       tooltipTheme: tooltipTheme.merge(other.tooltipTheme),
-      visualDensity: other.visualDensity,
       scrollbarTheme: scrollbarTheme.merge(other.scrollbarTheme),
       iconButtonTheme: iconButtonTheme.merge(other.iconButtonTheme),
       iconTheme: iconTheme.merge(other.iconTheme),
@@ -754,7 +738,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
     dividerColor,
     helpButtonTheme,
     tooltipTheme,
-    visualDensity,
     scrollbarTheme,
     iconButtonTheme,
     iconTheme,

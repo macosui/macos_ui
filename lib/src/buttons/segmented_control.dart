@@ -1,10 +1,12 @@
 import 'package:macos_ui/macos_ui.dart';
+import 'package:macos_ui/src/layout/line_divider.dart';
 import 'package:macos_ui/src/library.dart';
 
 /// {@template macosSegmentedControl}
 /// Displays one or more navigational tabs in a single horizontal group.
 ///
-/// Used by [MacosTabView] to navigate between the different tabs of the tab bar.
+/// Used by [MacosTabView] to navigate between the different tabs of the tab
+/// bar.
 ///
 /// [MacosSegmentedControl] can be considered somewhat analogous to Flutter's
 /// material `TabBar` in that it requires a list of [tabs]. Unlike `TabBar`,
@@ -17,8 +19,7 @@ import 'package:macos_ui/src/library.dart';
 class MacosSegmentedControl extends StatefulWidget {
   /// {@macro macosSegmentedControl}
   ///
-  /// [tabs] and [controller] must not be null. [tabs] must contain at least one
-  /// tab.
+  /// [tabs] must contain at least one tab.
   const MacosSegmentedControl({
     super.key,
     required this.tabs,
@@ -96,14 +97,15 @@ class _MacosSegmentedControlState extends State<MacosSegmentedControl> {
 
                     if (!last) {
                       row.children.add(
-                        VerticalDivider(
+                        LineDivider(
+                          axis: Axis.vertical,
                           color: showDividerColor
                               ? brightness.resolve(
                                   const Color(0xFFC9C9C9),
                                   const Color(0xFF26222C),
                                 )
                               : MacosColors.transparent,
-                          width: 2.0,
+                          extent: 2.0,
                           indent: 5.0,
                           endIndent: 5.0,
                         ),

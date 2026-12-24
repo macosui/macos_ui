@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart' as c;
+import 'package:cupertino_ui/cupertino_ui.dart' as c;
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
@@ -36,8 +36,6 @@ class MacosApp extends StatefulWidget {
   /// unsupported route.
   ///
   /// This class creates an instance of [CupertinoApp].
-  ///
-  /// The boolean arguments, [routes], and [navigatorObservers], must not be null.
   const MacosApp({
     super.key,
     this.navigatorKey,
@@ -183,6 +181,15 @@ class MacosApp extends StatefulWidget {
   final Locale? locale;
 
   /// {@macro flutter.widgets.widgetsApp.localizationsDelegates}
+  ///
+  /// [MacosApp] also adds [DefaultCupertinoLocalizations.delegate] and
+  /// [DefaultWidgetsLocalizations.delegate], which only provide English text.
+  /// For other languages, pass `GlobalCupertinoLocalizations.delegates` from
+  /// `package:cupertino_ui`, not the class of the same name in
+  /// `flutter_localizations`.
+  ///
+  /// [MacosApp] does not add Material localizations. Apps that place Material
+  /// widgets inside it add `DefaultMaterialLocalizations.delegate` here.
   final Iterable<LocalizationsDelegate<dynamic>>? localizationsDelegates;
 
   /// {@macro flutter.widgets.widgetsApp.localeListResolutionCallback}
@@ -284,7 +291,11 @@ class MacosApp extends StatefulWidget {
   /// {@macro flutter.widgets.widgetsApp.restorationScopeId}
   final String? restorationScopeId;
 
-  /// {@macro flutter.material.materialApp.scrollBehavior}
+  /// The default [ScrollBehavior] for the application.
+  ///
+  /// A [ScrollBehavior] describes how [Scrollable] widgets behave. It can set
+  /// the [ScrollPhysics] used throughout the application, and manage scrolling
+  /// decorations such as scrollbars and overscroll indicators.
   ///
   /// See also:
   ///
@@ -292,13 +303,21 @@ class MacosApp extends StatefulWidget {
   ///    in a subtree.
   final ScrollBehavior scrollBehavior;
 
-  /// The current theme mode.
-  final ThemeMode? themeMode;
+  /// Which of [theme] and [darkTheme] the app uses.
+  ///
+  /// Defaults to [MacosThemeMode.system].
+  final MacosThemeMode? themeMode;
 
-  /// The style used if [themeMode] is [ThemeMode.dark]
+  /// The style used if [themeMode] is [MacosThemeMode.dark], or if it is
+  /// [MacosThemeMode.system] and the system's appearance is dark.
+  ///
+  /// If null, [MacosThemeData.dark] is used.
   final MacosThemeData? darkTheme;
 
-  /// The style used if [themeMode] is [ThemeMode.light]
+  /// The style used if [themeMode] is [MacosThemeMode.light], or if it is
+  /// [MacosThemeMode.system] and the system's appearance is light.
+  ///
+  /// If null, [MacosThemeData.light] is used.
   final MacosThemeData? theme;
 
   @override
@@ -316,11 +335,11 @@ class _MacosAppState extends State<MacosApp> {
         return StreamBuilder(
           stream: AccentColorListener.instance.onChanged,
           builder: (context, _) {
-            final mode = widget.themeMode ?? ThemeMode.system;
+            final mode = widget.themeMode ?? MacosThemeMode.system;
             final platformBrightness = MediaQuery.platformBrightnessOf(context);
             final useDarkTheme =
-                mode == ThemeMode.dark ||
-                (mode == ThemeMode.system &&
+                mode == MacosThemeMode.dark ||
+                (mode == MacosThemeMode.system &&
                     platformBrightness == Brightness.dark);
 
             final accentColor = AccentColorListener.instance.currentAccentColor;
@@ -348,8 +367,8 @@ class _MacosAppState extends State<MacosApp> {
               child: DefaultTextStyle(
                 style: TextStyle(color: theme.typography.body.color),
                 child: widget.builder != null
-                    // See the MaterialApp source code for the explanation for
-                    // wrapping a builder in a builder
+                    // The builder is wrapped in a Builder so that it receives a
+                    // context below the widgets built above, such as MacosTheme.
                     ? Builder(
                         builder: (context) {
                           // An Overlay is used here because MacosTooltip needs an
@@ -442,7 +461,6 @@ class _MacosAppState extends State<MacosApp> {
     if (widget.localizationsDelegates != null) {
       yield* widget.localizationsDelegates!;
     }
-    yield DefaultMaterialLocalizations.delegate;
     yield DefaultCupertinoLocalizations.delegate;
     yield DefaultWidgetsLocalizations.delegate;
   }
@@ -460,7 +478,8 @@ class _MacosAppState extends State<MacosApp> {
 ///  * [ScrollBehavior], the default scrolling behavior extended by this class.
 class MacosScrollBehavior extends ScrollBehavior {
   /// Creates a MacosScrollBehavior that decorates [Scrollable]s with
-  /// [MacosScrollbar]s based on the current platform and provided [ScrollableDetails].
+  /// [MacosScrollbar]s based on the current platform and provided
+  /// [ScrollableDetails].
   const MacosScrollBehavior();
 
   /*@override

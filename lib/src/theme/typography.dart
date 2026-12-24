@@ -1,5 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/src/theme/macos_colors.dart';
 import 'package:macos_ui/src/theme/macos_theme.dart';
@@ -13,17 +13,17 @@ const _kDefaultFontFamily = '.AppleSystemUIFont';
 ///
 /// See also:
 ///
-///  * [MacosTheme], for aspects of a macos application that can be globally
+///  * [MacosTheme], for aspects of a macOS application that can be globally
 ///    adjusted, such as the primary color.
 ///  * <https://developer.apple.com/design/human-interface-guidelines/macos/visual-design/typography/>
 class MacosTypography extends Equatable with Diagnosticable {
   /// Creates a typography that uses the given values.
   ///
-  /// Rather than creating a new typography, consider using [MacosTypography.darkOpaque]
-  /// or [MacosTypography.lightOpaque].
+  /// Rather than creating a new typography, consider using
+  /// [MacosTypography.darkOpaque] or [MacosTypography.lightOpaque].
   ///
   /// If you do decide to create your own typography, consider using one of
-  /// those predefined themes as a starting point for [copyWith].
+  /// those predefined themes as a starting point for [merge].
   factory MacosTypography({
     required Color color,
     TextStyle? largeTitle,
@@ -181,8 +181,8 @@ class MacosTypography extends Equatable with Diagnosticable {
   /// Style used for third-level hierarchical headings.
   final TextStyle title3;
 
-  /// Creates a new [MacosTypography] where each text style from this object has been
-  /// merged with the matching text style from the `other` object.
+  /// Creates a new [MacosTypography] where each text style from this object has
+  /// been merged with the matching text style from the `other` object.
   ///
   /// The merging is done by calling [TextStyle.merge] on each respective pair
   /// of text styles from this and the [other] typographies and is subject to
@@ -191,14 +191,14 @@ class MacosTypography extends Equatable with Diagnosticable {
   ///
   /// If this theme, or the `other` theme has members that are null, then the
   /// non-null one (if any) is used. If the `other` theme is itself null, then
-  /// this [MacosTypography] is returned unchanged. If values in both are set, then
-  /// the values are merged using [TextStyle.merge].
+  /// this [MacosTypography] is returned unchanged. If values in both are set,
+  /// then the values are merged using [TextStyle.merge].
   ///
   /// This is particularly useful if one [MacosTypography] defines one set of
-  /// properties and another defines a different set, e.g. having colors
-  /// defined in one typography and font sizes in another, or when one
-  /// [MacosTypography] has only some fields defined, and you want to define the rest
-  /// by merging it with a default theme.
+  /// properties and another defines a different set, e.g. having colors defined
+  /// in one typography and font sizes in another, or when one [MacosTypography]
+  /// has only some fields defined, and you want to define the rest by merging
+  /// it with a default theme.
   MacosTypography merge(MacosTypography? other) {
     if (other == null) return this;
     return MacosTypography.raw(
@@ -429,9 +429,9 @@ class MacosFontWeight implements FontWeight {
   /// Rather than using fractional weights, the interpolation rounds to the
   /// nearest weight.
   ///
-  /// If both `a` and `b` are null, then this method will return null. Otherwise,
-  /// any null values for `a` or `b` are interpreted as equivalent to [normal]
-  /// (also known as [w400]).
+  /// If both `a` and `b` are null, then this method will return null.
+  /// Otherwise, any null values for `a` or `b` are interpreted as equivalent to
+  /// [normal] (also known as [w400]).
   ///
   /// The `t` argument represents position on the timeline, with 0.0 meaning
   /// that the interpolation has not started, returning `a` (or something

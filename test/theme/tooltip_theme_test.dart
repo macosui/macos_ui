@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
+import 'plain_color.dart';
+
 void main() {
   test('==, hashCode, copyWith basics', () {
     expect(
@@ -57,16 +59,20 @@ void main() {
   });
 }
 
-const _tooltipThemeData = MacosTooltipThemeData(
-  decoration: BoxDecoration(color: Colors.red),
+final _tooltipThemeData = MacosTooltipThemeData(
+  decoration: BoxDecoration(
+    color: plainColor(MacosColors.systemRedColor.color),
+  ),
   margin: EdgeInsets.all(6),
   padding: EdgeInsets.all(6),
-  textStyle: TextStyle(color: Colors.black),
+  textStyle: TextStyle(color: plainColor(MacosColors.black)),
 );
 
-const _tooltipThemeDataDark = MacosTooltipThemeData(
-  decoration: BoxDecoration(color: Colors.blue),
+final _tooltipThemeDataDark = MacosTooltipThemeData(
+  decoration: BoxDecoration(
+    color: plainColor(MacosColors.systemBlueColor.color),
+  ),
   margin: EdgeInsets.all(8),
   padding: EdgeInsets.all(8),
-  textStyle: TextStyle(color: Colors.white),
+  textStyle: TextStyle(color: plainColor(MacosColors.white)),
 );

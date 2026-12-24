@@ -56,13 +56,13 @@ class MacosSheet extends StatelessWidget {
     final brightness = MacosTheme.brightnessOf(context);
 
     final outerBorderColor = brightness.resolve(
-      Colors.black.withValues(alpha: 0.23),
-      Colors.black.withValues(alpha: 0.76),
+      MacosColors.black.withValues(alpha: 0.23),
+      MacosColors.black.withValues(alpha: 0.76),
     );
 
     final innerBorderColor = brightness.resolve(
-      Colors.white.withValues(alpha: 0.45),
-      Colors.white.withValues(alpha: 0.15),
+      MacosColors.white.withValues(alpha: 0.45),
+      MacosColors.white.withValues(alpha: 0.15),
     );
 
     final EdgeInsets effectivePadding =
@@ -130,22 +130,19 @@ Future<T?> showMacosSheet<T>({
       barrierColor: barrierColor,
       barrierLabel:
           barrierLabel ??
-          MaterialLocalizations.of(context).modalBarrierDismissLabel,
+          CupertinoLocalizations.of(context).modalBarrierDismissLabel,
     ),
   );
 }
 
 class _MacosSheetRoute<T> extends PopupRoute<T> {
   _MacosSheetRoute({
-    required RoutePageBuilder pageBuilder,
-    bool barrierDismissible = false,
-    Color? barrierColor = const Color(0x80000000),
-    String? barrierLabel,
+    required this._pageBuilder,
+    this._barrierDismissible = false,
+    this._barrierColor = const Color(0x80000000),
+    this._barrierLabel,
     super.settings,
-  }) : _pageBuilder = pageBuilder,
-       _barrierDismissible = barrierDismissible,
-       _barrierLabel = barrierLabel,
-       _barrierColor = barrierColor;
+  });
 
   final RoutePageBuilder _pageBuilder;
 
