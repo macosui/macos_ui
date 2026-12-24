@@ -210,7 +210,7 @@ class MacosTypography extends Equatable with Diagnosticable {
       subheadline: subheadline.merge(other.subheadline),
       body: body.merge(other.body),
       callout: callout.merge(other.callout),
-      footnote: callout.merge(other.footnote),
+      footnote: footnote.merge(other.footnote),
       caption1: caption1.merge(other.caption1),
       caption2: caption2.merge(other.caption2),
     );

@@ -144,6 +144,7 @@ class MacosScrollbarThemeData with Diagnosticable {
     if (other == null) return this;
     return copyWith(
       thickness: other.thickness,
+      thicknessWhileHovering: other.thicknessWhileHovering,
       thumbVisibility: other.thumbVisibility,
       radius: other.radius,
       thumbColor: other.thumbColor,
