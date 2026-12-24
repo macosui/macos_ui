@@ -1,7 +1,6 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-
 import 'dart:io' as io;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart'
     show
         PlatformMenu,

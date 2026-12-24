@@ -1,6 +1,6 @@
+import 'package:cupertino_ui/cupertino_ui.dart' hide OverlayVisibilityMode;
 import 'package:example/widgets/page_divider.dart';
 import 'package:example/widgets/widget_text_title1.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' hide OverlayVisibilityMode;
 import 'package:macos_ui/macos_ui.dart';
 
 class FieldsPage extends StatefulWidget {
