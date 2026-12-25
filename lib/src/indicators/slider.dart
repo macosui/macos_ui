@@ -31,7 +31,7 @@ class MacosSlider extends StatelessWidget {
     this.splits = 15,
     this.min = 0.0,
     this.max = 1.0,
-    this.color = CupertinoColors.systemBlue,
+    this.color,
     this.backgroundColor = MacosColors.sliderBackgroundColor,
     this.tickBackgroundColor = MacosColors.tickBackgroundColor,
     this.thumbColor = MacosColors.sliderThumbColor,
@@ -80,8 +80,9 @@ class MacosSlider extends StatelessWidget {
   /// The color of the slider (the part where the thumb is sliding on) that is
   /// considered selected.
   ///
-  /// Defaults to [CupertinoColors.systemBlue]
-  final Color color;
+  /// If null, [MacosThemeData.primaryColor] is used, which follows the accent
+  /// color by default.
+  final Color? color;
 
   /// The color of the thumb.
   final Color thumbColor;
@@ -132,6 +133,10 @@ class MacosSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color selectedColor = MacosDynamicColor.resolve(
+      color ?? MacosTheme.of(context).primaryColor,
+      context,
+    );
     return Semantics(
       slider: true,
       label: semanticLabel,
@@ -195,7 +200,7 @@ class MacosSlider extends StatelessWidget {
                         height: _kSliderHeight,
                         width: width * _percentage,
                         decoration: BoxDecoration(
-                          color: MacosDynamicColor.resolve(color, context),
+                          color: selectedColor,
                           borderRadius: const BorderRadius.all(
                             Radius.circular(_kSliderBorderRadius),
                           ),
@@ -213,7 +218,7 @@ class MacosSlider extends StatelessWidget {
                           child: CustomPaint(
                             size: Size(width, _kOverallHeight),
                             painter: _DiscreteTickPainter(
-                              color: MacosDynamicColor.resolve(color, context),
+                              color: selectedColor,
                               backgroundColor: MacosDynamicColor.resolve(
                                 backgroundColor,
                                 context,
