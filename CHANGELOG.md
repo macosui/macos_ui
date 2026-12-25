@@ -17,6 +17,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 
 ### 🛠️ Fixed 🛠️
 * Fix the color panel of `MacosColorWell` not opening again after it was closed.
+* Fix the indeterminate `ProgressCircle` following the system's appearance instead of the `MacosTheme`, which made it nearly invisible in a light theme when the system is dark, and the other way around.
 * Fix `MacosThemeData` ignoring `datePickerTheme`.
 * Fix widgets throwing an error when their theme in `MacosThemeData` sets only some values. The help button, tooltip, scrollbar, icon button, popup button, pulldown button, date picker and time picker themes now take the values they leave out from the default style.
 * Fix `MacosThemeData.lerp` using `primaryColor` for the `canvasColor`, and never changing the `pushButtonTheme`.

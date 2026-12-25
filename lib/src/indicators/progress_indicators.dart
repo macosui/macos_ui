@@ -5,8 +5,17 @@ import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/library.dart';
 
+// The default colors of CupertinoActivityIndicator, which it resolves against
+// CupertinoTheme instead of MacosTheme.
+const _kSpinnerColor = CupertinoDynamicColor.withBrightness(
+  color: MacosColor(0xFF3C3C44),
+  darkColor: MacosColor(0xFFEBEBF5),
+);
+
 /// A [ProgressCircle] that shows progress in a circular form, either as a
 /// spinner or as a circle that fills in as progress continues.
+///
+/// The spinner is gray, and follows the brightness of the [MacosTheme].
 class ProgressCircle extends StatelessWidget {
   /// Creates a new progress circle.
   ///
@@ -32,11 +41,12 @@ class ProgressCircle extends StatelessWidget {
   final double radius;
 
   /// The color of the circle at the middle. If null,
-  /// [CupertinoColors.secondarySystemFill] is used
+  /// [CupertinoColors.secondarySystemFill] is used. It has no effect if the
+  /// progress circle is indeterminate.
   final Color? innerColor;
 
   /// The color of the border. If null, [CupertinoColors.secondarySystemFill]
-  /// is used
+  /// is used. It has no effect if the progress circle is indeterminate.
   final Color? borderColor;
 
   /// The semantic label used by screen readers.
@@ -89,7 +99,15 @@ class ProgressCircle extends StatelessWidget {
     } else {
       return Semantics(
         label: semanticLabel,
-        child: c.CupertinoActivityIndicator(radius: radius),
+        child: c.CupertinoActivityIndicator(
+          radius: radius,
+          // The indicator calls withAlpha, which on a resolved dynamic color
+          // always uses the light color, so this must be a plain color.
+          color: MacosDynamicColor.resolve(
+            _kSpinnerColor,
+            context,
+          ).toMacosColor(),
+        ),
       );
     }
   }
