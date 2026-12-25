@@ -10,6 +10,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 * Remove `MacosThemeData.visualDensity`. The sidebar always uses the sizes it had on macOS, so sidebar items on iOS and Android are 2 logical pixels shorter than before.
 * `MacosApp` no longer adds `DefaultMaterialLocalizations.delegate`. Apps that place Material widgets inside `MacosApp` must add it to `localizationsDelegates`.
 * Popup menus, pulldown menus, toolbar popups, sheets and alert dialogs now read their barrier label from `CupertinoLocalizations`. Apps that support languages other than English must pass `GlobalCupertinoLocalizations.delegates` from `package:cupertino_ui`, not the class of the same name in `flutter_localizations`.
+* `MacosSlider.color` is now a `Color?`, which is null when no color is passed. Code that reads it must handle null.
 
 ### ✨ New ✨
 * Add `MacosThemeMode`, with the values `system`, `light` and `dark`.
@@ -26,6 +27,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 * Fix the clock of `MacosTimePicker` not running when `style` changes from `textual` to `graphical` or `combined`.
 * Fix `MacosTimePicker` leaving a timer running after it is removed.
 * Fix the arrow keys switching `MacosTimePicker` between AM and PM when no field is selected.
+* Fix `MacosSlider` always being blue by default. It now uses `MacosThemeData.primaryColor`, which follows the accent color. The default blue is a slightly different shade, and the slider turns gray in inactive windows, like `MacosSwitch`. To keep the old color, pass `color: CupertinoColors.systemBlue`.
 
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
