@@ -796,4 +796,99 @@ void main() {
       });
     }
   });
+
+  group('MacosDatePicker', () {
+    Future<List<DateTime>> pumpDatePicker(
+      WidgetTester tester, {
+      required DatePickerStyle style,
+      MacosDatePickerThemeData? datePickerTheme,
+    }) async {
+      final dates = <DateTime>[];
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData(datePickerTheme: datePickerTheme),
+          themeMode: MacosThemeMode.light,
+          home: Center(
+            child: MacosDatePicker(
+              style: style,
+              initialDate: DateTime(2023, 5, 10),
+              onDateChanged: dates.add,
+            ),
+          ),
+        ),
+      );
+      return dates;
+    }
+
+    testWidgets('selects only the day when a calendar day is tapped', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.combined,
+      );
+
+      // The month is the first field in the default date format.
+      await tester.tap(find.byType(DatePickerFieldElement).first);
+      await tester.pump();
+      await tester.tap(find.text('20'));
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+
+      expect(dates, [DateTime(2023, 5, 20), DateTime(2023, 5, 21)]);
+    });
+
+    testWidgets('ignores the arrow keys when no field is selected', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.textual,
+      );
+      final day = find.byType(DatePickerFieldElement).at(1);
+
+      await tester.tap(day);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      expect(dates, [DateTime(2023, 5, 11)]);
+
+      // Tapping the selected field again deselects it.
+      await tester.tap(day);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      expect(dates, [DateTime(2023, 5, 11)]);
+    });
+
+    testWidgets('uses the text colors of the month view', (tester) async {
+      const headerColor = Color(0xFF110000);
+      const dateColor = Color(0xFF220000);
+      const selectedDateTextColor = Color(0xFF330000);
+      await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.graphical,
+        datePickerTheme: MacosDatePickerThemeData(
+          monthViewHeaderColor: headerColor,
+          monthViewDateColor: dateColor,
+          monthViewSelectedDateTextColor: selectedDateTextColor,
+        ),
+      );
+
+      Color? colorOf(String text) =>
+          tester.widget<Text>(find.text(text)).style?.color;
+      expect(colorOf('May 2023'), headerColor);
+      expect(colorOf('12'), dateColor);
+      expect(colorOf('10'), selectedDateTextColor);
+    });
+
+    testWidgets('keeps the text color of the theme by default', (tester) async {
+      await pumpDatePicker(tester, style: DatePickerStyle.graphical);
+
+      final context = tester.element(find.byType(MacosDatePicker));
+      final color = MacosTheme.of(context).typography.body.color;
+      for (final text in ['May 2023', '10', '12']) {
+        expect(tester.widget<Text>(find.text(text)).style?.color, color);
+      }
+    });
+  });
 }
