@@ -16,7 +16,7 @@ This branch is solely for pub releases. Only authorized maintainers may make pul
 
 To publish a release:
 1. Make sure that `pubspec.yaml` and `CHANGELOG.md` on `dev` have the new version.
-2. Optionally, run the "Publish to pub.dev" workflow from the Actions tab. It checks and packages `macos_ui` without publishing it.
+2. Optionally, run the "Publish to pub.dev" workflow on `dev` from the Actions tab. It checks and packages `macos_ui` without publishing it.
 3. Merge `dev` into `stable` with a pull request.
 4. Push a tag to the new commit on `stable`. The tag is the version number, without a `v`:
    ```bash
