@@ -838,6 +838,21 @@ void main() {
       expect(dates, [DateTime(2023, 5, 20), DateTime(2023, 5, 21)]);
     });
 
+    testWidgets('responds to the arrow keys after a calendar day is tapped', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.combined,
+      );
+
+      await tester.tap(find.text('20'));
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+
+      expect(dates, [DateTime(2023, 5, 20), DateTime(2023, 5, 21)]);
+    });
+
     testWidgets('ignores the arrow keys when no field is selected', (
       tester,
     ) async {

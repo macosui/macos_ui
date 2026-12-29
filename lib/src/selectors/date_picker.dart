@@ -638,6 +638,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
           behavior: HitTestBehavior.opaque,
           onTap: () {
             setState(() {
+              _focusNode.requestFocus();
               _isDaySelected = true;
               _isMonthSelected = false;
               _isYearSelected = false;

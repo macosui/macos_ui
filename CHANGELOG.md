@@ -32,6 +32,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 * Fix the arrow keys switching `MacosTimePicker` between AM and PM when no field is selected.
 * Fix the arrow keys calling `onDateChanged` of `MacosDatePicker` when no field is selected.
 * Fix the arrow keys changing two fields of the combined `MacosDatePicker` after a day is selected in the calendar.
+* Fix the arrow keys doing nothing in the combined `MacosDatePicker` when a day is selected in the calendar before a field is selected.
 * Fix `MacosDatePicker` ignoring `monthViewHeaderColor`, `monthViewDateColor` and `monthViewSelectedDateTextColor`.
 * Fix `MacosDatePicker` and `MacosTimePicker` not disposing their focus nodes.
 
