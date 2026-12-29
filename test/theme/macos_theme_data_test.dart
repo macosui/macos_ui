@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
 
@@ -32,6 +33,28 @@ void main() {
       );
       expect(MacosThemeData.lerp(a, b, 1).pushButtonTheme, b.pushButtonTheme);
     });
+  });
+
+  test('MacosThemeData.copyWith and merge use the new push button theme', () {
+    const pushButtonTheme = PushButtonThemeData(color: Color(0xFFFF0000));
+    final theme = MacosThemeData.light();
+
+    final copy = theme.copyWith(pushButtonTheme: pushButtonTheme);
+    expect(copy.pushButtonTheme.color, pushButtonTheme.color);
+    expect(
+      copy.pushButtonTheme.secondaryColor,
+      theme.pushButtonTheme.secondaryColor,
+    );
+    expect(theme.merge(copy).pushButtonTheme.color, pushButtonTheme.color);
+  });
+
+  test('MacosTimePickerThemeData describes its own properties', () {
+    final builder = DiagnosticPropertiesBuilder();
+    MacosThemeData.light().timePickerTheme.debugFillProperties(builder);
+    final names = builder.properties.map((property) => property.name);
+
+    expect(names, contains('hourHandColor'));
+    expect(names.where((name) => name!.startsWith('monthView')), isEmpty);
   });
 
   for (final brightness in Brightness.values) {

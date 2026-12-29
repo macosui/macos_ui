@@ -23,15 +23,18 @@ class MacosDatePickerTheme extends InheritedTheme {
   /// If there is no enclosing [MacosDatePickerTheme] widget, then
   /// [MacosThemeData.datePickerTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.datePickerTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// final theme = MacosDatePickerTheme.of(context);
   /// ```
   static MacosDatePickerThemeData of(BuildContext context) {
-    final MacosDatePickerTheme? datePickerTheme = context
+    final MacosDatePickerTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosDatePickerTheme>();
-    return datePickerTheme?.data ?? MacosTheme.of(context).datePickerTheme;
+    return MacosTheme.of(context).datePickerTheme.merge(theme?.data);
   }
 
   @override

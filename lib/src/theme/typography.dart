@@ -457,7 +457,7 @@ class MacosFontWeight implements FontWeight {
       (a ?? normal).index,
       (b ?? normal).index,
       t,
-    ).round().clamp(0, 8)];
+    ).round().clamp(0, values.length - 1)];
   }
 
   @override

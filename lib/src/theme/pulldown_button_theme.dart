@@ -23,15 +23,18 @@ class MacosPulldownButtonTheme extends InheritedTheme {
   /// If there is no enclosing [MacosPulldownButtonTheme] widget, then
   /// [MacosThemeData.pulldownButtonTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.pulldownButtonTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// MacosPulldownButtonTheme theme = MacosPulldownButtonTheme.of(context);
   /// ```
   static MacosPulldownButtonThemeData of(BuildContext context) {
-    final MacosPulldownButtonTheme? buttonTheme = context
+    final MacosPulldownButtonTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosPulldownButtonTheme>();
-    return buttonTheme?.data ?? MacosTheme.of(context).pulldownButtonTheme;
+    return MacosTheme.of(context).pulldownButtonTheme.merge(theme?.data);
   }
 
   @override

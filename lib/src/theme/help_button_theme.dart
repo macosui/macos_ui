@@ -19,15 +19,18 @@ class HelpButtonTheme extends InheritedTheme {
   /// If there is no enclosing [HelpButtonTheme] widget, then
   /// [MacosThemeData.helpButtonTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.helpButtonTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// HelpButtonTheme theme = HelpButtonTheme.of(context);
   /// ```
   static HelpButtonThemeData of(BuildContext context) {
-    final HelpButtonTheme? buttonTheme = context
+    final HelpButtonTheme? theme = context
         .dependOnInheritedWidgetOfExactType<HelpButtonTheme>();
-    return buttonTheme?.data ?? MacosTheme.of(context).helpButtonTheme;
+    return MacosTheme.of(context).helpButtonTheme.merge(theme?.data);
   }
 
   @override

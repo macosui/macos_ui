@@ -23,15 +23,18 @@ class MacosTimePickerTheme extends InheritedTheme {
   /// If there is no enclosing [MacosTimePickerTheme] widget, then
   /// [MacosThemeData.timePickerTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.timePickerTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// final theme = MacosTimePickerTheme.of(context);
   /// ```
   static MacosTimePickerThemeData of(BuildContext context) {
-    final MacosTimePickerTheme? datePickerTheme = context
+    final MacosTimePickerTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosTimePickerTheme>();
-    return datePickerTheme?.data ?? MacosTheme.of(context).timePickerTheme;
+    return MacosTheme.of(context).timePickerTheme.merge(theme?.data);
   }
 
   @override
@@ -287,22 +290,14 @@ class MacosTimePickerThemeData with Diagnosticable {
       ColorProperty('caretControlsSeparatorColor', caretControlsSeparatorColor),
     );
     properties.add(
-      ColorProperty('monthViewControlsColor', clockViewBackgroundColor),
+      ColorProperty('clockViewBackgroundColor', clockViewBackgroundColor),
     );
-    properties.add(ColorProperty('monthViewHeaderColor', hourHandColor));
-    properties.add(
-      ColorProperty('monthViewSelectedDateColor', minuteHandColor),
-    );
-    properties.add(
-      ColorProperty('monthViewSelectedDateTextColor', secondHandColor),
-    );
-    properties.add(ColorProperty('monthViewCurrentDateColor', hourTextColor));
-    properties.add(
-      ColorProperty('monthViewWeekdayHeaderColor', dayPeriodTextColor),
-    );
-    properties.add(
-      ColorProperty('monthViewHeaderDividerColor', clockViewBorderColor),
-    );
+    properties.add(ColorProperty('hourHandColor', hourHandColor));
+    properties.add(ColorProperty('minuteHandColor', minuteHandColor));
+    properties.add(ColorProperty('secondHandColor', secondHandColor));
+    properties.add(ColorProperty('hourTextColor', hourTextColor));
+    properties.add(ColorProperty('dayPeriodTextColor', dayPeriodTextColor));
+    properties.add(ColorProperty('clockViewBorderColor', clockViewBorderColor));
     properties.add(ColorProperty('shadowColor', shadowColor));
   }
 }

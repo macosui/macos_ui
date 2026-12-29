@@ -513,13 +513,17 @@ void main() {
   );
 
   testWidgets(
-    'Graphical MacosDatePicker falls back to the theme dividerColor when "monthViewHeaderDividerColor" is null',
+    'Graphical MacosDatePicker takes a missing "monthViewHeaderDividerColor" from the MacosTheme',
     (tester) async {
       const dividerColor = Color(0xFF123456);
       const color = Color(0xFF654321);
       await tester.pumpWidget(
         MacosApp(
-          theme: MacosThemeData(dividerColor: dividerColor),
+          theme: MacosThemeData(
+            datePickerTheme: MacosDatePickerThemeData(
+              monthViewHeaderDividerColor: dividerColor,
+            ),
+          ),
           home: MacosWindow(
             disableWallpaperTinting: true,
             child: MacosScaffold(
