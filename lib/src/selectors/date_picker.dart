@@ -638,7 +638,10 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
           behavior: HitTestBehavior.opaque,
           onTap: () {
             setState(() {
-              _focusNode.requestFocus();
+              // The graphical picker has no fields for the arrow keys to change.
+              if (widget.style != DatePickerStyle.graphical) {
+                _focusNode.requestFocus();
+              }
               _isDaySelected = true;
               _isMonthSelected = false;
               _isYearSelected = false;

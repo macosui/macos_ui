@@ -100,6 +100,8 @@ class MacosDatePickerThemeData with Diagnosticable {
   final Color? monthViewControlsColor;
 
   /// The color of the month view header.
+  ///
+  /// If null, the color of the surrounding text is used.
   final Color? monthViewHeaderColor;
 
   /// The color of the selected date in the month view.
@@ -118,6 +120,8 @@ class MacosDatePickerThemeData with Diagnosticable {
   final Color? monthViewHeaderDividerColor;
 
   /// The color of the date in the month view.
+  ///
+  /// If null, the color of the surrounding text is used.
   final Color? monthViewDateColor;
 
   /// The color of the shadow in the month view.

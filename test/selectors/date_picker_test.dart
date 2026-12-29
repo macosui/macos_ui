@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -896,14 +897,64 @@ void main() {
       expect(colorOf('10'), selectedDateTextColor);
     });
 
-    testWidgets('keeps the text color of the theme by default', (tester) async {
-      await pumpDatePicker(tester, style: DatePickerStyle.graphical);
+    testWidgets('takes its default text color from the typography', (
+      tester,
+    ) async {
+      const color = Color(0xFF112233);
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData.light().copyWith(
+            typography: MacosTypography(color: color),
+          ),
+          themeMode: MacosThemeMode.light,
+          home: Center(
+            child: MacosDatePicker(
+              style: DatePickerStyle.graphical,
+              initialDate: DateTime(2023, 5, 10),
+              onDateChanged: (_) {},
+            ),
+          ),
+        ),
+      );
 
-      final context = tester.element(find.byType(MacosDatePicker));
-      final color = MacosTheme.of(context).typography.body.color;
       for (final text in ['May 2023', '10', '12']) {
-        expect(tester.widget<Text>(find.text(text)).style?.color, color);
+        final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
+        expect(paragraph.text.style?.color, color);
       }
+    });
+
+    testWidgets('does not take the focus when its style changes', (
+      tester,
+    ) async {
+      final otherFocusNode = FocusNode();
+      addTearDown(otherFocusNode.dispose);
+
+      Future<void> pumpWithStyle(DatePickerStyle style) {
+        return tester.pumpWidget(
+          MacosApp(
+            home: Column(
+              children: [
+                Focus(focusNode: otherFocusNode, child: const SizedBox()),
+                MacosDatePicker(
+                  style: style,
+                  initialDate: DateTime(2023, 5, 10),
+                  onDateChanged: (_) {},
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      await pumpWithStyle(DatePickerStyle.graphical);
+      await tester.tap(find.text('20'));
+      otherFocusNode.requestFocus();
+      await tester.pump();
+      expect(otherFocusNode.hasFocus, isTrue);
+
+      await pumpWithStyle(DatePickerStyle.combined);
+      await tester.pump();
+      expect(otherFocusNode.hasFocus, isTrue);
     });
   });
 }

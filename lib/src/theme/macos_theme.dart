@@ -326,8 +326,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
           : const Color.fromRGBO(0, 0, 0, 0.5),
       selectedElementColor: const Color(0xFF0063E1),
       selectedElementTextColor: MacosColors.white,
-      monthViewDateColor: typography.body.color,
-      monthViewHeaderColor: typography.body.color,
       monthViewWeekdayHeaderColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.55)
           : const Color.fromRGBO(0, 0, 0, 0.5),

@@ -39,7 +39,7 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
 * `MacosTimePicker` always shows the hour on a 12-hour clock, because AM or PM is shown beside it. Before, a 24-hour locale could show "13:05 PM".
-* The default `monthViewDateColor` and `monthViewHeaderColor` are now the color of the `body` text style, so the default look of `MacosDatePicker` stays the same now that it uses them.
+* `monthViewDateColor` and `monthViewHeaderColor` no longer have a default color, so the default look of `MacosDatePicker` stays the same now that it uses them.
 * Declare the `FlutterFramework` dependency in `Package.swift`, which removes a Flutter build warning in apps that use the Swift Package Manager.
 
 ## [2.2.4]
