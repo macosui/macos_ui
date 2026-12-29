@@ -14,6 +14,19 @@ target `dev`.
 ### The `stable` Branch
 This branch is solely for pub releases. Only authorized maintainers may make pull requests to this branch.
 
+To publish a release:
+1. Make sure that `pubspec.yaml` and `CHANGELOG.md` on `dev` have the new version.
+2. Optionally, run the "Publish to pub.dev" workflow from the Actions tab. It checks and packages `macos_ui` without publishing it.
+3. Merge `dev` into `stable` with a pull request.
+4. Push a tag to the new commit on `stable`. The tag is the version number, without a `v`:
+   ```bash
+   git fetch origin
+   git tag 3.0.0 origin/stable
+   git push origin 3.0.0
+   ```
+
+The tag starts the workflow that publishes `macos_ui` to pub.dev and then creates the GitHub release. Merging into `stable` does not publish anything by itself.
+
 ### The `customer_testing` branch
 This branch is the ***only*** branch in this repository based on Flutter's `master` channel; every other branch is based on Flutter's `stable` channel. This is so that `macos_ui` can be included in Flutter's [tests](https://github.com/flutter/tests) repo. It is beneficial for `macos_ui` to be included there so that if any changes are introduced to Flutter that break `macos_ui`, we will be informed and can make the appropriate changes.
 
