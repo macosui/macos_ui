@@ -2,20 +2,54 @@ name: Publish to pub.dev
 
 on:
   push:
-    branches:
-      - stable
+    tags:
+      # Must match the tag pattern set on pub.dev, which is '{{version}}'.
+      - '[0-9]+.[0-9]+.[0-9]+*'
+  # Rehearses a release: it checks and packages, but publishes nothing.
+  workflow_dispatch:
+
+permissions: {}
 
 jobs:
-  publishing:
+  check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Publish macos_ui
-        uses: k-paxian/dart-package-publisher@master
+      - uses: actions/checkout@v7
         with:
-          accessToken: ${{ secrets.OAUTH_ACCESS_TOKEN }}
-          refreshToken: ${{ secrets.OAUTH_REFRESH_TOKEN }}
-          skipTests: true
-          suppressBuildRunner: true
-          
+          fetch-depth: 0
+
+      - name: Check that the tag matches the version and is on stable
+        if: github.event_name == 'push'
+        run: |
+          version=$(sed -n 's/^version: *//p' pubspec.yaml)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in pubspec.yaml."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/stable; then
+            echo "::error::Tag $GITHUB_REF_NAME is not on the stable branch."
+            exit 1
+          fi
+
+  publish:
+    needs: check
+    permissions:
+      id-token: write # Lets pub.dev verify this workflow, so no saved login is needed.
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      test-run: ${{ github.event_name != 'push' }}
+
+  release:
+    needs: publish
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Version $GITHUB_REF_NAME" --generate-notes
