@@ -1,3 +1,7 @@
+## [3.0.1]
+### 🛠️ Fixed 🛠️
+* Fix the thumb position and reported values of discrete `MacosSlider` widgets with custom ranges.
+
 ## [3.0.0]
 ### 🚨 Breaking Changes 🚨
 See the "Migrating to 3.0.0" section of the README for how to update your app.
