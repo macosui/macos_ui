@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -513,13 +514,17 @@ void main() {
   );
 
   testWidgets(
-    'Graphical MacosDatePicker falls back to the theme dividerColor when "monthViewHeaderDividerColor" is null',
+    'Graphical MacosDatePicker takes a missing "monthViewHeaderDividerColor" from the MacosTheme',
     (tester) async {
       const dividerColor = Color(0xFF123456);
       const color = Color(0xFF654321);
       await tester.pumpWidget(
         MacosApp(
-          theme: MacosThemeData(dividerColor: dividerColor),
+          theme: MacosThemeData(
+            datePickerTheme: MacosDatePickerThemeData(
+              monthViewHeaderDividerColor: dividerColor,
+            ),
+          ),
           home: MacosWindow(
             disableWallpaperTinting: true,
             child: MacosScaffold(
@@ -791,5 +796,165 @@ void main() {
         }
       });
     }
+  });
+
+  group('MacosDatePicker', () {
+    Future<List<DateTime>> pumpDatePicker(
+      WidgetTester tester, {
+      required DatePickerStyle style,
+      MacosDatePickerThemeData? datePickerTheme,
+    }) async {
+      final dates = <DateTime>[];
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData(datePickerTheme: datePickerTheme),
+          themeMode: MacosThemeMode.light,
+          home: Center(
+            child: MacosDatePicker(
+              style: style,
+              initialDate: DateTime(2023, 5, 10),
+              onDateChanged: dates.add,
+            ),
+          ),
+        ),
+      );
+      return dates;
+    }
+
+    testWidgets('selects only the day when a calendar day is tapped', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.combined,
+      );
+
+      // The month is the first field in the default date format.
+      await tester.tap(find.byType(DatePickerFieldElement).first);
+      await tester.pump();
+      await tester.tap(find.text('20'));
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+
+      expect(dates, [DateTime(2023, 5, 20), DateTime(2023, 5, 21)]);
+    });
+
+    testWidgets('responds to the arrow keys after a calendar day is tapped', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.combined,
+      );
+
+      await tester.tap(find.text('20'));
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+
+      expect(dates, [DateTime(2023, 5, 20), DateTime(2023, 5, 21)]);
+    });
+
+    testWidgets('ignores the arrow keys when no field is selected', (
+      tester,
+    ) async {
+      final dates = await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.textual,
+      );
+      final day = find.byType(DatePickerFieldElement).at(1);
+
+      await tester.tap(day);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      expect(dates, [DateTime(2023, 5, 11)]);
+
+      // Tapping the selected field again deselects it.
+      await tester.tap(day);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      expect(dates, [DateTime(2023, 5, 11)]);
+    });
+
+    testWidgets('uses the text colors of the month view', (tester) async {
+      const headerColor = Color(0xFF110000);
+      const dateColor = Color(0xFF220000);
+      const selectedDateTextColor = Color(0xFF330000);
+      await pumpDatePicker(
+        tester,
+        style: DatePickerStyle.graphical,
+        datePickerTheme: MacosDatePickerThemeData(
+          monthViewHeaderColor: headerColor,
+          monthViewDateColor: dateColor,
+          monthViewSelectedDateTextColor: selectedDateTextColor,
+        ),
+      );
+
+      Color? colorOf(String text) =>
+          tester.widget<Text>(find.text(text)).style?.color;
+      expect(colorOf('May 2023'), headerColor);
+      expect(colorOf('12'), dateColor);
+      expect(colorOf('10'), selectedDateTextColor);
+    });
+
+    testWidgets('takes its default text color from the typography', (
+      tester,
+    ) async {
+      const color = Color(0xFF112233);
+      await tester.pumpWidget(
+        MacosApp(
+          theme: MacosThemeData.light().copyWith(
+            typography: MacosTypography(color: color),
+          ),
+          themeMode: MacosThemeMode.light,
+          home: Center(
+            child: MacosDatePicker(
+              style: DatePickerStyle.graphical,
+              initialDate: DateTime(2023, 5, 10),
+              onDateChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+
+      for (final text in ['May 2023', '10', '12']) {
+        final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
+        expect(paragraph.text.style?.color, color);
+      }
+    });
+
+    testWidgets('does not take the focus when its style changes', (
+      tester,
+    ) async {
+      final otherFocusNode = FocusNode();
+      addTearDown(otherFocusNode.dispose);
+
+      Future<void> pumpWithStyle(DatePickerStyle style) {
+        return tester.pumpWidget(
+          MacosApp(
+            home: Column(
+              children: [
+                Focus(focusNode: otherFocusNode, child: const SizedBox()),
+                MacosDatePicker(
+                  style: style,
+                  initialDate: DateTime(2023, 5, 10),
+                  onDateChanged: (_) {},
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      await pumpWithStyle(DatePickerStyle.graphical);
+      await tester.tap(find.text('20'));
+      otherFocusNode.requestFocus();
+      await tester.pump();
+      expect(otherFocusNode.hasFocus, isTrue);
+
+      await pumpWithStyle(DatePickerStyle.combined);
+      await tester.pump();
+      expect(otherFocusNode.hasFocus, isTrue);
+    });
   });
 }

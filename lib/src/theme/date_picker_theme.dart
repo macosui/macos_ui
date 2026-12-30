@@ -23,15 +23,18 @@ class MacosDatePickerTheme extends InheritedTheme {
   /// If there is no enclosing [MacosDatePickerTheme] widget, then
   /// [MacosThemeData.datePickerTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.datePickerTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// final theme = MacosDatePickerTheme.of(context);
   /// ```
   static MacosDatePickerThemeData of(BuildContext context) {
-    final MacosDatePickerTheme? datePickerTheme = context
+    final MacosDatePickerTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosDatePickerTheme>();
-    return datePickerTheme?.data ?? MacosTheme.of(context).datePickerTheme;
+    return MacosTheme.of(context).datePickerTheme.merge(theme?.data);
   }
 
   @override
@@ -97,6 +100,8 @@ class MacosDatePickerThemeData with Diagnosticable {
   final Color? monthViewControlsColor;
 
   /// The color of the month view header.
+  ///
+  /// If null, the color of the surrounding text is used.
   final Color? monthViewHeaderColor;
 
   /// The color of the selected date in the month view.
@@ -115,6 +120,8 @@ class MacosDatePickerThemeData with Diagnosticable {
   final Color? monthViewHeaderDividerColor;
 
   /// The color of the date in the month view.
+  ///
+  /// If null, the color of the surrounding text is used.
   final Color? monthViewDateColor;
 
   /// The color of the shadow in the month view.

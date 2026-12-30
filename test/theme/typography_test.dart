@@ -65,4 +65,15 @@ void main() {
           .map((name, style) => MapEntry(name, style.fontSize)),
     );
   });
+
+  test('MacosFontWeight.lerp reaches the heaviest weights', () {
+    expect(
+      MacosFontWeight.lerp(MacosFontWeight.w400, MacosFontWeight.w900, 1),
+      MacosFontWeight.w900,
+    );
+    expect(
+      MacosFontWeight.lerp(MacosFontWeight.w800, MacosFontWeight.w860, 0),
+      MacosFontWeight.w800,
+    );
+  });
 }

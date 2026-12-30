@@ -326,8 +326,6 @@ class MacosThemeData extends Equatable with Diagnosticable {
           : const Color.fromRGBO(0, 0, 0, 0.5),
       selectedElementColor: const Color(0xFF0063E1),
       selectedElementTextColor: MacosColors.white,
-      monthViewDateColor: isDark ? MacosColors.white : MacosColors.black,
-      monthViewHeaderColor: isDark ? MacosColors.white : MacosColors.black,
       monthViewWeekdayHeaderColor: isDark
           ? const Color.fromRGBO(255, 255, 255, 0.55)
           : const Color.fromRGBO(0, 0, 0, 0.5),
@@ -625,7 +623,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
       canvasColor: canvasColor ?? this.canvasColor,
       dividerColor: dividerColor ?? this.dividerColor,
       typography: this.typography.merge(typography),
-      pushButtonTheme: this.pushButtonTheme,
+      pushButtonTheme: this.pushButtonTheme.merge(pushButtonTheme),
       helpButtonTheme: this.helpButtonTheme.merge(helpButtonTheme),
       tooltipTheme: this.tooltipTheme.merge(tooltipTheme),
       scrollbarTheme: this.scrollbarTheme.merge(scrollbarTheme),
@@ -650,7 +648,7 @@ class MacosThemeData extends Equatable with Diagnosticable {
       canvasColor: other.canvasColor,
       dividerColor: other.dividerColor,
       typography: typography.merge(other.typography),
-      pushButtonTheme: pushButtonTheme,
+      pushButtonTheme: pushButtonTheme.merge(other.pushButtonTheme),
       helpButtonTheme: helpButtonTheme.merge(other.helpButtonTheme),
       tooltipTheme: tooltipTheme.merge(other.tooltipTheme),
       scrollbarTheme: scrollbarTheme.merge(other.scrollbarTheme),

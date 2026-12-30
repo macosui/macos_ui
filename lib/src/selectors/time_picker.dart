@@ -77,15 +77,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   bool _isHourSelected = false;
   bool _isMinuteSelected = false;
   bool _isPeriodSelected = false;
-  late var time = DateTime(
-    DateTime.now().year,
-    DateTime.now().month,
-    DateTime.now().day,
-    _selectedHour,
-    _selectedMinute,
-    DateTime.now().second,
-  );
-  late final FocusNode _focusNode = FocusNode();
+  final FocusNode _focusNode = FocusNode();
   Timer? _timer;
 
   bool get _isAnyElementSelected =>
@@ -109,6 +101,7 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
   @override
   void dispose() {
     _timer?.cancel();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -118,14 +111,10 @@ class _MacosTimePickerState extends State<MacosTimePicker> {
       _timer?.cancel();
       _timer = null;
     } else {
-      _timer ??= Timer.periodic(const Duration(seconds: 1), update);
-    }
-  }
-
-  void update(Timer timer) {
-    if (mounted) {
-      time = time.add(const Duration(seconds: 1) * timer.tick);
-      setState(() {});
+      _timer ??= Timer.periodic(
+        const Duration(seconds: 1),
+        (_) => setState(() {}),
+      );
     }
   }
 

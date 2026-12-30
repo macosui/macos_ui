@@ -23,15 +23,18 @@ class MacosIconButtonTheme extends InheritedTheme {
   /// If there is no enclosing [MacosIconButtonTheme] widget, then
   /// [MacosThemeData.iconButtonTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.iconButtonTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// final theme = MacosIconButtonTheme.of(context);
   /// ```
   static MacosIconButtonThemeData of(BuildContext context) {
-    final MacosIconButtonTheme? buttonTheme = context
+    final MacosIconButtonTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosIconButtonTheme>();
-    return buttonTheme?.data ?? MacosTheme.of(context).iconButtonTheme;
+    return MacosTheme.of(context).iconButtonTheme.merge(theme?.data);
   }
 
   @override
