@@ -34,15 +34,18 @@ class MacosScrollbarTheme extends InheritedWidget {
   /// ancestor. If there is no ancestor, it returns
   /// [MacosThemeData.scrollbarTheme].
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.scrollbarTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// ScrollbarThemeData theme = ScrollbarTheme.of(context);
   /// ```
   static MacosScrollbarThemeData of(BuildContext context) {
-    final MacosScrollbarTheme? scrollbarTheme = context
+    final MacosScrollbarTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosScrollbarTheme>();
-    return scrollbarTheme?.data ?? MacosTheme.of(context).scrollbarTheme;
+    return MacosTheme.of(context).scrollbarTheme.merge(theme?.data);
   }
 
   @override

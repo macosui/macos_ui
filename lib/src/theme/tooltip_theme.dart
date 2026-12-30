@@ -21,15 +21,18 @@ class MacosTooltipTheme extends InheritedTheme {
   /// Returns the [data] from the closest [MacosTooltipTheme] ancestor. If there
   /// is no ancestor, it returns [MacosThemeData.tooltipTheme].
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.tooltipTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// TooltipThemeData theme = TooltipTheme.of(context);
   /// ```
   static MacosTooltipThemeData of(BuildContext context) {
-    final MacosTooltipTheme? tooltipTheme = context
+    final MacosTooltipTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosTooltipTheme>();
-    return tooltipTheme?.data ?? MacosTheme.of(context).tooltipTheme;
+    return MacosTheme.of(context).tooltipTheme.merge(theme?.data);
   }
 
   @override

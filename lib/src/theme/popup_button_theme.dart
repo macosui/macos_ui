@@ -23,15 +23,18 @@ class MacosPopupButtonTheme extends InheritedTheme {
   /// If there is no enclosing [MacosPopupButtonTheme] widget, then
   /// [MacosThemeData.popupButtonTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.popupButtonTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// MacosPopupButtonTheme theme = MacosPopupButtonTheme.of(context);
   /// ```
   static MacosPopupButtonThemeData of(BuildContext context) {
-    final MacosPopupButtonTheme? buttonTheme = context
+    final MacosPopupButtonTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosPopupButtonTheme>();
-    return buttonTheme?.data ?? MacosTheme.of(context).popupButtonTheme;
+    return MacosTheme.of(context).popupButtonTheme.merge(theme?.data);
   }
 
   @override

@@ -136,12 +136,21 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
   bool _isDaySelected = false;
   bool _isMonthSelected = false;
   bool _isYearSelected = false;
-  late final FocusNode _focusNode = FocusNode();
+  final FocusNode _focusNode = FocusNode();
+
+  bool get _isAnyElementSelected =>
+      _isDaySelected || _isMonthSelected || _isYearSelected;
 
   @override
   void initState() {
     super.initState();
     _parseInitialDate();
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
   }
 
   // Splits each part of the formatted initial date by "/" and stores the
@@ -168,6 +177,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
 
   // Increments the currently selected element - day, month, or year
   void _incrementElement() {
+    if (!_isAnyElementSelected) return;
     if (_isDaySelected) {
       int daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
       if (_selectedDay + 1 <= daysInMonth) {
@@ -192,6 +202,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
 
   // Decrements the currently selected element - day, month, or year
   void _decrementElement() {
+    if (!_isAnyElementSelected) return;
     if (_isDaySelected) {
       int daysInMonth = getDaysInMonth(_selectedYear, _selectedMonth);
       if (_selectedDay - 1 >= 1) {
@@ -338,8 +349,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                 height: 10.0,
                 width: 12.0,
                 child: IgnorePointer(
-                  ignoring:
-                      !_isMonthSelected && !_isDaySelected && !_isYearSelected,
+                  ignoring: !_isAnyElementSelected,
                   child: GestureDetector(
                     onTap: _incrementElement,
                     child: PhysicalModel(
@@ -369,8 +379,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                 height: 10.0,
                 width: 12.0,
                 child: IgnorePointer(
-                  ignoring:
-                      !_isMonthSelected && !_isDaySelected && !_isYearSelected,
+                  ignoring: !_isAnyElementSelected,
                   child: GestureDetector(
                     onTap: _decrementElement,
                     child: PhysicalModel(
@@ -422,7 +431,8 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                     Expanded(
                       child: Text(
                         '${widget.monthAbbreviations[_selectedMonth - 1]} $_selectedYear',
-                        style: const TextStyle(
+                        style: TextStyle(
+                          color: datePickerTheme.monthViewHeaderColor,
                           fontSize: 13.0,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.08,
@@ -521,9 +531,7 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
                       ),
                     ),
                     LineDivider(
-                      color:
-                          datePickerTheme.monthViewHeaderDividerColor ??
-                          MacosTheme.of(context).dividerColor,
+                      color: datePickerTheme.monthViewHeaderDividerColor!,
                       extent: 0,
                     ),
                     GridView.custom(
@@ -548,7 +556,8 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
   @override
   Widget build(BuildContext context) {
     final datePickerTheme = MacosDatePickerTheme.of(context);
-    const dayStyle = TextStyle(
+    final dayStyle = TextStyle(
+      color: datePickerTheme.monthViewDateColor,
       fontWeight: FontWeight.w400,
       fontSize: 10.0,
       letterSpacing: 0.12,
@@ -585,7 +594,6 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
         dayItems.add(const SizedBox.shrink());
       } else {
         final dayToBuild = DateTime(_selectedYear, _selectedMonth, day);
-        final isDisabled = dayToBuild.day < 1 && dayToBuild.day > daysInMonth;
         final isSelectedDay = isSameDay(
           DateTime(_selectedYear, _selectedMonth, _selectedDay),
           dayToBuild,
@@ -614,18 +622,28 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
             ),
           );
         } else if (isSelectedDay) {
-          dayText = Text(formatNumber(context, day), style: dayStyle);
+          dayText = Text(
+            formatNumber(context, day),
+            style: dayStyle.copyWith(
+              color: datePickerTheme.monthViewSelectedDateTextColor,
+            ),
+          );
           decoration = BoxDecoration(
             color: datePickerTheme.monthViewSelectedDateColor,
             borderRadius: const BorderRadius.all(Radius.circular(3.0)),
           );
         }
 
-        Widget dayWidget = GestureDetector(
+        final dayWidget = GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
             setState(() {
+              if (widget.style != DatePickerStyle.graphical) {
+                _focusNode.requestFocus();
+              }
               _isDaySelected = true;
+              _isMonthSelected = false;
+              _isYearSelected = false;
               _selectedDay = dayToBuild.day;
             });
             widget.onDateChanged.call(_formatAsDateTime());
@@ -644,10 +662,6 @@ class _MacosDatePickerState extends State<MacosDatePicker> {
             ),
           ),
         );
-
-        if (isDisabled) {
-          dayWidget = ExcludeSemantics(child: dayWidget);
-        }
 
         dayItems.add(dayWidget);
       }

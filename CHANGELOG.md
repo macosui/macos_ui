@@ -18,8 +18,13 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 
 ### 🛠️ Fixed 🛠️
 * Fix the color panel of `MacosColorWell` not opening again after it was closed.
+* Fix the indeterminate `ProgressCircle` following the system's appearance instead of the `MacosTheme`, which made it nearly invisible in a light theme when the system is dark, and the other way around.
 * Fix `MacosThemeData` ignoring `datePickerTheme`.
 * Fix widgets throwing an error when their theme in `MacosThemeData` sets only some values. The help button, tooltip, scrollbar, icon button, popup button, pulldown button, date picker and time picker themes now take the values they leave out from the default style.
+* Fix widgets throwing an error when a theme widget such as `MacosDatePickerTheme` or `MacosTooltipTheme` sets only some values. The theme widgets of the help button, tooltip, scrollbar, icon button, popup button, pulldown button, search field, date picker and time picker now take the values they leave out from `MacosThemeData`.
+* Fix `MacosThemeData.copyWith` and `MacosThemeData.merge` ignoring the new `pushButtonTheme`.
+* Fix `MacosFontWeight.lerp` never returning a weight above `w700`.
+* Fix `MacosTimePickerThemeData` showing the property names of the date picker theme in debug output.
 * Fix `MacosThemeData.lerp` using `primaryColor` for the `canvasColor`, and never changing the `pushButtonTheme`.
 * Fix `MacosTypography.merge` using the `callout` style for the `footnote`.
 * Fix `MacosScrollbarThemeData.merge` ignoring `thicknessWhileHovering`.
@@ -28,10 +33,16 @@ See the "Migrating to 3.0.0" section of the README for how to update your app.
 * Fix `MacosTimePicker` leaving a timer running after it is removed.
 * Fix the arrow keys switching `MacosTimePicker` between AM and PM when no field is selected.
 * Fix `MacosSlider` always being blue by default. It now uses `MacosThemeData.primaryColor`, which follows the accent color. The default blue is a slightly different shade, and the slider turns gray in inactive windows, like `MacosSwitch`. To keep the old color, pass `color: CupertinoColors.systemBlue`.
+* Fix the arrow keys calling `onDateChanged` of `MacosDatePicker` when no field is selected.
+* Fix the arrow keys changing two fields of the combined `MacosDatePicker` after a day is selected in the calendar.
+* Fix the arrow keys doing nothing in the combined `MacosDatePicker` when a day is selected in the calendar before a field is selected.
+* Fix `MacosDatePicker` ignoring `monthViewHeaderColor`, `monthViewDateColor` and `monthViewSelectedDateTextColor`.
+* Fix `MacosDatePicker` and `MacosTimePicker` not disposing their focus nodes.
 
 ### 🔄 Updated 🔄
 * `MacosDatePicker` takes the first day of the week, and the digits of the days in its calendar, from the app's locale. `startWeekOnMonday: true` still always wins.
 * `MacosTimePicker` always shows the hour on a 12-hour clock, because AM or PM is shown beside it. Before, a 24-hour locale could show "13:05 PM".
+* `monthViewDateColor` and `monthViewHeaderColor` no longer have a default color, so the default look of `MacosDatePicker` stays the same now that it uses them.
 * Declare the `FlutterFramework` dependency in `Package.swift`, which removes a Flutter build warning in apps that use the Swift Package Manager.
 
 ## [2.2.4]

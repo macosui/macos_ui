@@ -23,15 +23,18 @@ class MacosSearchFieldTheme extends InheritedTheme {
   /// If there is no enclosing [MacosSearchFieldTheme] widget, then
   /// [MacosThemeData.searchFieldTheme] is used.
   ///
+  /// Any value that [data] leaves out comes from
+  /// [MacosThemeData.searchFieldTheme].
+  ///
   /// Typical usage is as follows:
   ///
   /// ```dart
   /// MacosSearchFieldTheme theme = MacosSearchFieldTheme.of(context);
   /// ```
   static MacosSearchFieldThemeData of(BuildContext context) {
-    final MacosSearchFieldTheme? searchFieldTheme = context
+    final MacosSearchFieldTheme? theme = context
         .dependOnInheritedWidgetOfExactType<MacosSearchFieldTheme>();
-    return searchFieldTheme?.data ?? MacosTheme.of(context).searchFieldTheme;
+    return MacosTheme.of(context).searchFieldTheme.merge(theme?.data);
   }
 
   @override
