@@ -107,6 +107,92 @@ void main() {
     addTearDown(widgetTester.view.resetPhysicalSize);
   });
 
+  testWidgets('Discrete slider paints the nearest tick in a custom range', (
+    tester,
+  ) async {
+    const selectedColor = Color(0xFF123456);
+
+    await tester.pumpWidget(
+      CupertinoApp(
+        home: Center(
+          child: SizedBox(
+            width: 100,
+            child: MacosSlider(
+              value: 48,
+              max: 100,
+              discrete: true,
+              splits: 11,
+              color: selectedColor,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final slider = find.byType(MacosSlider);
+    final thumb = find.descendant(
+      of: slider,
+      matching: find.byType(Positioned),
+    );
+    final selectedTrack = find.descendant(
+      of: slider,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is DecoratedBox &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration as BoxDecoration).color == selectedColor,
+      ),
+    );
+
+    final midpoint = tester.getCenter(slider).dx;
+    expect(tester.getCenter(thumb).dx, closeTo(midpoint, 1e-9));
+    expect(tester.getTopRight(selectedTrack).dx, closeTo(midpoint, 1e-9));
+  });
+
+  for (final range in [
+    (min: 10.0, max: 20.0, initial: 15.0, expected: 17.5),
+    (min: -0.8, max: 0.1, initial: 0.0, expected: -0.125),
+  ]) {
+    testWidgets(
+      'Discrete slider reports ticks from ${range.min} to ${range.max}',
+      (tester) async {
+        double? reportedValue;
+        await tester.pumpWidget(
+          CupertinoApp(
+            home: Center(
+              child: SizedBox(
+                width: 100,
+                child: MacosSlider(
+                  value: range.initial,
+                  min: range.min,
+                  max: range.max,
+                  discrete: true,
+                  splits: 5,
+                  onChanged: (value) => reportedValue = value,
+                ),
+              ),
+            ),
+          ),
+        );
+
+        final center = tester.getCenter(find.byType(MacosSlider));
+
+        await tester.tapAt(center + const Offset(18, 0));
+        await tester.pumpAndSettle();
+        expect(reportedValue, closeTo(range.expected, 1e-9));
+
+        await tester.dragFrom(center, const Offset(100, 0));
+        await tester.pumpAndSettle();
+        expect(reportedValue, range.max);
+
+        await tester.dragFrom(center, const Offset(-100, 0));
+        await tester.pumpAndSettle();
+        expect(reportedValue, range.min);
+      },
+    );
+  }
+
   group('Selected color', () {
     const customColor = Color(0xFF123456);
 

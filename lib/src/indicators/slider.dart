@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
@@ -109,26 +111,27 @@ class MacosSlider extends StatelessWidget {
   }
 
   double get _percentage {
-    if (discrete) {
-      final double splitPercentage = 1 / (splits - 1);
-      final int splitIndex = (value / splitPercentage).round();
-      return splitIndex * splitPercentage;
-    } else {
-      return (value - min) / (max - min);
-    }
+    final double percentage = (value - min) / (max - min);
+    return discrete ? _snapPercentage(percentage) : percentage;
+  }
+
+  double _snapPercentage(double percentage) {
+    final int intervals = splits - 1;
+    return (percentage * intervals).round() / intervals;
   }
 
   void _update(double sliderWidth, double localPosition) {
+    final double percentage = localPosition / sliderWidth;
+    final double newValue;
     if (discrete) {
-      final double splitPercentage = 1 / (splits - 1);
-      final int splitIndex = (localPosition / sliderWidth / splitPercentage)
-          .round()
-          .clamp(0, splits - 1);
-      onChanged(splitIndex * splitPercentage);
+      final double snappedPercentage = _snapPercentage(
+        percentage.clamp(0.0, 1.0),
+      );
+      newValue = lerpDouble(min, max, snappedPercentage)!;
     } else {
-      final double newValue = (localPosition / sliderWidth) * (max - min) + min;
-      onChanged(newValue.clamp(min, max));
+      newValue = percentage * (max - min) + min;
     }
+    onChanged(newValue.clamp(min, max));
   }
 
   @override
