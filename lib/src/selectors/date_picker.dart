@@ -1,13 +1,14 @@
 import 'dart:math' as math;
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:macos_ui/macos_ui.dart';
 import 'package:macos_ui/src/layout/line_divider.dart';
-import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/selectors/caret_painters.dart';
 import 'package:macos_ui/src/selectors/keyboard_shortcut_runner.dart';
 import 'package:macos_ui/src/utils/date_utils.dart';
 import 'package:macos_ui/src/utils/localization_utils.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 /// Defines the possible [MacosDatePicker] styles.
 enum DatePickerStyle {

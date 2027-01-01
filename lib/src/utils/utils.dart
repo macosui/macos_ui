@@ -1,8 +1,8 @@
 import 'dart:io';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
 
 export 'window_main_state_listener.dart';
 export 'accent_color_listener.dart';

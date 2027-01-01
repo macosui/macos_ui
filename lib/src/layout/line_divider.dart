@@ -1,4 +1,4 @@
-import 'package:macos_ui/src/library.dart';
+import 'package:flutter/widgets.dart';
 
 /// A thin line that separates content, drawn horizontally or vertically.
 class LineDivider extends StatelessWidget {

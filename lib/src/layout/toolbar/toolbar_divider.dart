@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
 
 /// A macOS-styled divider for the toolbar.
 class ToolBarDivider extends ToolbarItem {

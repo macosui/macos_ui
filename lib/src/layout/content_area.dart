@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/src/layout/scaffold.dart';
-import 'package:macos_ui/src/library.dart';
 
 /// The widget that fills the rest of the body of the macOS [MacosScaffold].
 ///

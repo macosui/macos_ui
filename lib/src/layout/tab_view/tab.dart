@@ -1,4 +1,4 @@
-import 'package:macos_ui/src/library.dart';
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/src/theme/macos_colors.dart';
 import 'package:macos_ui/src/theme/macos_theme.dart';
 

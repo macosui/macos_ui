@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:cupertino_ui/cupertino_ui.dart' as c;
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 // The default colors of CupertinoActivityIndicator, which it resolves against
 // CupertinoTheme instead of MacosTheme.
@@ -34,7 +34,7 @@ class ProgressCircle extends StatelessWidget {
 
   /// The value of the progress circle. If non-null, this has to
   /// be non-negative and less than 100. If null, the progress circle
-  /// will be considered indeterminate, backed by [c.CupertinoActivityIndicator]
+  /// will be considered indeterminate, backed by [CupertinoActivityIndicator]
   final double? value;
 
   /// The radius of the progress circle. Defaults to 10px
@@ -99,7 +99,7 @@ class ProgressCircle extends StatelessWidget {
     } else {
       return Semantics(
         label: semanticLabel,
-        child: c.CupertinoActivityIndicator(
+        child: CupertinoActivityIndicator(
           radius: radius,
           // The indicator calls withAlpha, which on a resolved dynamic color
           // always uses the light color, so this must be a plain color.

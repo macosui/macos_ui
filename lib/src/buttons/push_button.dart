@@ -1,10 +1,11 @@
 // ignore_for_file: prefer_if_null_operators
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gradient_borders/gradient_borders.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 const _kMiniButtonSize = Size(26.0, 11.0);
 const _kSmallButtonSize = Size(39.0, 14.0);

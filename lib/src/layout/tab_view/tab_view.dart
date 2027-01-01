@@ -1,7 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/src/buttons/segmented_control.dart';
 import 'package:macos_ui/src/layout/tab_view/tab.dart';
 import 'package:macos_ui/src/layout/tab_view/tab_controller.dart';
-import 'package:macos_ui/src/library.dart';
 import 'package:macos_ui/src/theme/macos_theme.dart';
 
 const _kTabViewRadius = BorderRadius.all(Radius.circular(5.0));

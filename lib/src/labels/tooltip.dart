@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 /// Tooltips, succinctly describe how to use controls without shifting
 /// people’s focus away from the primary interface. Tooltips appear when

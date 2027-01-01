@@ -1,6 +1,6 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
 
 /// A menu-item that belongs in the toolbar overflowed actions menu.
 class ToolbarOverflowMenuItem extends StatefulWidget {

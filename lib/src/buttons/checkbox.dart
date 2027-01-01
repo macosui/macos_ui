@@ -1,7 +1,8 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gradient_borders/gradient_borders.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 /// A checkbox is a type of button that lets the user choose between
 /// two opposite states, actions, or values. A selected checkbox is

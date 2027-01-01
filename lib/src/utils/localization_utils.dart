@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' show DateFormat, Intl, NumberFormat;
-import 'package:macos_ui/src/library.dart';
 
 /// Returns the first day of the week in the current locale, from `0` for
 /// Sunday through `6` for Saturday.

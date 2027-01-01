@@ -1,9 +1,10 @@
 import 'dart:ui';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
+import 'package:macos_ui/src/utils/utils.dart';
 
 const _kDefaultBorderColor = CupertinoDynamicColor.withBrightness(
   color: MacosColor.fromRGBO(215, 215, 215, 1.0),

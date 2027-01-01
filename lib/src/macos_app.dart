@@ -1,6 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' as c;
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
 
 /// An application that uses macOS design.
 ///
@@ -395,7 +394,7 @@ class _MacosAppState extends State<MacosApp> {
   Widget _buildMacosApp(BuildContext context) {
     final defaultColor = widget.color ?? CupertinoColors.systemBlue;
     if (_usesRouter) {
-      return c.CupertinoApp.router(
+      return CupertinoApp.router(
         key: GlobalObjectKey(this),
         routeInformationProvider: widget.routeInformationProvider,
         routeInformationParser: widget.routeInformationParser,
@@ -421,7 +420,7 @@ class _MacosAppState extends State<MacosApp> {
         scrollBehavior: widget.scrollBehavior,
       );
     }
-    return c.CupertinoApp(
+    return CupertinoApp(
       key: GlobalObjectKey(this),
       navigatorKey: widget.navigatorKey,
       navigatorObservers: widget.navigatorObservers!,

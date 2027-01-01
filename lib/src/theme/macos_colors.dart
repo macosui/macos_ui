@@ -1,4 +1,4 @@
-import 'package:macos_ui/src/library.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// An immutable 32 bit color value in ARGB format.
 class MacosColor extends Color {

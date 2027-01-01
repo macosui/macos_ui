@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart' hide OverlayVisibilityMode;
 import 'package:flutter/services.dart';
 import 'package:macos_ui/macos_ui.dart';
-import 'package:macos_ui/src/library.dart';
 
 const BorderRadius _kBorderRadius = BorderRadius.all(Radius.circular(7.0));
 const double _kResultHeight = 20.0;
